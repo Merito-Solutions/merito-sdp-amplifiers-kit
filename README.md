@@ -1,6 +1,11 @@
 <div align="center">
 
-<!-- MERITO-LOGO -->
+<a href="https://www.merito.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/merito-logo-dark.svg">
+    <img src="docs/assets/merito-logo-light.svg" alt="Merito" width="260">
+  </picture>
+</a>
 
 # Merito SDP Amplifiers Kit
 
@@ -167,9 +172,9 @@ delivers across North America, EMEA and LATAM.
 
 <div align="center">
 
-[![Book a consultation](https://img.shields.io/badge/Book%20a%20consultation-0b3d91?style=for-the-badge)](https://www.merito.com/book-consultation?interest=opentext)
-[![Visit merito.com](https://img.shields.io/badge/Visit%20merito.com-555555?style=for-the-badge)](https://www.merito.com)
-[![Contact us](https://img.shields.io/badge/Contact%20us-555555?style=for-the-badge)](https://www.merito.com/contact-us)
+[![Book a consultation](https://img.shields.io/badge/Book%20a%20consultation-f04120?style=for-the-badge)](https://www.merito.com/book-consultation?interest=opentext)
+[![Visit merito.com](https://img.shields.io/badge/Visit%20merito.com-2d8182?style=for-the-badge)](https://www.merito.com)
+[![Contact us](https://img.shields.io/badge/Contact%20us-2d8182?style=for-the-badge)](https://www.merito.com/contact-us)
 
 </div>
 
