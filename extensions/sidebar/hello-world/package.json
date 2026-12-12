@@ -1,0 +1,16 @@
+{
+  "name": "@merito-sdp-amplifiers/sidebar-hello-world",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hello World: a Merito SDP Amplifier sidebar plugin",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "bundle": "vite build && cp action-configuration.json dist/"
+  },
+  "dependencies": {
+    "@merito-sdp-amplifiers/sdk": "workspace:*"
+  }
+}

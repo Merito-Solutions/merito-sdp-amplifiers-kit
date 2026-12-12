@@ -15,14 +15,15 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "typecheck": "tsc -b && tsc -p packages/sdk/tsconfig.test.json && tsc -p tests",
+    "typecheck": "tsc -b && tsc -p packages/sdk/tsconfig.test.json && tsc -p tests && pnpm -r --if-present run typecheck",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "create-plugin": "node scripts/create-plugin.mjs"
   },
   "simple-git-hooks": {
     "pre-commit": "./.github/scripts/pre-commit.sh"

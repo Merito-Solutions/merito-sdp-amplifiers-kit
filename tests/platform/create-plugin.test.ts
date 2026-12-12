@@ -1,0 +1,82 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+
+const root = join(import.meta.dirname, '..', '..');
+const script = join(root, 'scripts', 'create-plugin.mjs');
+const scratch = mkdtempSync(join(tmpdir(), 'create-plugin-'));
+
+const run = (...args: string[]) =>
+  spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', cwd: root });
+
+/** Every file under dir, as relative path to contents, skipping installed and built output. */
+function snapshot(dir: string): Record<string, string> {
+  const files: Record<string, string> = {};
+  const walk = (current: string) => {
+    for (const entry of readdirSync(current)) {
+      if (entry === 'node_modules' || entry === 'dist') continue;
+      const path = join(current, entry);
+      if (statSync(path).isDirectory()) walk(path);
+      else files[relative(dir, path)] = readFileSync(path, 'utf8');
+    }
+  };
+  walk(dir);
+  return files;
+}
+
+describe('create-plugin', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#21011', 'work_item');
+  });
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+
+  it('regenerates the committed hello-world plugin exactly', () => {
+    const out = join(scratch, 'hello-world');
+    const result = run('hello-world', '--work-item', 'us#21011', '--out', out);
+    expect(result.status, result.stderr).toBe(0);
+    expect(snapshot(out)).toEqual(snapshot(join(root, 'extensions', 'sidebar', 'hello-world')));
+  });
+
+  it('fills in the name, title and work item everywhere', () => {
+    const out = join(scratch, 'story-readiness');
+    const result = run('story-readiness', '--work-item', 'us#42', '--out', out);
+    expect(result.status, result.stderr).toBe(0);
+    const files = snapshot(out);
+    expect(Object.values(files).join('\n')).not.toMatch(/__[A-Z_]+__/);
+    expect(files['src/app.test.ts']).toContain("annotate('us#42', 'work_item')");
+
+    const action = JSON.parse(files['action-configuration.json'] ?? '{}');
+    expect(action).toMatchObject({
+      name: 'merito-story-readiness',
+      title: 'Story Readiness',
+      mode: { name: 'side_panel' },
+    });
+    expect(action.url).toMatch(/^\{bundle_url\}\/story-readiness\/index\.html\?shared_space=/);
+    expect(action.url).toContain('#entity_ids={entity_ids}');
+    expect(JSON.parse(files['package.json'] ?? '{}').name).toBe(
+      '@merito-sdp-amplifiers/sidebar-story-readiness',
+    );
+  });
+
+  it('rejects invalid input without writing anything', () => {
+    const cases: [string[], string][] = [
+      [['Bad_Name', '--work-item', 'us#1'], 'lowercase with hyphens'],
+      [['ok-name'], '--work-item us#123'],
+      [['ok-name', '--work-item', 'story 1'], '--work-item us#123'],
+      [['ok-name', '--work-item', 'us#1', '--kind', 'grid-tab'], 'no template yet'],
+      [['ok-name', '--work-item', 'us#1', '--title', '<script>'], 'title cannot contain'],
+      [['hello-world', '--work-item', 'us#1'], 'already exists'],
+    ];
+    for (const [args, message] of cases) {
+      const result = run(
+        ...args,
+        ...(args[0] === 'hello-world' ? [] : ['--out', join(scratch, 'no')]),
+      );
+      expect(result.status, args.join(' ')).toBe(1);
+      expect(result.stderr).toContain(message);
+    }
+    expect(readdirSync(scratch)).not.toContain('no');
+  });
+});
