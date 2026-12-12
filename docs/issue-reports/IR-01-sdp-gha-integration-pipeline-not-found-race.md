@@ -83,6 +83,9 @@ Alternatively, create the child pipeline if it is absent.
 
 ## Notes
 
+- **2026-12-11**: Workaround confirmed. The first CI run of a new branch (PR #3) was reported to SDP
+  without a failure or re-run: the `completed` run waited 30 seconds, found the pipeline and injected the
+  test results. Kept open as "Workaround in place" until the action itself retries.
 - **2026-12-11**: Report created. Workaround merged in PR #2. Waiting to confirm it on the next new
   branch's first CI run.
 - **2026-12-11**: First seen after the first merge to `main`. Re-running the failed job recovered
