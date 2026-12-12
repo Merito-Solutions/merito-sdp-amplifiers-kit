@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Open / Reported / Workaround in place / Fixed upstream / Closed |
+| **Status** | Open / Reported / Partial workaround / Workaround in place / Fixed upstream / Closed |
 | **Component** | <Product or tool> <version> |
 | **First seen** | YYYY-MM-DD |
 | **Last updated** | YYYY-MM-DD |
