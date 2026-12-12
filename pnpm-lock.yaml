@@ -207,6 +207,12 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.2(@types/node@26.6.12))
 
+  extensions/sidebar/hello-world:
+    dependencies:
+      '@merito-sdp-amplifiers/sdk':
+        specifier: workspace:*
+        version: link:../../../packages/sdk
+
   packages/sdk: {}
 
   tests:

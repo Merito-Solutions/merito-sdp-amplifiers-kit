@@ -56,7 +56,7 @@ and without changing the platform.
 
 | | Type | What it adds to SDP | Status |
 | :---: | --- | --- | --- |
-| 🧭 | **Sidebar Plugins** | Context-aware side panels next to a module or an entity's details | Up next |
+| 🧭 | **Sidebar Plugins** | Context-aware side panels next to a module or an entity's details | In development |
 | 🔘 | **Toolbar Buttons** | One-click actions on the selected entities in a list or in details | Planned |
 | 🗂️ | **Grid Tabs** | Extra tabs with a grid of related entities, filtered by context | Planned |
 | ✨ | **Aviator Chips** | Ready-made prompt chips for OpenText™ Software Delivery Aviator | Planned |
@@ -140,6 +140,7 @@ New SDP releases are verified as they roll out. Known platform issues and their 
 
 ```text
 packages/sdk/              Amplifier SDK shared by every extension
+templates/                 Starting points for new Amplifiers (pnpm create-plugin)
 extensions/
   sidebar/                 Sidebar Plugins
   toolbar-button/          Toolbar Buttons
@@ -155,8 +156,9 @@ docs/issue-reports/        Known platform issues and workarounds
 
 ## Project status
 
-The kit is in active development. The delivery pipeline, SDP integration and test traceability are live;
-the SDK and the first Amplifiers are next. Watch or star the repository to follow along.
+The kit is in active development. The delivery pipeline, SDP integration and test traceability are live,
+and so is the Amplifier SDK (URL context, SDP events and REST, with a mocked SDP for tests). The first
+sidebar plugins are next. Watch or star the repository to follow along.
 
 Contributions follow the conventions in [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests from forks are
 not accepted.

@@ -19,6 +19,12 @@ pnpm verify       # lint, type-check, build and test: the same checks CI runs
 Other scripts: `pnpm format` (fix formatting with Biome), `pnpm typecheck`, `pnpm build`, `pnpm test` and
 `pnpm test:watch`. CI runs the same checks on every pull request.
 
+To start a new Amplifier, generate it from a template. It builds, tests and bundles as generated:
+
+```sh
+pnpm create-plugin story-readiness --work-item us#123   # creates extensions/sidebar/story-readiness
+```
+
 ## Branches
 
 - One branch per feature: `feat#<featureId>/<short-kebab-name>`, e.g. `feat#19002/infrastructure-config-github`.

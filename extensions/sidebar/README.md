@@ -6,6 +6,9 @@ Context-aware side panels that open next to a module or an entity's details.
 
 ## Amplifiers
 
+- **[Hello World](hello-world)**: shows the context SDP passes to a sidebar and follows selection
+  changes. It's the generated starting point, used to check a tenant's setup.
+
 Planned:
 
 - **Story Readiness**: checks a story's readiness (description, acceptance criteria, estimate and test coverage) and suggests fixes
@@ -16,5 +19,6 @@ Planned:
 ## Adding an Amplifier
 
 Each Amplifier is a workspace package in its own folder, `extensions/sidebar/<name>/`, built on the
-[Amplifier SDK](../../packages/sdk). Name its test classes `sidebar.<name>.<layer>`, as described in the
+[Amplifier SDK](../../packages/sdk). Generate one with
+`pnpm create-plugin <name> --work-item us#<id>`. Name its test classes `sidebar.<name>.<layer>`, as described in the
 [testing conventions](../../docs/conventions/testing.md).

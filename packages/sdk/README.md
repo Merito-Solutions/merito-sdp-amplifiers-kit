@@ -65,6 +65,19 @@ Add `xsrf_token={xsrf_token}` to the action URL's query string to enable writes.
 
 `EXTENSION_KINDS` lists the five SDP extension types, with display names in `EXTENSION_KIND_LABELS`.
 
-## Coming next (feature F4)
+## Testing with a mocked SDP
 
-A create-plugin template with a mocked-parent test harness.
+`@merito-sdp-amplifiers/sdk/testing` stands in for SDP, so Amplifier tests need no tenant:
+
+```ts
+import { createBridge, onContextChange, restClientFromContext } from '@merito-sdp-amplifiers/sdk';
+import { createMockSdp } from '@merito-sdp-amplifiers/sdk/testing';
+
+const sdp = createMockSdp({ entityIds: ['1001'], entityType: 'work_item' });
+const bridge = createBridge(sdp.context, sdp); // records messages in sdp.messages
+onContextChange(render, sdp.window);
+sdp.select(['1002', '1003']); // simulates a selection change
+
+sdp.respond('GET', 'work_items/1001', { id: '1001', name: 'A story' });
+const api = restClientFromContext(sdp.context, { fetch: sdp.fetch }); // requests in sdp.requests
+```
