@@ -36,6 +36,7 @@ describe('create-plugin', () => {
     ['sidebar', 'us#21011'],
     ['toolbar-button', 'us#19012'],
     ['scripted-widget', 'us#20010'],
+    ['grid-tab', 'us#19013'],
   ])('regenerates the committed %s hello-world exactly', (kind, workItem) => {
     const out = join(scratch, kind, 'hello-world');
     const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);
@@ -114,7 +115,7 @@ describe('create-plugin', () => {
       [['Bad_Name', '--work-item', 'us#1'], 'lowercase with hyphens'],
       [['ok-name'], '--work-item us#123'],
       [['ok-name', '--work-item', 'story 1'], '--work-item us#123'],
-      [['ok-name', '--work-item', 'us#1', '--kind', 'grid-tab'], 'no template yet'],
+      [['ok-name', '--work-item', 'us#1', '--kind', 'aviator-chip'], 'no template yet'],
       [['ok-name', '--work-item', 'us#1', '--title', '<script>'], 'title cannot contain'],
       [['hello-world', '--work-item', 'us#1'], 'already exists'],
     ];

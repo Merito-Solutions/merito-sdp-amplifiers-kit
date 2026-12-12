@@ -6,10 +6,12 @@ Extra tabs with a grid of related entities, filtered by the current context.
 
 ## Amplifiers
 
-Planned. Amplifiers of this type will be listed here as they're designed.
+- **[Hello World](hello-world)**: adds a tab to each feature's details with a grid of the feature's
+  defects. It's the generated starting point.
 
 ## Adding an Amplifier
 
 Each Amplifier is a workspace package in its own folder, `extensions/grid-tab/<name>/`, built on the
-[Amplifier SDK](../../packages/sdk). Name its test classes `grid-tab.<name>.<layer>`, as described in the
+[Amplifier SDK](../../packages/sdk). Generate one with
+`pnpm create-plugin <name> --kind grid-tab --work-item us#<id>`. Name its test classes `grid-tab.<name>.<layer>`, as described in the
 [testing conventions](../../docs/conventions/testing.md).
