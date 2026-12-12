@@ -6,6 +6,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "test": "vitest run",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "bundle": "vite build && cp action-configuration.json dist/"

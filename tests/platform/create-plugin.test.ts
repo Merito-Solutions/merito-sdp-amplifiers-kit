@@ -90,6 +90,25 @@ describe('create-plugin', () => {
     );
   });
 
+  it('gives every extension the scripts its README tells you to run', async ({ annotate }) => {
+    await annotate('defect#20012', 'work_item');
+    const extensions = join(root, 'extensions');
+    const missing: string[] = [];
+    for (const kind of readdirSync(extensions)) {
+      if (!statSync(join(extensions, kind)).isDirectory()) continue;
+      for (const name of readdirSync(join(extensions, kind))) {
+        const dir = join(extensions, kind, name);
+        if (!statSync(dir).isDirectory()) continue;
+        const readme = readFileSync(join(dir, 'README.md'), 'utf8');
+        const scripts = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).scripts ?? {};
+        for (const [, script] of readme.matchAll(/pnpm --dir \S+ ([a-z:-]+)/g)) {
+          if (!script || !(script in scripts)) missing.push(`${kind}/${name}: ${script}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('rejects invalid input without writing anything', () => {
     const cases: [string[], string][] = [
       [['Bad_Name', '--work-item', 'us#1'], 'lowercase with hyphens'],
