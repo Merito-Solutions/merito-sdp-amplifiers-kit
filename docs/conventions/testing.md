@@ -44,6 +44,8 @@ trailing period:
 - `refreshes the list after closing the selected defects`
 
 Keep names unique within a class and stable over time.
+With `it.each`, put only strings in the title placeholders (`%s`). Formatting a function or object
+prints its source into the name, which makes the name unreadable in SDP.
 
 ### Setting the names in each framework
 

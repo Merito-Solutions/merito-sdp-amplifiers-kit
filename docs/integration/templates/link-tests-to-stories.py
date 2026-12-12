@@ -34,9 +34,13 @@ def query_value(text):
     """Escape a value for an SDP query string.
 
     SDP treats ' and " as string delimiters even inside ^...^, so a test name
-    such as "matches the repo's" must be escaped (defect#20008).
+    such as "matches the repo's" must be escaped (defect#20008). Its parser also
+    rejects characters such as ( ) [ ] { } ; | inside ^...^ and accepts no
+    escape for them, so any character outside a safe set becomes the * wildcard
+    (defect#20009). Callers must confirm the exact name in the results.
     """
-    return re.sub(r"""([\\'"^])""", r"\\\1", text)
+    escaped = re.sub(r"""([\\'"^])""", r"\\\1", text)
+    return re.sub(r"""[^A-Za-z0-9 _.,:#/@>=+\-\\'"^]""", "*", escaped)
 
 
 def read_tagged_tests(results_dir):
@@ -87,11 +91,13 @@ class Sdp:
     def find_test(self, class_name, name):
         query = f'"class_name EQ ^{query_value(class_name)}^;name EQ ^{query_value(name)}^"'
         url = (
-            f"{self.api}/tests?fields=id,name,covered_content"
+            f"{self.api}/tests?fields=id,name,class_name,covered_content"
             f"&query={urllib.parse.quote(query)}"
         )
-        data = self.request("GET", url).get("data", [])
-        return data[0] if data else None
+        data = self.request("GET", url + "&limit=100").get("data", [])
+        # A wildcard in the query (defect#20009) can match other tests: keep the exact match.
+        matches = [t for t in data if t.get("name") == name and t.get("class_name") == class_name]
+        return matches[0] if matches else None
 
     def set_covered_content(self, test_id, work_item_ids):
         refs = [{"type": "work_item", "id": str(i)} for i in sorted(work_item_ids)]
