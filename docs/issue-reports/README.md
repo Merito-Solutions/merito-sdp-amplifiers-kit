@@ -13,6 +13,7 @@ as a link.
 | --- | --- | --- | --- | --- |
 | [IR-01](IR-01-sdp-gha-integration-pipeline-not-found-race.md) | "Pipeline not found" on a branch's first CI run | SDP GitHub Actions integration v26.4.0 | Workaround in place | #21012 |
 | [IR-02](IR-02-workspace-lists-tab-waste-category-error.md) | Workspace Lists tab fails to load with "field.bsp.waste_category" | SDP 27.1 workspace settings | Reported | #21016 |
+| [IR-03](IR-03-sdp-gha-integration-commits-missed-by-date.md) | Some commits are never sent to SDP | SDP GitHub Actions integration v26.4.0 | Workaround in place | #20007 |
 
 **Statuses:** Open · Reported · Workaround in place · Fixed upstream · Closed
 

@@ -25,7 +25,9 @@ Start every commit message with the work item it delivers:
 - Start the title with the branch's work item, e.g. `feat#19002: Infrastructure config: GitHub <-> SDP integration`.
 - In the body, give a detailed summary and a **Work items** list of every `us#`, `qs#` and `defect#` delivered.
 - Defect patterns do not apply to pull requests, so a defect fix's PR title must also carry a `feat#` or `us#`.
-- CI must pass. Pull requests are reviewed and merged by a maintainer.
+- CI must pass. Pull requests are reviewed and merged by a maintainer using **Rebase and merge** (the only
+  merge method enabled). Rebasing re-dates each commit at merge time, so the SDP integration sends every
+  commit to SDP; merge commits and squash merges are off (see docs/issue-reports/IR-03).
 
 ## Dependency updates
 
