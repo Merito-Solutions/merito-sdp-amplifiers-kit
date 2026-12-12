@@ -79,6 +79,7 @@ extensions/<kind>/<name>/      One folder per SDP extension
   kinds: sidebar, toolbar-button, aviator-chip, scripted-widget
 tests/                         Cross-extension and Playwright UI tests
 docs/                          Public documentation (no tenant-specific values)
+docs/issue-reports/            IR-##-<name>.md reports of vendor or platform issues
 .github/workflows/             CI, SDP integration and (later) Deploy
 .local/                        Local-only specs, decisions, notes (gitignored)
 ```
@@ -100,6 +101,18 @@ docs/                          Public documentation (no tenant-specific values)
 2. Playwright UI tests against SDP later.
 
 All test runners write JUnit XML to `test-results/` so CI can send results to SDP.
+
+## Issue reports
+
+When we find a potential issue in an OpenText product or another vendor tool:
+
+1. Log a defect in SDP (under the feature where it was found) and put the workaround on a `defect#` branch.
+2. Write `docs/issue-reports/IR-##-<short-kebab-name>.md` from `TEMPLATE.md` and add it to the index in
+   `docs/issue-reports/README.md`. Keep its status and dated notes current.
+3. Be factual and constructive: behavior, root cause, workaround. No blame.
+4. Issues are resolved with the vendor through a **private channel only**. Never open public issues on vendor
+   repositories, and never put support case numbers or support communication in the repo. Case numbers
+   go on the SDP defect only.
 
 ## Attribution
 
