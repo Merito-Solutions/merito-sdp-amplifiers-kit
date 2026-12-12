@@ -6,8 +6,10 @@ requests to those items automatically.
 
 ## Development setup
 
-You need **Node 26** (the version is in `.nvmrc`) and **pnpm**, which installs the version pinned in
-`package.json`.
+You need **Node 26** (the version is in `.nvmrc`), **pnpm**, which installs the version pinned in
+`package.json`, and **[gitleaks](https://github.com/gitleaks/gitleaks#installing)** (`brew install gitleaks`
+on macOS). `pnpm install` adds a pre-commit hook that runs gitleaks on your staged changes and blocks any
+commit containing a secret or an SDP tenant value. CI scans the full history again on every pull request.
 
 ```sh
 pnpm install      # install dependencies

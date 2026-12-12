@@ -21,12 +21,17 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test"
+    "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "./.github/scripts/pre-commit.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
+    "simple-git-hooks": "2.14.0",
     "typescript": "7.0.2",
     "vite": "8.4.2",
     "vitest": "5.1.2"

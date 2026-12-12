@@ -4,3 +4,7 @@ packages:
   - packages/*
   - extensions/*/*
   - tests
+
+# simple-git-hooks' own install script isn't needed: the root "prepare" script installs the hook.
+allowBuilds:
+  simple-git-hooks: false

@@ -32,6 +32,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install gitleaks
+        # The smoke tests include secret scanning self-tests (us#19005).
+        run: |
+          ./.github/scripts/install-gitleaks.sh "$RUNNER_TEMP/gitleaks"
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+
       - name: Run smoke test
         run: ./.github/scripts/smoke-test.sh
 
@@ -42,6 +48,25 @@ jobs:
           name: junit-results
           path: test-results/
           if-no-files-found: error
+
+  secret-scan:
+    name: Secret scan
+    # Scans the full git history with gitleaks and our SDP rules (.gitleaks.toml), us#19005.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install gitleaks
+        run: ./.github/scripts/install-gitleaks.sh "$RUNNER_TEMP/gitleaks"
+
+      - name: Scan for secrets
+        # --redact keeps any finding's value out of the public log.
+        run: '"$RUNNER_TEMP/gitleaks/gitleaks" git . --config .gitleaks.toml --redact --no-banner --verbose'
 
   build-and-test:
     name: Build and test

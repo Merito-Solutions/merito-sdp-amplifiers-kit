@@ -104,6 +104,10 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 - Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates;
   its commits and PR titles are prefixed with the standing dependency-update story `qs#19010`.
 - Every workflow declares least-privilege `permissions:`.
+- Secret scanning (us#19005): gitleaks with our SDP rules in `.gitleaks.toml` runs as a pre-commit hook and
+  as the `Secret scan` CI job over the full history; GitHub secret scanning and push protection are on. Never
+  bypass the hook. If it flags something, remove the value; don't allowlist it unless it is a documented
+  placeholder.
 - Biome lints and formats code and JSON only. It is configured not to touch Markdown or YAML, so docs and
   workflows keep their hand-written formatting.
 - Pull requests are merged with **Rebase and merge** only (merge commits and squash are disabled), because
