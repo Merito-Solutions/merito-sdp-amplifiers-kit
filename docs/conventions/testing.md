@@ -61,6 +61,10 @@ prints its source into the name, which makes the name unreadable in SDP.
 - **Playwright:** put the behavior in the `test` title. The JUnit reporter derives the class itself, so a
   small post-processing step or custom reporter will apply the convention when the first UI tests land.
 
+  API tests (`*.api.test.ts`) call a real SDP workspace with the repository's secrets, which CI passes in
+  as `SDP_*` environment variables. Wrap them in `describe.skipIf(...)`, so they skip where the secrets
+  aren't set, and never print tenant values.
+
 Results go to `test-results/` and CI uploads them as `junit-*` artifacts for SDP.
 
 ## Application modules

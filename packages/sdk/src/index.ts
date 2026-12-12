@@ -20,3 +20,14 @@ export {
   type ExtensionKind,
   isExtensionKind,
 } from './extension-kinds.ts';
+export {
+  createRestClient,
+  type EntityList,
+  type FetchLike,
+  type HttpMethod,
+  type ListParams,
+  type RestClient,
+  type RestClientOptions,
+  restClientFromContext,
+  SdpRestError,
+} from './rest.ts';

@@ -44,11 +44,27 @@ const saved = await sdp.readSettings(); // settings stored for this panel
 Two payloads aren't fully documented by OpenText and will be confirmed on a live tenant: `selectEntity`
 sends both `entity_id` and `entity_ids`, and `reportError` sends `{ message }`.
 
+## REST API
+
+`restClientFromContext(context)` calls SDP's REST API with the user's session. It adds the `XSRF-HEADER`
+header (from the `{xsrf_token}` token) to writes, never to reads, and throws `SdpRestError` with SDP's
+status and error code:
+
+```ts
+import { restClientFromContext } from '@merito-sdp-amplifiers/sdk';
+
+const api = restClientFromContext(context);
+const story = await api.get('stories/1001', { fields: ['id', 'name', 'phase'] });
+await api.put('stories/1001', { story_points: 5 });
+sdp.refreshEntity('work_item', ['1001']); // show the change in SDP
+```
+
+Add `xsrf_token={xsrf_token}` to the action URL's query string to enable writes.
+
 ## Extension kinds
 
 `EXTENSION_KINDS` lists the five SDP extension types, with display names in `EXTENSION_KIND_LABELS`.
 
 ## Coming next (feature F4)
 
-A REST client that sends SDP's XSRF header, and a create-plugin
-template with a mocked-parent test harness.
+A create-plugin template with a mocked-parent test harness.
