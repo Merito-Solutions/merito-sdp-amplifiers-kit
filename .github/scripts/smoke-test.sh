@@ -56,6 +56,7 @@ run_case "Secret scan blocks a fake SDP client secret" "us#19005" gitleaks_block
 run_case "Secret scan blocks a fake SDP tenant URL" "us#19005" gitleaks_blocks "url: https://example-tenant.${saas_domain}/ui/"
 run_case "Secret scan allows secret references and placeholders" "us#19005" gitleaks_allows "${secret_key}=\${{ secrets.${secret_key} }} https://<your-site>.${saas_domain}"
 run_case "Linking script escapes quotes in SDP queries" "defect#20008" python3 -c 'import importlib.util as u; s = u.spec_from_file_location("l", ".github/scripts/link-tests-to-stories.py"); m = u.module_from_spec(s); s.loader.exec_module(m); assert m.query_value("the repo\x27s \"x\" ^y^") == "the repo\\\x27s \\\"x\\\" \\^y\\^"'
+run_case "Linking script wildcards characters SDP queries reject" "defect#20009" python3 -c 'import importlib.util as u; s = u.spec_from_file_location("l", ".github/scripts/link-tests-to-stories.py"); m = u.module_from_spec(s); s.loader.exec_module(m); assert m.query_value("f(x) [a] {b}; c|d => e") == "f*x* *a* *b** c*d => e"'
 run_case "Setup guide linking script matches the repo's" "us#21008" cmp -s docs/integration/templates/link-tests-to-stories.py .github/scripts/link-tests-to-stories.py
 run_case "Setup guide pins the same SDP integration release" "us#21008" bash -c 'pin() { grep -o "opentext/sdp-github-actions-integration@[0-9a-f]*" "$1"; }; [ -n "$(pin .github/workflows/sdp-integration.yml)" ] && [ "$(pin .github/workflows/sdp-integration.yml)" = "$(pin docs/integration/templates/sdp-integration.yml)" ]'
 

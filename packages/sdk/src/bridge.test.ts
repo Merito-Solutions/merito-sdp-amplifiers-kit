@@ -36,59 +36,59 @@ describe('postMessage bridge', () => {
   it.each([
     [
       'refreshEntity',
-      (b: ReturnType<typeof createBridge>) => b.refreshEntity('work_item', ['1003', '4005']),
       'octane_refresh_entity',
+      (b: ReturnType<typeof createBridge>) => b.refreshEntity('work_item', ['1003', '4005']),
       { entity_type: 'work_item', entity_ids: ['1003', '4005'] },
     ],
     [
       'refreshList',
-      (b: ReturnType<typeof createBridge>) => b.refreshList('work_item'),
       'octane_refresh_list',
+      (b: ReturnType<typeof createBridge>) => b.refreshList('work_item'),
       { entity_type: 'work_item' },
     ],
     [
       'displayEntity',
-      (b: ReturnType<typeof createBridge>) => b.displayEntity('work_item', '1050'),
       'octane_display_entity',
+      (b: ReturnType<typeof createBridge>) => b.displayEntity('work_item', '1050'),
       { entity_type: 'work_item', entity_id: '1050' },
     ],
     [
       'selectEntity',
-      (b: ReturnType<typeof createBridge>) => b.selectEntity('work_item', '1050'),
       'octane_select_entity',
+      (b: ReturnType<typeof createBridge>) => b.selectEntity('work_item', '1050'),
       { entity_type: 'work_item', entity_id: '1050', entity_ids: ['1050'] },
     ],
     [
       'entityWasAdded',
-      (b: ReturnType<typeof createBridge>) => b.entityWasAdded('defect', '1050'),
       'octane_entity_was_added',
+      (b: ReturnType<typeof createBridge>) => b.entityWasAdded('defect', '1050'),
       { entity_type: 'defect', entity_id: '1050' },
     ],
     [
       'reportError',
-      (b: ReturnType<typeof createBridge>) => b.reportError('Could not load story'),
       'octane_report_error',
+      (b: ReturnType<typeof createBridge>) => b.reportError('Could not load story'),
       { message: 'Could not load story' },
     ],
     [
       'updateSettings',
-      (b: ReturnType<typeof createBridge>) => b.updateSettings('{"a":1}', 'application'),
       'octane_update_settings',
+      (b: ReturnType<typeof createBridge>) => b.updateSettings('{"a":1}', 'application'),
       { context: 'application', panel_id: 'p-7', settings: { text: '{"a":1}' } },
     ],
     [
       'setDialogTitle',
-      (b: ReturnType<typeof createBridge>) => b.setDialogTitle('Pick a release'),
       'octane_set_dialog_title',
+      (b: ReturnType<typeof createBridge>) => b.setDialogTitle('Pick a release'),
       { dialog_id: 'd-9', title: 'Pick a release' },
     ],
     [
       'closeDialog',
-      (b: ReturnType<typeof createBridge>) => b.closeDialog(true),
       'octane_close_dialog',
+      (b: ReturnType<typeof createBridge>) => b.closeDialog(true),
       { dialog_id: 'd-9', refresh: true },
     ],
-  ])('%s sends %s with the right payload', (_name, call, eventName, data) => {
+  ])('%s sends %s with the right payload', (_name, eventName, call, data) => {
     const parent = mockParent();
     call(createBridge(context, { target: parent.target, source: parent.source }));
     expect(parent.posted).toEqual([
