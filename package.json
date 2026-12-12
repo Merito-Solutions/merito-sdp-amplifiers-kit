@@ -15,7 +15,7 @@
   },
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "typecheck": "tsc -b && tsc -p tests",
+    "typecheck": "tsc -b && tsc -p packages/sdk/tsconfig.test.json && tsc -p tests",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
