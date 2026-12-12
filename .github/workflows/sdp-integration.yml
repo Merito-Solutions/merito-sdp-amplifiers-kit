@@ -33,6 +33,14 @@ jobs:
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
+      # defect#21012: on a branch's first CI run, the "in progress" integration run
+      # creates the branch pipeline in SDP while the "completed" run starts seconds
+      # later and looks it up; the action does not retry, so the lookup can fail with
+      # "Pipeline not found". Waiting on completed events lets the pipeline exist first.
+      - name: Wait for SDP to create the branch pipeline
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        run: sleep 30
+
       - name: Publish to OpenText SDP
         # Pinned to the release commit, not the tag: a tag can be moved, a commit cannot.
         uses: opentext/sdp-github-actions-integration@70702e2f103ff12a4be0e02e09bade9760805725 # v26.4.0
