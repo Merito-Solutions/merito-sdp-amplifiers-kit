@@ -83,6 +83,21 @@ widget.onConfiguration((next) => render(next)); // configurations SDP sends late
 The help doesn't say whether replies echo `panel_id` or `filter_id`, so each request resolves on the first
 reply of its type. Don't send two requests of the same type at once.
 
+## Checking action configurations
+
+Grid tabs need no page: they are configuration only. `validateGridTab(config)` checks an
+`action-configuration.json` against the rules in OpenText's help for custom grid tabs and returns a list of
+problems, empty when the file follows them:
+
+```ts
+import { validateGridTab } from '@merito-sdp-amplifiers/sdk';
+
+expect(validateGridTab(config)).toEqual([]); // e.g. ['list views need mode.modules']
+```
+
+It checks the views, `mode.name` (`entity_list`), the modules, `entity_type` for details views, the
+`display`, the `context_` tokens in `filter_by_context` and `default_values`, and `tab_index`.
+
 ## Extension kinds
 
 `EXTENSION_KINDS` lists the five SDP extension types, with display names in `EXTENSION_KIND_LABELS`.

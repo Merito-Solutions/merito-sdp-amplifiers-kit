@@ -58,7 +58,7 @@ and without changing the platform.
 | :---: | --- | --- | --- |
 | 🧭 | **Sidebar Plugins** | Context-aware side panels next to a module or an entity's details | In development |
 | 🔘 | **Toolbar Buttons** | One-click actions on the selected entities in a list or in details | In development |
-| 🗂️ | **Grid Tabs** | Extra tabs with a grid of related entities, filtered by context | Planned |
+| 🗂️ | **Grid Tabs** | Extra tabs with a grid of related entities, filtered by context | In development |
 | ✨ | **Aviator Chips** | Ready-made prompt chips for OpenText™ Software Delivery Aviator | Planned |
 | 📊 | **Scripted Widgets** | Dashboard widgets that combine SDP data with data from other tools | In development |
 

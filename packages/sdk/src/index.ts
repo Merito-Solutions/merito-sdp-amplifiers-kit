@@ -1,4 +1,9 @@
 export {
+  GRID_TAB_CONTEXT_TOKENS,
+  GRID_TAB_MODULES,
+  validateGridTab,
+} from './action-config.ts';
+export {
   type Bridge,
   type BridgeOptions,
   createBridge,

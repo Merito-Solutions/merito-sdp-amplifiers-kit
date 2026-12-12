@@ -1,0 +1,16 @@
+{
+  "name": "@merito-sdp-amplifiers/grid-tab-hello-world",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hello World: a Merito SDP Amplifier grid tab",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bundle": "rm -rf dist && mkdir dist && cp action-configuration.json dist/"
+  },
+  "dependencies": {
+    "@merito-sdp-amplifiers/sdk": "workspace:*"
+  }
+}
