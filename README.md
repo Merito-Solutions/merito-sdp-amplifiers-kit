@@ -119,6 +119,8 @@ flowchart LR
   [docs/conventions/testing.md](docs/conventions/testing.md).
 - Repository safety checks run on every build. Tenant URLs, IDs and credentials live only in GitHub
   secrets.
+- Secret scanning blocks credentials and SDP tenant values at commit time and again in CI, with GitHub
+  push protection as a final guard.
 
 **Want the same pipeline for your own repositories?** Follow the
 [GitHub to SDP setup guide](docs/integration/github-sdp-setup.md). It comes with ready-to-copy workflow

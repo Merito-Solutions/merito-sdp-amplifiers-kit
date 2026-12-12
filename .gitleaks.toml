@@ -1,0 +1,39 @@
+# gitleaks configuration (us#19005): the default rules plus rules for OpenText Core
+# Software Delivery Platform (SDP) values that must never be committed.
+# Tenant values live only in GitHub secrets; see CLAUDE.md.
+
+title = "Merito SDP Amplifiers Kit"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sdp-tenant-url"
+description = "SDP SaaS tenant URL"
+# Matches real host names such as https://example-tenant.saas.microfocus.com, but not
+# placeholders such as https://<your-site>.saas.microfocus.com.
+regex = '''(?i)https?://[a-z0-9][a-z0-9-]*\.saas\.(?:microfocus|opentext)\.com'''
+keywords = ["saas.microfocus.com", "saas.opentext.com"]
+
+[[rules]]
+id = "sdp-space-workspace-ids"
+description = "SDP shared space and workspace IDs in an SDP URL"
+# SDP addresses carry p=<shared space>/<workspace>.
+regex = '''[?&]p=\d{3,}/\d{3,}'''
+keywords = ["p="]
+
+[[rules]]
+id = "sdp-client-secret"
+description = "SDP API access client secret assigned as a literal value"
+# Catches client secrets written as literal values, not references such as
+# ${{ secrets.SDP_CLIENT_SECRET }} or empty placeholders.
+regex = '''(?i)(?:sdp|octane)[_-]?client[_-]?secret["']?[ \t]*[:=][ \t]*["']?([^\s"'$<{][^\s"']{11,})'''
+secretGroup = 1
+keywords = ["client_secret", "clientsecret", "client-secret"]
+
+[[rules]]
+id = "sdp-client-id"
+description = "SDP API access client ID assigned as a literal value"
+regex = '''(?i)(?:sdp|octane)[_-]?client[_-]?id["']?[ \t]*[:=][ \t]*["']?([^\s"'$<{][^\s"']{11,})'''
+secretGroup = 1
+keywords = ["client_id", "clientid", "client-id"]
