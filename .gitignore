@@ -1,0 +1,23 @@
+# Local-only specs, decisions and notes
+.local/
+
+# Local Claude Code context (tenant-specific SDP values) and settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Environment files (only the placeholder example is committed)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+
+# OS files
+.DS_Store
