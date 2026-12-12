@@ -2,10 +2,12 @@ export {
   type Bridge,
   type BridgeOptions,
   createBridge,
+  type HostWindow,
   type MessageSource,
   type MessageTarget,
   type SdpMessage,
   type SettingsContext,
+  sdpWindow,
 } from './bridge.ts';
 export {
   type AmplifierContext,

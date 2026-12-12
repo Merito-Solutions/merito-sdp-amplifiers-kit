@@ -10,7 +10,7 @@ import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const root = resolve(import.meta.dirname, '..');
-const KINDS = ['sidebar'];
+const KINDS = ['sidebar', 'toolbar-button'];
 
 function fail(message) {
   console.error(`create-plugin: ${message}`);

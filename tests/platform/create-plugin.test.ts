@@ -32,11 +32,14 @@ describe('create-plugin', () => {
   });
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
-  it('regenerates the committed hello-world plugin exactly', () => {
-    const out = join(scratch, 'hello-world');
-    const result = run('hello-world', '--work-item', 'us#21011', '--out', out);
+  it.each([
+    ['sidebar', 'us#21011'],
+    ['toolbar-button', 'us#19012'],
+  ])('regenerates the committed %s hello-world exactly', (kind, workItem) => {
+    const out = join(scratch, kind, 'hello-world');
+    const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);
     expect(result.status, result.stderr).toBe(0);
-    expect(snapshot(out)).toEqual(snapshot(join(root, 'extensions', 'sidebar', 'hello-world')));
+    expect(snapshot(out)).toEqual(snapshot(join(root, 'extensions', kind, 'hello-world')));
   });
 
   it('fills in the name, title and work item everywhere', () => {
@@ -57,6 +60,32 @@ describe('create-plugin', () => {
     expect(action.url).toContain('#entity_ids={entity_ids}');
     expect(JSON.parse(files['package.json'] ?? '{}').name).toBe(
       '@merito-sdp-amplifiers/sidebar-story-readiness',
+    );
+  });
+
+  it('generates a toolbar button with only documented configuration keys', async ({ annotate }) => {
+    await annotate('us#19012', 'work_item');
+    const out = join(scratch, 'bulk-close');
+    const result = run(
+      'bulk-close',
+      '--kind',
+      'toolbar-button',
+      '--work-item',
+      'us#7',
+      '--out',
+      out,
+    );
+    expect(result.status, result.stderr).toBe(0);
+    const files = snapshot(out);
+    expect(Object.values(files).join('\n')).not.toMatch(/__[A-Z_]+__/);
+    const action = JSON.parse(files['action-configuration.json'] ?? '{}');
+    expect(Object.keys(action).sort()).toEqual(
+      ['dialog', 'entity_type', 'events', 'name', 'single_entity', 'title', 'url', 'views'].sort(),
+    );
+    expect(action).toMatchObject({ name: 'merito-bulk-close', title: 'Bulk Close', events: true });
+    expect(action.url).toContain('dialog_id={dialog_id}');
+    expect(JSON.parse(files['package.json'] ?? '{}').name).toBe(
+      '@merito-sdp-amplifiers/toolbar-button-bulk-close',
     );
   });
 
