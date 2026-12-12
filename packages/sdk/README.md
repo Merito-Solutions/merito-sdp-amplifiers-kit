@@ -25,11 +25,30 @@ if (context.selectionCapped) {
 }
 ```
 
+## Events to SDP
+
+`createBridge(context)` posts SDP's documented events to the parent window, with the `shared_space` and
+`workspace` SDP needs to accept them:
+
+```ts
+import { createBridge, parseContext } from '@merito-sdp-amplifiers/sdk';
+
+const context = parseContext();
+const sdp = createBridge(context);
+
+sdp.refreshEntity('work_item', ['1003']); // reload a story after changing it
+sdp.displayEntity('work_item', '1050'); // open an entity's details
+const saved = await sdp.readSettings(); // settings stored for this panel
+```
+
+Two payloads aren't fully documented by OpenText and will be confirmed on a live tenant: `selectEntity`
+sends both `entity_id` and `entity_ids`, and `reportError` sends `{ message }`.
+
 ## Extension kinds
 
 `EXTENSION_KINDS` lists the five SDP extension types, with display names in `EXTENSION_KIND_LABELS`.
 
 ## Coming next (feature F4)
 
-The `postMessage` bridge for SDP events, a REST client that sends SDP's XSRF header, and a create-plugin
+A REST client that sends SDP's XSRF header, and a create-plugin
 template with a mocked-parent test harness.
