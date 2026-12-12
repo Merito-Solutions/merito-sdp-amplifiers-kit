@@ -4,15 +4,20 @@ Standing instructions for Claude Code in this repository.
 
 ## Project purpose
 
-`merito-sdp-sidebar-kit` is a **public, customer-facing** Merito Solutions repository of extensions for
-OpenText Core Software Delivery Platform (SDP). It is both a showcase and a delivery kit. It exists to:
+**Merito SDP Amplifiers Kit** (`merito-sdp-amplifiers-kit`) is a **public, customer-facing** Merito Solutions
+repository of extensions ("Amplifiers") for OpenText Core Software Delivery Platform (SDP), covering every
+SDP external action type: sidebar plugins, toolbar buttons, grid tabs, Aviator chips and scripted widgets.
+It is both a showcase and a delivery kit. It exists to:
 
 1. Show Merito's excellence at extending the SDP platform.
-2. Advertise Merito's sidebar plugins and SDP extension capabilities.
+2. Advertise Merito's Amplifiers and SDP extension capabilities.
 3. Showcase an agentic SDLC: work is planned in SDP, built by Claude Code, and traced back to SDP.
 4. Showcase Playwright test automation integrated with SDP.
 
 Development is **spec-driven**: every change starts from an SDP work item and its acceptance criteria.
+
+Branding: "Merito SDP Amplifiers Kit" is the umbrella name. Keep OpenText's type names (Sidebar Plugins,
+Toolbar Buttons, Grid Tabs, Aviator Chips, Scripted Widgets) so customers can match OpenText docs and SDP settings.
 
 ## Non-negotiable rules
 
@@ -76,7 +81,7 @@ Every commit starts with the work item it delivers:
 ```text
 packages/sdk/                  Shared TypeScript SDK (URL tokens, postMessage bridge, REST client)
 extensions/<kind>/<name>/      One folder per SDP extension
-  kinds: sidebar, toolbar-button, aviator-chip, scripted-widget
+  kinds: sidebar, toolbar-button, grid-tab, aviator-chip, scripted-widget
 tests/                         Cross-extension and Playwright UI tests
 docs/                          Public documentation (no tenant-specific values)
 docs/issue-reports/            IR-##-<name>.md reports of vendor or platform issues

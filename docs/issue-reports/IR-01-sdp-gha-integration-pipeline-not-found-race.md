@@ -7,7 +7,7 @@
 | **First seen** | 2026-12-11 |
 | **Last updated** | 2026-12-11 |
 | **SDP defect** | #21012 |
-| **Workaround** | [PR #2](https://github.com/Merito-Solutions/merito-sdp-sidebar-kit/pull/2) |
+| **Workaround** | [PR #2](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/pull/2) |
 
 ## Summary
 
