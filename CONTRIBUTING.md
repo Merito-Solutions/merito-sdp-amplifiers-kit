@@ -35,6 +35,12 @@ Dependabot opens pull requests for dependency updates. They are linked to the st
 story `qs#19010`, so their commits and titles start with `qs#19010:`. Use the same prefix for any manual
 dependency-only update.
 
+## License
+
+The kit is licensed under the [Apache License, Version 2.0](LICENSE). By contributing, you agree your
+contribution is licensed under the same terms (section 5 of the License). Keep [NOTICE](NOTICE) up to date:
+add an attribution there when you port or include third-party work.
+
 ## Never commit
 
 Tenant URLs, shared space or workspace IDs, user names, emails or credentials. Keep local notes in

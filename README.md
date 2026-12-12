@@ -16,3 +16,13 @@ Work on the kit is planned in SDP and built with Claude Code. Every change trace
 item, and CI reports pipeline runs and test results back to SDP.
 
 The kit is under active development. See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are made.
+
+## About Merito
+
+The Merito SDP Amplifiers Kit is built and maintained by [Merito Solutions](https://www.merito.com).
+Visit [merito.com](https://www.merito.com) to learn more about Merito and how we can help your team.
+
+## License
+
+Copyright 2026 Merito Solutions. Licensed under the [Apache License, Version 2.0](LICENSE).
+See [NOTICE](NOTICE) for attributions, which must be kept in redistributions and derivative works.

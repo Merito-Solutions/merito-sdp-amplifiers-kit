@@ -130,5 +130,7 @@ When we find a potential issue in an OpenText product or another vendor tool:
 
 ## Attribution
 
+- The kit is licensed under Apache-2.0 (`LICENSE`); `NOTICE` carries the Merito Solutions attribution
+  (https://www.merito.com) and must list every third-party attribution.
 - Extensions derived from OpenText examples credit OpenText in their README and in `NOTICE`.
 - Extensions created by Merito credit Merito Solutions.
