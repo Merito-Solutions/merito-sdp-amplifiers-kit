@@ -76,13 +76,16 @@ Every commit starts with the work item it delivers:
 - Defect patterns do not apply to pull requests, so a defect PR title must also carry a `feat#` or `us#`,
   e.g. `us#21001: Fix token parsing (defect#12345)`.
 
-## Repository layout (planned)
+## Repository layout
+
+A pnpm workspace (Node 26, TypeScript 7, Vite, Vitest, Biome). `pnpm verify` runs lint, type-check, build
+and test, as CI does.
 
 ```text
-packages/sdk/                  Shared TypeScript SDK (URL tokens, postMessage bridge, REST client)
-extensions/<kind>/<name>/      One folder per SDP extension
+packages/sdk/                  Shared TypeScript SDK (extension kinds; next: URL tokens, postMessage bridge, REST client)
+extensions/<kind>/<name>/      One workspace package per SDP extension; each kind folder has a README
   kinds: sidebar, toolbar-button, grid-tab, aviator-chip, scripted-widget
-tests/                         Cross-extension and Playwright UI tests
+tests/                         Repository-level tests (workspace layout); later cross-extension and Playwright UI tests
 docs/                          Public documentation (no tenant-specific values)
 docs/conventions/              Testing and other conventions
 docs/integration/              GitHub to SDP setup guide and workflow templates
@@ -101,6 +104,8 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 - Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates;
   its commits and PR titles are prefixed with the standing dependency-update story `qs#19010`.
 - Every workflow declares least-privilege `permissions:`.
+- Biome lints and formats code and JSON only. It is configured not to touch Markdown or YAML, so docs and
+  workflows keep their hand-written formatting.
 - Pull requests are merged with **Rebase and merge** only (merge commits and squash are disabled), because
   the SDP integration picks commits by date and would miss older ones (defect#20007, IR-03). Keep each
   commit meaningful and correctly prefixed: every commit lands on `main` as-is.

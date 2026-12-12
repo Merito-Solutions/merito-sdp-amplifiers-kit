@@ -1,5 +1,5 @@
 # CI: runs on every pull request to main and on every push/merge to main.
-# Placeholder until the real toolchain lands (us#22004). Keep the workflow
+# The smoke job is a placeholder until the real toolchain lands (us#22004). Keep the workflow
 # name "CI": the SDP Integration workflow watches it by name.
 name: CI
 
@@ -41,6 +41,43 @@ jobs:
           name: junit-results
           path: test-results/
           if-no-files-found: error
+
+  build-and-test:
+    name: Build and test
+    # Proves a clean clone installs, lints, type-checks, builds and tests (us#21009).
+    # JUnit output, coverage and extension bundles come with us#22004.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        # Reads the pnpm version from packageManager in package.json.
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type-check
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test
 
   badges:
     name: Publish README badges

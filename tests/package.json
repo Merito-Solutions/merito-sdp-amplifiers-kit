@@ -1,0 +1,10 @@
+{
+  "name": "@merito-sdp-amplifiers/tests",
+  "private": true,
+  "description": "Repository-level tests for the Merito SDP Amplifiers Kit",
+  "license": "Apache-2.0",
+  "type": "module",
+  "devDependencies": {
+    "@merito-sdp-amplifiers/sdk": "workspace:*"
+  }
+}

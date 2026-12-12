@@ -1,7 +1,6 @@
-# Dependabot (GitHub's update bot) proposes updates to pinned GitHub Actions
-# as reviewable pull requests. The prefix links every update commit and PR
-# title to the standing SDP quality story qs#19010. Reuse it for npm when the
-# monorepo lands.
+# Dependabot (GitHub's update bot) proposes dependency updates as reviewable
+# pull requests. The prefix links every update commit and PR title to the
+# standing SDP quality story qs#19010.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -10,3 +9,16 @@ updates:
       interval: weekly
     commit-message:
       prefix: "qs#19010"
+
+  # npm packages for the pnpm workspace (root, SDK, extensions and tests).
+  # Minor and patch updates are grouped into one pull request a week; major
+  # updates arrive one per package so each can be reviewed on its own.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "qs#19010"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

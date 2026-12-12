@@ -1,0 +1,18 @@
+{
+  "name": "@merito-sdp-amplifiers/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Amplifier SDK: shared building blocks for every Merito SDP Amplifier",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

@@ -4,6 +4,19 @@ Work in this repository is planned in OpenText Core Software Delivery Platform (
 traces back to an SDP work item, and the conventions below let SDP link branches, commits and pull
 requests to those items automatically.
 
+## Development setup
+
+You need **Node 26** (the version is in `.nvmrc`) and **pnpm**, which installs the version pinned in
+`package.json`.
+
+```sh
+pnpm install      # install dependencies
+pnpm verify       # lint, type-check, build and test: the same checks CI runs
+```
+
+Other scripts: `pnpm format` (fix formatting with Biome), `pnpm typecheck`, `pnpm build`, `pnpm test` and
+`pnpm test:watch`. CI runs the same checks on every pull request.
+
 ## Branches
 
 - One branch per feature: `feat#<featureId>/<short-kebab-name>`, e.g. `feat#19002/infrastructure-config-github`.

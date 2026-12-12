@@ -1,0 +1,32 @@
+{
+  "name": "merito-sdp-amplifiers-kit",
+  "private": true,
+  "description": "Merito SDP Amplifiers Kit: extensions for OpenText Core Software Delivery Platform",
+  "license": "Apache-2.0",
+  "author": "Merito Solutions, Inc. (https://www.merito.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "tsc -b && tsc -p tests",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}
