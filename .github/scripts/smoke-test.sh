@@ -4,6 +4,9 @@
 # Replaced by the real toolchain in us#22004 / us#21007.
 set -uo pipefail
 
+# Test class follows docs/conventions/testing.md: <type>.<extension>.<layer>
+CLASSNAME="platform.repo-safety.smoke"
+
 mkdir -p test-results
 out=test-results/smoke-junit.xml
 cases=""
@@ -15,11 +18,11 @@ run_case() {
   count=$((count + 1))
   if "$@" >/dev/null 2>&1; then
     echo "PASS  $name"
-    cases+="    <testcase classname=\"smoke.repository\" name=\"$name\"/>"$'\n'
+    cases+="    <testcase classname=\"$CLASSNAME\" name=\"$name\"/>"$'\n'
   else
     echo "FAIL  $name"
     failures=$((failures + 1))
-    cases+="    <testcase classname=\"smoke.repository\" name=\"$name\"><failure message=\"check failed\"/></testcase>"$'\n'
+    cases+="    <testcase classname=\"$CLASSNAME\" name=\"$name\"><failure message=\"check failed\"/></testcase>"$'\n'
   fi
 }
 
