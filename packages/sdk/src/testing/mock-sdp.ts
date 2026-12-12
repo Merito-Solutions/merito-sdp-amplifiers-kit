@@ -55,6 +55,8 @@ export interface MockSdp {
   select(entityIds: readonly string[], entityType?: string): void;
   /** Replies to octane_read_settings with these settings. */
   replySettings(data: unknown): void;
+  /** Sends any message from SDP, such as octane_widget_configuration, to the Amplifier. */
+  reply(eventName: string, data: unknown): void;
   /** Answers REST requests whose method and workspace path match. */
   respond(method: HttpMethod, path: string | RegExp, body: unknown, status?: number): void;
 }
@@ -156,6 +158,9 @@ export function createMockSdp(options: MockSdpOptions = {}): MockSdp {
       replies.dispatchEvent(
         new MessageEvent('message', { data: { event_name: 'octane_settings', data } }),
       );
+    },
+    reply: (eventName, data) => {
+      replies.dispatchEvent(new MessageEvent('message', { data: { event_name: eventName, data } }));
     },
     respond: (method, path, body, status = 200) => {
       routes.push({ method, path, body, status });

@@ -1,0 +1,10 @@
+{
+  "name": "merito-__NAME__",
+  "title": "__TITLE__",
+  "url": "{bundle_url}/__NAME__/index.html",
+  "mode": {
+    "name": "widget",
+    "description": "__TITLE__: work items that match a filter, with a link to open them as a list",
+    "configuration_pages": [{ "title": "Data", "url": "{bundle_url}/__NAME__/configure.html" }]
+  }
+}
