@@ -1,0 +1,49 @@
+# Reports CI runs, JUnit test results, commits and pull requests to OpenText SDP.
+# Uses opentext/sdp-github-actions-integration (see its README for inputs).
+#
+# Note: GitHub only fires workflow_run from the copy of this file on the default
+# branch, so CI runs are reported once this workflow is merged to main.
+name: SDP Integration
+
+on:
+  workflow_run:
+    # Workflows to report to SDP. Add "Deploy" here when it lands (F2).
+    workflows: [CI]
+    types: [requested, in_progress, completed]
+  pull_request:
+    types: [opened, edited, closed, reopened]
+
+# Least privilege, per the action's README, plus deployments: write because
+# v26.4.0 uses GitHub deployments as a lock so a multi-job CI run is only
+# reported to SDP once.
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+  deployments: write
+
+jobs:
+  sdp_integration_job:
+    name: SDP-Integration#${{ github.event.action }}#${{ github.event.workflow_run.id }}
+    # Never run for forks: they must not reach our secrets or SDP.
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish to OpenText SDP
+        # Pinned to the release commit, not the tag: a tag can be moved, a commit cannot.
+        uses: opentext/sdp-github-actions-integration@70702e2f103ff12a4be0e02e09bade9760805725 # v26.4.0
+        with:
+          octaneUrl: ${{ secrets.SDP_URL }}
+          octaneSharedSpace: ${{ secrets.SDP_SHARED_SPACE }}
+          octaneWorkspace: ${{ secrets.SDP_WORKSPACE }}
+          octaneClientId: ${{ secrets.SDP_CLIENT_ID }}
+          octaneClientSecret: ${{ secrets.SDP_CLIENT_SECRET }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          serverBaseUrl: ${{ github.server_url }}/${{ github.repository }}
+          pipelineNamePattern: '${repository_name} · ${workflow_name}'
+          # Matches the JUnit XML inside the junit-results artifact uploaded by CI.
+          unitTestResultsGlobPattern: '**/*.xml'

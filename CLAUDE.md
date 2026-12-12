@@ -1,0 +1,107 @@
+# CLAUDE.md
+
+Standing instructions for Claude Code in this repository.
+
+## Project purpose
+
+`merito-sdp-sidebar-kit` is a **public, customer-facing** Merito Solutions repository of extensions for
+OpenText Core Software Delivery Platform (SDP). It is both a showcase and a delivery kit. It exists to:
+
+1. Show Merito's excellence at extending the SDP platform.
+2. Advertise Merito's sidebar plugins and SDP extension capabilities.
+3. Showcase an agentic SDLC: work is planned in SDP, built by Claude Code, and traced back to SDP.
+4. Showcase Playwright test automation integrated with SDP.
+
+Development is **spec-driven**: every change starts from an SDP work item and its acceptance criteria.
+
+## Non-negotiable rules
+
+- **Never commit, print or echo** tenant URLs, shared space or workspace IDs, user names, emails or
+  credentials. This includes code, docs, commit messages, PR text, logs and screenshots.
+- All SDP values in CI come from GitHub repository **secrets**: `SDP_URL`, `SDP_SHARED_SPACE`,
+  `SDP_WORKSPACE`, `SDP_CLIENT_ID`, `SDP_CLIENT_SECRET`. Check them with `gh secret list` (names only).
+  Never move them to repository variables: variable values appear unmasked in public Actions logs.
+- Local-only material (specs, decisions, notes) lives in `.local/` and is never committed.
+- Tenant-specific values Claude Code needs for the SDP (Octane) MCP live in `CLAUDE.local.md`, which is
+  gitignored. Never copy them into a committed file.
+- **Do not merge pull requests. Do not push to `main`.**
+- Do not add AI co-author trailers to commits.
+- Use American English in all code, docs and comments.
+
+## Working from SDP
+
+- Before starting a story, read it through the Octane MCP (`mcp__octane__*`, IDs in `CLAUDE.local.md`):
+  description, acceptance criteria and comments. **Work from the story's acceptance criteria.** If the
+  story and a spec disagree, raise it; the story wins once agreed.
+- Claude Code may update SDP work items itself: move phases (In Progress when work starts), comment on
+  progress, and record joint decisions in plain English as comments or description updates.
+- Specs are named `MSK-SPEC-###`; individual items inside a spec are `SPEC-##`. SDP features list the
+  `SPEC-##` items they deliver.
+
+## Traceability conventions
+
+These match the SCM patterns configured in the SDP workspace, so commits, branches and pull requests
+link to work items automatically.
+
+### Branches
+
+One branch per feature: `feat#<featureId>/<short-kebab-name>`. Small standalone changes may use
+`us#<id>/<name>`, `qs#<id>/<name>` or `defect#<id>/<name>`. **Always quote branch names in the shell**
+because `#` starts a comment.
+
+```sh
+git switch -c "feat#19002/infrastructure-config-github"
+git switch -c "defect#12345/fix-token-parsing"
+```
+
+### Commits
+
+Every commit starts with the work item it delivers:
+
+| Prefix | Use for | Example |
+| --- | --- | --- |
+| `us#<id>:` | User story | `us#21006: Add CLAUDE.md with project conventions` |
+| `qs#<id>:` | Test-only or docs-only change | `qs#30001: Add API tests for the REST client` |
+| `defect#<id>:` | Fix | `defect#12345: Handle missing XSRF cookie` |
+
+### Pull requests
+
+- Title starts with the branch's work item: `feat#19002: Infrastructure config: GitHub <-> SDP integration`.
+- Body: a detailed summary, then a **Work items** list of every `us#`, `qs#` and `defect#` delivered.
+- Defect patterns do not apply to pull requests, so a defect PR title must also carry a `feat#` or `us#`,
+  e.g. `us#21001: Fix token parsing (defect#12345)`.
+
+## Repository layout (planned)
+
+```text
+packages/sdk/                  Shared TypeScript SDK (URL tokens, postMessage bridge, REST client)
+extensions/<kind>/<name>/      One folder per SDP extension
+  kinds: sidebar, toolbar-button, aviator-chip, scripted-widget
+tests/                         Cross-extension and Playwright UI tests
+docs/                          Public documentation (no tenant-specific values)
+.github/workflows/             CI, SDP integration and (later) Deploy
+.local/                        Local-only specs, decisions, notes (gitignored)
+```
+
+## CI/CD
+
+- `CI` runs on pull requests to `main` (opened, updated, reopened) and on every push or merge to `main`.
+- `Deploy` (later) runs on `main` only, after CI passes.
+- `SDP Integration` reports CI (and later Deploy) runs, test results and pull requests to SDP. Its
+  `workflow_run` trigger only fires once the workflow file is on `main`.
+- Fork pull requests are skipped by design; they never receive secrets.
+- Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates;
+  its commits and PR titles are prefixed with the standing dependency-update story `qs#19010`.
+- Every workflow declares least-privilege `permissions:`.
+
+## Testing approach
+
+1. Vitest component tests with a mocked SDP parent window, plus API tests. These come first.
+2. Playwright UI tests against SDP later.
+
+All test runners write JUnit XML to `test-results/` so CI can send results to SDP.
+
+## Attribution
+
+- Extensions derived from OpenText examples credit OpenText in their README and in `NOTICE`.
+- Extensions created by Merito credit Merito Solutions.
