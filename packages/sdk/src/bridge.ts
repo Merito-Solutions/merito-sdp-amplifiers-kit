@@ -31,8 +31,30 @@ export interface SdpMessage<Data = Record<string, unknown>> {
 /** Where settings are stored: for the whole application, or for the current module. */
 export type SettingsContext = 'application' | 'module';
 
+/** The windows SDP may be reached through: the page's parent frame, or the tab that opened it. */
+export interface HostWindow {
+  readonly parent?: MessageTarget | null;
+  readonly opener?: MessageTarget | null;
+}
+
+/**
+ * Picks the window SDP listens on (us#19012). A toolbar button without a dialog opens its page in a new
+ * tab, so SDP is window.opener; side panels and dialogs run in a frame, so SDP is window.parent. A page
+ * with a dialog_id is always in a dialog, even if it has an opener.
+ */
+export function sdpWindow(
+  context: AmplifierContext,
+  host: HostWindow = globalThis as unknown as HostWindow,
+): MessageTarget {
+  const target = (context.dialogId === undefined && host.opener) || host.parent;
+  if (!target) {
+    throw new Error('No SDP window: the page has neither a parent frame nor an opener');
+  }
+  return target;
+}
+
 export interface BridgeOptions {
-  /** Defaults to window.parent. */
+  /** Defaults to sdpWindow(context): window.opener for new-tab toolbar buttons, else window.parent. */
   readonly target?: MessageTarget;
   /** Where SDP's replies arrive. Defaults to window. */
   readonly source?: MessageSource;
@@ -66,7 +88,7 @@ export interface Bridge {
 }
 
 export function createBridge(context: AmplifierContext, options: BridgeOptions = {}): Bridge {
-  const target = options.target ?? (globalThis as unknown as { parent: MessageTarget }).parent;
+  const target = options.target ?? sdpWindow(context);
   const source = options.source ?? (globalThis as unknown as MessageSource);
   const targetOrigin = options.targetOrigin ?? '*';
   const timeoutMs = options.timeoutMs ?? 10_000;

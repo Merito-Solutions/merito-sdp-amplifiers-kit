@@ -28,6 +28,7 @@ describe('mocked SDP parent', () => {
       octaneUrl: 'https://sdp.example.com',
       xsrfToken: 'test-xsrf-token',
       panelId: 'panel-1',
+      dialogId: undefined,
     });
   });
 
@@ -41,6 +42,7 @@ describe('mocked SDP parent', () => {
       xsrfToken: 'x',
       userLogin: 'u',
       panelId: 'p',
+      dialogId: 'd',
     });
     expect(sdp.context).toMatchObject({
       sharedSpace: '5',
@@ -52,6 +54,7 @@ describe('mocked SDP parent', () => {
       xsrfToken: 'x',
       userLogin: 'u',
       panelId: 'p',
+      dialogId: 'd',
     });
   });
 

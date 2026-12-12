@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createBridge, type MessageSource, type MessageTarget } from './bridge.ts';
+import { createBridge, type MessageSource, type MessageTarget, sdpWindow } from './bridge.ts';
 import { parseContext } from './context.ts';
 
 const context = parseContext(
@@ -158,6 +158,46 @@ describe('postMessage bridge', () => {
     vi.stubGlobal('parent', { postMessage });
     try {
       createBridge(context).refreshList('defect');
+      expect(postMessage).toHaveBeenCalledWith(
+        { event_name: 'octane_refresh_list', ...envelope, data: { entity_type: 'defect' } },
+        '*',
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('SDP window', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#19012', 'work_item');
+  });
+
+  const tab = parseContext('https://sdp.example.com/b/index.html?shared_space=1001&workspace=2002');
+  const opener: MessageTarget = { postMessage: vi.fn() };
+  const parent: MessageTarget = { postMessage: vi.fn() };
+
+  it('uses window.opener when a toolbar button opens a new tab', () => {
+    expect(sdpWindow(tab, { opener, parent })).toBe(opener);
+  });
+
+  it('uses window.parent in a dialog, even with an opener', () => {
+    expect(sdpWindow(context, { opener, parent })).toBe(parent);
+  });
+
+  it('uses window.parent in a side panel', () => {
+    expect(sdpWindow(tab, { opener: null, parent })).toBe(parent);
+  });
+
+  it('throws when there is no window to post to', () => {
+    expect(() => sdpWindow(tab, {})).toThrow('No SDP window');
+  });
+
+  it('is the bridge default, so new-tab buttons post to the opener', () => {
+    const postMessage = vi.fn();
+    vi.stubGlobal('opener', { postMessage });
+    try {
+      createBridge(tab).refreshList('defect');
       expect(postMessage).toHaveBeenCalledWith(
         { event_name: 'octane_refresh_list', ...envelope, data: { entity_type: 'defect' } },
         '*',

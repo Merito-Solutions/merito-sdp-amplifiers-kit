@@ -27,8 +27,9 @@ if (context.selectionCapped) {
 
 ## Events to SDP
 
-`createBridge(context)` posts SDP's documented events to the parent window, with the `shared_space` and
-`workspace` SDP needs to accept them:
+`createBridge(context)` posts SDP's documented events to SDP, with the `shared_space` and `workspace` SDP
+needs to accept them. It posts to `window.parent` from a side panel or dialog, and to `window.opener` from a
+toolbar button that opens its page in a new tab (`sdpWindow(context)` makes that choice):
 
 ```ts
 import { createBridge, parseContext } from '@merito-sdp-amplifiers/sdk';

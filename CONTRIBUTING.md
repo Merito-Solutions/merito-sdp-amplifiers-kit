@@ -23,6 +23,7 @@ To start a new Amplifier, generate it from a template. It builds, tests and bund
 
 ```sh
 pnpm create-plugin story-readiness --work-item us#123   # creates extensions/sidebar/story-readiness
+pnpm create-plugin bulk-close --kind toolbar-button --work-item us#124   # extensions/toolbar-button/bulk-close
 ```
 
 ## Branches

@@ -18,6 +18,8 @@ export interface MockSdpOptions {
   readonly xsrfToken?: string;
   readonly userLogin?: string;
   readonly panelId?: string;
+  /** Set for an Amplifier running in a dialog, such as a toolbar button with a dialog size. */
+  readonly dialogId?: string;
   /** Where the Amplifier's page is served, under the bundle. */
   readonly pagePath?: string;
 }
@@ -69,6 +71,7 @@ export function createMockSdp(options: MockSdpOptions = {}): MockSdp {
     user_login: options.userLogin ?? 'tester@example.com',
     panel_id: options.panelId ?? 'panel-1',
   });
+  if (options.dialogId !== undefined) query.set('dialog_id', options.dialogId);
   const page = `${octaneUrl}/bundles/${options.pagePath ?? 'amplifier/index.html'}?${query}`;
 
   let selection = {
