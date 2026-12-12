@@ -37,6 +37,8 @@ run_case "gitignore excludes .local" "us#19004" git check-ignore -q .local/probe
 run_case "gitignore excludes .env" "us#19004" git check-ignore -q .env
 run_case "gitignore excludes CLAUDE.local.md" "us#19004" git check-ignore -q CLAUDE.local.md
 run_case ".env.example has no values" "us#19004" bash -c '! grep -Eq "^[A-Z_]+=.+" .env.example'
+run_case "Setup guide linking script matches the repo's" "us#21008" cmp -s docs/integration/templates/link-tests-to-stories.py .github/scripts/link-tests-to-stories.py
+run_case "Setup guide pins the same SDP integration release" "us#21008" bash -c 'pin() { grep -o "opentext/sdp-github-actions-integration@[0-9a-f]*" "$1"; }; [ -n "$(pin .github/workflows/sdp-integration.yml)" ] && [ "$(pin .github/workflows/sdp-integration.yml)" = "$(pin docs/integration/templates/sdp-integration.yml)" ]'
 
 cat > "$out" <<XML
 <?xml version="1.0" encoding="UTF-8"?>

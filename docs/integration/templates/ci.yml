@@ -1,0 +1,50 @@
+# CI workflow template for the GitHub to OpenText Core SDP integration.
+# Copy to .github/workflows/ci.yml in your repository. See ../github-sdp-setup.md.
+#
+# Keep the workflow name in step with the "workflows:" list in sdp-integration.yml.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+# Least privilege: CI only reads the code.
+permissions:
+  contents: read
+
+# Superseded pull request runs are cancelled; runs on main always finish so SDP sees them.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-test:
+    name: Build and test
+    # Skip pull requests from forks: they must not reach SDP.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        # Pinned to a release commit, not a tag: a tag can be moved, a commit cannot.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Replace with your own build and test steps. Your test runner must write
+      # JUnit XML into test-results/ (most runners have a JUnit reporter).
+      - name: Build and test
+        run: |
+          echo "Replace with your build and test commands"
+          mkdir -p test-results
+
+      - name: Upload JUnit results
+        # Upload even when tests fail, so SDP shows the failures.
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-results
+          path: test-results/
+          if-no-files-found: warn

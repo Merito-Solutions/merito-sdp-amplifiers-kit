@@ -1,0 +1,89 @@
+# SDP Integration workflow template: reports CI runs, JUnit test results,
+# commits and pull requests to OpenText Core Software Delivery Platform (SDP),
+# and links tests to the stories they cover.
+# Copy to .github/workflows/sdp-integration.yml. See ../github-sdp-setup.md.
+#
+# GitHub only fires workflow_run from the copy of this file on the default
+# branch, so CI runs are reported once this workflow is merged.
+name: SDP Integration
+
+on:
+  workflow_run:
+    # Names of the workflows to report to SDP.
+    workflows: [CI]
+    types: [requested, in_progress, completed]
+  pull_request:
+    types: [opened, edited, closed, reopened]
+
+# Least privilege. deployments: write is needed from v26.4.0, which uses
+# GitHub deployments as a lock so each CI run is reported only once.
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+  deployments: write
+
+jobs:
+  sdp_integration_job:
+    name: SDP-Integration#${{ github.event.action }}#${{ github.event.workflow_run.id }}
+    # Never run for forks: they must not reach your secrets or SDP.
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      # On a branch's first CI run, the "completed" run can look up the branch
+      # pipeline before SDP has finished creating it ("Pipeline not found").
+      # A short wait avoids the race.
+      - name: Wait for SDP to create the branch pipeline
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        run: sleep 30
+
+      - name: Publish to OpenText SDP
+        # Pinned to the release commit, not the tag: a tag can be moved, a commit cannot.
+        uses: opentext/sdp-github-actions-integration@70702e2f103ff12a4be0e02e09bade9760805725 # v26.4.0
+        with:
+          octaneUrl: ${{ secrets.SDP_URL }}
+          octaneSharedSpace: ${{ secrets.SDP_SHARED_SPACE }}
+          octaneWorkspace: ${{ secrets.SDP_WORKSPACE }}
+          octaneClientId: ${{ secrets.SDP_CLIENT_ID }}
+          octaneClientSecret: ${{ secrets.SDP_CLIENT_SECRET }}
+          # The built-in token is enough; no personal access token is needed.
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          serverBaseUrl: ${{ github.server_url }}/${{ github.repository }}
+          # Placeholders: ${repository_name}, ${repository_owner},
+          # ${workflow_name}, ${workflow_file_name}.
+          pipelineNamePattern: '${repository_name} · ${workflow_name}'
+          # Matches the JUnit XML inside the junit-results artifact uploaded by CI.
+          unitTestResultsGlobPattern: '**/*.xml'
+
+      # Optional: link each test to the work item it declares in a JUnit
+      # <property name="work_item" value="us#123"/>. Remove these three steps
+      # if you link tests by hand. Copy link-tests-to-stories.py to .github/scripts/.
+      - name: Check out the linking script
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Download JUnit results
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: junit-results
+          path: junit-results
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Link tests to stories in SDP
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        env:
+          SDP_URL: ${{ secrets.SDP_URL }}
+          SDP_SHARED_SPACE: ${{ secrets.SDP_SHARED_SPACE }}
+          SDP_WORKSPACE: ${{ secrets.SDP_WORKSPACE }}
+          SDP_CLIENT_ID: ${{ secrets.SDP_CLIENT_ID }}
+          SDP_CLIENT_SECRET: ${{ secrets.SDP_CLIENT_SECRET }}
+        run: python3 .github/scripts/link-tests-to-stories.py junit-results

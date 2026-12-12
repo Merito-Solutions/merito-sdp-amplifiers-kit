@@ -119,6 +119,10 @@ flowchart LR
 - Repository safety checks run on every build. Tenant URLs, IDs and credentials live only in GitHub
   secrets.
 
+**Want the same pipeline for your own repositories?** Follow the
+[GitHub to SDP setup guide](docs/integration/github-sdp-setup.md). It comes with ready-to-copy workflow
+templates.
+
 ## Supported versions
 
 | Component | Version |
@@ -141,6 +145,7 @@ extensions/
   scripted-widget/         Scripted Widgets
 tests/                     Component, API and end-to-end tests
 docs/conventions/          Engineering conventions
+docs/integration/          GitHub to SDP setup guide and workflow templates
 docs/issue-reports/        Known platform issues and workarounds
 .github/workflows/         CI and SDP integration
 ```
