@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://www.merito.com">
+<a href="https://www.merito.com?utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=logo">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/merito-logo-dark.svg">
     <img src="docs/assets/merito-logo-light.svg" alt="Merito" width="260">
@@ -10,7 +10,7 @@
 # Merito SDP Amplifiers Kit
 
 **Extensions that amplify OpenText™ Core Software Delivery Platform.**<br>
-Sidebar plugins, toolbar buttons, grid tabs, Aviator chips and scripted widgets, built by [Merito](https://www.merito.com).
+Sidebar plugins, toolbar buttons, grid tabs, Aviator chips and scripted widgets, built by [Merito](https://www.merito.com?utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=intro).
 
 [![CI](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMerito-Solutions%2Fmerito-sdp-amplifiers-kit%2Fbadges%2Ftests.json)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml?query=branch%3Amain)
@@ -155,7 +155,7 @@ not accepted.
 
 ## About Merito
 
-[**Merito**](https://www.merito.com) delivers application quality and security across the software
+[**Merito**](https://www.merito.com?utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=about) delivers application quality and security across the software
 delivery lifecycle. As an **authorized OpenText reseller and services partner**, Merito helps enterprise and
 public sector teams get more out of OpenText delivery platforms:
 
@@ -172,9 +172,9 @@ delivers across North America, EMEA and LATAM.
 
 <div align="center">
 
-[![Book a consultation](https://img.shields.io/badge/Book%20a%20consultation-f04120?style=for-the-badge)](https://www.merito.com/book-consultation?interest=opentext)
-[![Visit merito.com](https://img.shields.io/badge/Visit%20merito.com-2d8182?style=for-the-badge)](https://www.merito.com)
-[![Contact us](https://img.shields.io/badge/Contact%20us-2d8182?style=for-the-badge)](https://www.merito.com/contact-us)
+[![Book a consultation](https://img.shields.io/badge/Book%20a%20consultation-f04120?style=for-the-badge)](https://www.merito.com/book-consultation?interest=opentext&utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=book-consultation)
+[![Visit merito.com](https://img.shields.io/badge/Visit%20merito.com-2d8182?style=for-the-badge)](https://www.merito.com?utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=visit-website)
+[![Contact us](https://img.shields.io/badge/Contact%20us-2d8182?style=for-the-badge)](https://www.merito.com/contact-us?utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=contact-us)
 
 </div>
 
