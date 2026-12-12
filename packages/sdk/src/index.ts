@@ -1,4 +1,13 @@
 export {
+  type Bridge,
+  type BridgeOptions,
+  createBridge,
+  type MessageSource,
+  type MessageTarget,
+  type SdpMessage,
+  type SettingsContext,
+} from './bridge.ts';
+export {
   type AmplifierContext,
   type ContextSource,
   MAX_ENTITY_IDS,
