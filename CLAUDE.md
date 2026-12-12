@@ -85,6 +85,7 @@ extensions/<kind>/<name>/      One folder per SDP extension
 tests/                         Cross-extension and Playwright UI tests
 docs/                          Public documentation (no tenant-specific values)
 docs/conventions/              Testing and other conventions
+docs/integration/              GitHub to SDP setup guide and workflow templates
 docs/issue-reports/            IR-##-<name>.md reports of vendor or platform issues
 .github/workflows/             CI, SDP integration and (later) Deploy
 .local/                        Local-only specs, decisions, notes (gitignored)
@@ -103,6 +104,10 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 - Pull requests are merged with **Rebase and merge** only (merge commits and squash are disabled), because
   the SDP integration picks commits by date and would miss older ones (defect#20007, IR-03). Keep each
   commit meaningful and correctly prefixed: every commit lands on `main` as-is.
+- `docs/integration/templates/` holds copyable versions of our workflows for the public setup guide
+  (`docs/integration/github-sdp-setup.md`). When a workflow, pinned action or the linking script changes,
+  update the template in the same pull request. Dependabot does not scan the templates; smoke tests fail
+  if the linking script or the SDP integration pin drift.
 
 ## Testing approach
 
