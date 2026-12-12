@@ -1,0 +1,16 @@
+{
+  "name": "@merito-sdp-amplifiers/aviator-chip-hello-world",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hello World: a Merito SDP Amplifier Aviator chip",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bundle": "rm -rf dist && mkdir dist && cp -R action-configuration.json prompts dist/"
+  },
+  "dependencies": {
+    "@merito-sdp-amplifiers/sdk": "workspace:*"
+  }
+}

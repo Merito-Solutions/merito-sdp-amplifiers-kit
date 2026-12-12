@@ -1,0 +1,7 @@
+Review this story's description and acceptance criteria.
+
+1. List anything that is missing, unclear or not testable.
+2. Suggest acceptance criteria for the gaps, each written as one testable statement.
+3. Point out any criteria that describe more than one behavior and should be split.
+
+Keep the answer short and use the story's own terms.

@@ -114,3 +114,55 @@ export function validateGridTab(config: unknown): string[] {
   }
   return problems;
 }
+
+/** The longest inline prompt the help allows for an Aviator chip. */
+export const AVIATOR_PROMPT_MAX_LENGTH = 1500;
+
+/**
+ * The path of a file inside the bundle, from a url such as "{bundle_url}/prompts/review.txt", or
+ * undefined if the url doesn't point into the bundle.
+ */
+export function bundleFile(url: unknown): string | undefined {
+  if (typeof url !== 'string' || !url.startsWith('{bundle_url}/')) return undefined;
+  const path = url.slice('{bundle_url}/'.length);
+  return path === '' ? undefined : path;
+}
+
+/** Checks a custom Aviator chip (mode.name "aviator_chat"). */
+export function validateAviatorChip(config: unknown): string[] {
+  if (!isObject(config)) return ['the configuration must be a JSON object'];
+  const problems = commonProblems(config, []);
+  if (!isTypeList(config.entity_type)) problems.push('entity_type must name the entity type(s)');
+  if (config.single_entity !== undefined && typeof config.single_entity !== 'boolean') {
+    problems.push('single_entity must be true or false');
+  }
+  if (config.tooltip !== undefined && typeof config.tooltip !== 'string') {
+    problems.push('tooltip must be text');
+  }
+
+  const mode = config.mode;
+  if (!isObject(mode) || mode.name !== 'aviator_chat') {
+    problems.push('mode.name must be "aviator_chat"');
+    return problems;
+  }
+  const prompt = mode.prompt;
+  const url = config.url;
+  if (prompt !== undefined && url !== undefined) {
+    problems.push('use mode.prompt or url for the prompt, not both');
+  } else if (prompt === undefined && url === undefined) {
+    problems.push('give the prompt in mode.prompt or in a .txt file named by url');
+  }
+  if (prompt !== undefined) {
+    if (!isNonEmptyString(prompt)) {
+      problems.push('mode.prompt must be text');
+    } else if (prompt.length > AVIATOR_PROMPT_MAX_LENGTH) {
+      problems.push(
+        `mode.prompt is ${prompt.length} characters; the limit is ${AVIATOR_PROMPT_MAX_LENGTH}`,
+      );
+    }
+  }
+  if (url !== undefined && !(typeof url === 'string' && /\.txt([?#].*)?$/i.test(url))) {
+    problems.push('url must point to a .txt file with the prompt');
+  }
+  return problems;
+}

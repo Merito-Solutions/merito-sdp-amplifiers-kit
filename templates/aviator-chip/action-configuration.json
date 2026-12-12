@@ -1,0 +1,10 @@
+{
+  "name": "merito-__NAME__",
+  "title": "__TITLE__",
+  "tooltip": "Ask Aviator to review this story's acceptance criteria",
+  "entity_type": ["story"],
+  "views": ["details"],
+  "single_entity": true,
+  "url": "{bundle_url}/prompts/prompt.txt",
+  "mode": { "name": "aviator_chat" }
+}

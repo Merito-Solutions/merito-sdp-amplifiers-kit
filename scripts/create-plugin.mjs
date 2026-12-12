@@ -10,7 +10,7 @@ import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const root = resolve(import.meta.dirname, '..');
-const KINDS = ['sidebar', 'toolbar-button', 'scripted-widget', 'grid-tab'];
+const KINDS = ['sidebar', 'toolbar-button', 'grid-tab', 'aviator-chip', 'scripted-widget'];
 
 function fail(message) {
   console.error(`create-plugin: ${message}`);
@@ -32,7 +32,7 @@ if (!name || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)) {
   fail('give a plugin name in lowercase with hyphens, such as story-readiness');
 }
 if (!KINDS.includes(values.kind)) {
-  fail(`kind "${values.kind}" has no template yet; available: ${KINDS.join(', ')}`);
+  fail(`unknown kind "${values.kind}"; available: ${KINDS.join(', ')}`);
 }
 const workItem = values['work-item'];
 if (!workItem || !/^(us|qs|defect)#\d+$/.test(workItem)) {

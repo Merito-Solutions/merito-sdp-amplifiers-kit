@@ -83,7 +83,7 @@ and test, as CI does.
 
 ```text
 packages/sdk/                  Shared TypeScript SDK: URL context, postMessage bridge, widget bridge, REST client, action config checks; ./testing has a mocked SDP
-templates/<kind>/              Templates for pnpm create-plugin (scripts/create-plugin.mjs); sidebar, toolbar-button, scripted-widget and grid-tab so far
+templates/<kind>/              Templates for pnpm create-plugin (scripts/create-plugin.mjs); one per extension kind
 extensions/<kind>/<name>/      One workspace package per SDP extension; each kind folder has a README
   kinds: sidebar, toolbar-button, grid-tab, aviator-chip, scripted-widget
 tests/                         Repository-level tests (workspace layout); later cross-extension and Playwright UI tests
@@ -119,7 +119,7 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
   update the template in the same pull request. Dependabot does not scan the templates; smoke tests fail
   if the linking script or the SDP integration pin drift.
 - Each `extensions/<kind>/hello-world` is exactly what `pnpm create-plugin hello-world --kind <kind>` generates
-  (with `--work-item us#21011` for sidebar, `us#19012` for toolbar-button, `us#20010` for scripted-widget, `us#19013` for grid-tab); a test enforces it. After changing
+  (with `--work-item us#21011` for sidebar, `us#19012` for toolbar-button, `us#20010` for scripted-widget, `us#19013` for grid-tab, `us#20011` for aviator-chip); a test enforces it. After changing
   `templates/<kind>/`, delete and regenerate it.
 
 ## Testing approach
