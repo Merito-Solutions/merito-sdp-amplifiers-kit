@@ -7,7 +7,9 @@ Context-aware side panels that open next to a module or an entity's details.
 ## Amplifiers
 
 - **[Hello World](hello-world)**: shows the context SDP passes to a sidebar and follows selection
-  changes. It's the generated starting point, used to check a tenant's setup.
+  changes. It's the generated starting point.
+- **[Setup Check](setup-check)**: checks that a tenant is ready for Amplifiers: URL tokens, REST reads
+  and writes with SDP's XSRF header, and SDP events.
 
 Planned:
 
