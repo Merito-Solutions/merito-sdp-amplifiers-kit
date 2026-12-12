@@ -1,6 +1,6 @@
 # Merito SDP Amplifiers Kit
 
-Extensions that amplify OpenText Core Software Delivery Platform (SDP), built by [Merito Solutions](https://www.merito.com).
+Extensions that amplify OpenText Core Software Delivery Platform (SDP), built by [Merito](https://www.merito.com).
 
 The kit covers every SDP external action type:
 
@@ -19,10 +19,10 @@ The kit is under active development. See [CONTRIBUTING.md](CONTRIBUTING.md) for 
 
 ## About Merito
 
-The Merito SDP Amplifiers Kit is built and maintained by [Merito Solutions](https://www.merito.com).
+The Merito SDP Amplifiers Kit is built and maintained by [Merito](https://www.merito.com) (Merito Solutions, Inc.).
 Visit [merito.com](https://www.merito.com) to learn more about Merito and how we can help your team.
 
 ## License
 
-Copyright 2026 Merito Solutions. Licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 Merito Solutions, Inc., doing business as Merito. Licensed under the [Apache License, Version 2.0](LICENSE).
 See [NOTICE](NOTICE) for attributions, which must be kept in redistributions and derivative works.

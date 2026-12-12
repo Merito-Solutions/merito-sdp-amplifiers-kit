@@ -29,7 +29,7 @@ run_case() {
 run_case "CLAUDE.md is present" test -f CLAUDE.md
 run_case "CONTRIBUTING.md is present" test -f CONTRIBUTING.md
 run_case "LICENSE is Apache-2.0" grep -q "Apache License" LICENSE
-run_case "NOTICE credits Merito Solutions" grep -q "Merito Solutions" NOTICE
+run_case "NOTICE credits Merito Solutions, Inc." grep -q "Merito Solutions, Inc." NOTICE
 run_case "gitignore excludes .local" git check-ignore -q .local/probe
 run_case "gitignore excludes .env" git check-ignore -q .env
 run_case "gitignore excludes CLAUDE.local.md" git check-ignore -q CLAUDE.local.md

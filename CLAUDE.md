@@ -4,7 +4,7 @@ Standing instructions for Claude Code in this repository.
 
 ## Project purpose
 
-**Merito SDP Amplifiers Kit** (`merito-sdp-amplifiers-kit`) is a **public, customer-facing** Merito Solutions
+**Merito SDP Amplifiers Kit** (`merito-sdp-amplifiers-kit`) is a **public, customer-facing** Merito
 repository of extensions ("Amplifiers") for OpenText Core Software Delivery Platform (SDP), covering every
 SDP external action type: sidebar plugins, toolbar buttons, grid tabs, Aviator chips and scripted widgets.
 It is both a showcase and a delivery kit. It exists to:
@@ -130,7 +130,9 @@ When we find a potential issue in an OpenText product or another vendor tool:
 
 ## Attribution
 
-- The kit is licensed under Apache-2.0 (`LICENSE`); `NOTICE` carries the Merito Solutions attribution
-  (https://www.merito.com) and must list every third-party attribution.
+- The kit is licensed under Apache-2.0 (`LICENSE`); `NOTICE` carries the Merito attribution
+  (Merito Solutions, Inc., https://www.merito.com) and must list every third-party attribution.
 - Extensions derived from OpenText examples credit OpenText in their README and in `NOTICE`.
-- Extensions created by Merito credit Merito Solutions.
+- Extensions created by Merito credit Merito.
+- Names: use the legal name "Merito Solutions, Inc." only in copyright lines (`NOTICE`, README license);
+  everywhere else use the brand "Merito" (DBA), linking to https://www.merito.com.
