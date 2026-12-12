@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { EXTENSION_KINDS, isExtensionKind } from '@merito-sdp-amplifiers/sdk';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 const extensionsDir = join(import.meta.dirname, '..', '..', 'extensions');
 const kindFolders = readdirSync(extensionsDir, { withFileTypes: true })
@@ -9,6 +9,10 @@ const kindFolders = readdirSync(extensionsDir, { withFileTypes: true })
   .map((entry) => entry.name);
 
 describe('workspace layout', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#21009', 'work_item');
+  });
+
   it('has a folder for every extension kind', () => {
     expect([...kindFolders].sort()).toEqual([...EXTENSION_KINDS].sort());
   });

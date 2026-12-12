@@ -15,6 +15,7 @@ Sidebar plugins, toolbar buttons, grid tabs, Aviator chips and scripted widgets,
 [![CI](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMerito-Solutions%2Fmerito-sdp-amplifiers-kit%2Fbadges%2Ftests.json)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml?query=branch%3Amain)
 [![Tests linked to stories](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMerito-Solutions%2Fmerito-sdp-amplifiers-kit%2Fbadges%2Ftraceability.json)](docs/conventions/testing.md#linking-tests-to-stories)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMerito-Solutions%2Fmerito-sdp-amplifiers-kit%2Fbadges%2Fcoverage.json)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml?query=branch%3Amain)
 [![SDP Integration](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/sdp-integration.yml/badge.svg)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/sdp-integration.yml)
 <br>
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)

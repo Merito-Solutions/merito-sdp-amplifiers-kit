@@ -47,12 +47,19 @@ Keep names unique within a class and stable over time.
 
 ### Setting the names in each framework
 
-- **Vitest:** the JUnit reporter's `classnameTemplate` option sets the class, so it can follow
-  `<type>.<extension>.<layer>`. Put the behavior in the `it`/`test` title.
-- **Playwright:** put the behavior in the `test` title. The JUnit reporter derives the class itself, so we
-  may need a small post-processing step or a custom reporter to apply the convention.
+- **Vitest:** the root `vitest.config.ts` sets the class from the test file's path with
+  `tests/support/junit-classname.ts`:
+  - `packages/sdk/**` becomes `platform.sdk.<layer>`
+  - `tests/platform/**` becomes `platform.repo-safety.<layer>`
+  - `extensions/<kind>/<name>/**` becomes `<kind>.<name>.<layer>`
 
-The exact reporter settings are decided and added with the toolchain (us#22004).
+  The layer comes from the file name: `*.api.test.ts` is `api`, `*.ui.test.ts` is `ui`, and anything else
+  is `component`. The test name is the `describe` title and the `it` title, joined with `>`, such as
+  `extension kinds > covers all five SDP external action types`.
+- **Playwright:** put the behavior in the `test` title. The JUnit reporter derives the class itself, so a
+  small post-processing step or custom reporter will apply the convention when the first UI tests land.
+
+Results go to `test-results/` and CI uploads them as `junit-*` artifacts for SDP.
 
 ## Application modules
 
@@ -141,6 +148,20 @@ Each test declares the SDP work item it covers as a JUnit property:
   Repeat the property to link one test to several work items.
 - The tag lives next to the test code, and the test name stays clean. Changing a tag never creates a new
   test in SDP.
+
+In Vitest, add the tag with the test context's `annotate`. A `beforeEach` tags every test in a `describe`
+block:
+
+```ts
+describe('extension kinds', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#21009', 'work_item');
+  });
+  // ...
+});
+```
+
+Vitest's JUnit reporter writes each annotation as a property named after its type.
 
 **How the link is made:** the SDP GitHub Actions integration doesn't link tests to stories, so the
 `SDP Integration` workflow runs `.github/scripts/link-tests-to-stories.py` after it sends the results,

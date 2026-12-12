@@ -119,14 +119,15 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 1. Vitest component tests with a mocked SDP parent window, plus API tests. These come first.
 2. Playwright UI tests against SDP later.
 
-All test runners write JUnit XML to `test-results/` so CI can send results to SDP.
+All test runners write JUnit XML to `test-results/` so CI can send results to SDP. `pnpm test:coverage`
+also writes V8 coverage; CI publishes the line coverage as a README badge.
 
 Name tests and keep application modules and assignment rules in step with
 [docs/conventions/testing.md](docs/conventions/testing.md): test class `<type>.<extension>.<layer>`, test name in
 plain-English behavior. When a new extension starts, create its application module in SDP (Octane MCP),
 assign it to the feature, and add its assignment rule to the doc for a workspace admin to apply.
-Tag every test with the work item it covers (`<property name="work_item" value="us#<id>"/>`); the SDP Integration
-workflow links it to that story (see "Linking tests to stories" in the conventions doc).
+Tag every test with the work item it covers (`<property name="work_item" value="us#<id>"/>`; in Vitest,
+`annotate('us#<id>', 'work_item')`); the SDP Integration workflow links it to that story (see "Linking tests to stories" in the conventions doc).
 
 ## Issue reports
 

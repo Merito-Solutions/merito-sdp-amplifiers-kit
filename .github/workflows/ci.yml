@@ -1,6 +1,7 @@
 # CI: runs on every pull request to main and on every push/merge to main.
-# The smoke job is a placeholder until the real toolchain lands (us#22004). Keep the workflow
-# name "CI": the SDP Integration workflow watches it by name.
+# Jobs: repository safety smoke tests, then lint, type-check, build, tests with coverage and
+# extension bundles. Every JUnit result goes to SDP. Keep the workflow name "CI": the SDP
+# Integration workflow watches it by name.
 name: CI
 
 on:
@@ -44,8 +45,7 @@ jobs:
 
   build-and-test:
     name: Build and test
-    # Proves a clean clone installs, lints, type-checks, builds and tests (us#21009).
-    # JUnit output, coverage and extension bundles come with us#22004.
+    # A clean checkout installs, lints, type-checks, builds and tests (us#21009, us#22004).
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
@@ -76,14 +76,41 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Test
-        run: pnpm test
+      - name: Test with coverage
+        run: pnpm test:coverage
+
+      - name: Upload JUnit results
+        # Picked up by the SDP Integration workflow with the smoke test results.
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-vitest
+          path: test-results/
+          if-no-files-found: error
+
+      - name: Upload coverage summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-summary
+          path: coverage/coverage-summary.json
+          if-no-files-found: error
+
+      - name: Bundle extensions
+        run: ./.github/scripts/bundle-extensions.sh
+
+      - name: Upload extension bundles
+        # One zip per extension (bundles/<kind>-<name>.zip), ready to upload to SDP.
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension-bundles
+          path: bundles/*.zip
+          if-no-files-found: ignore
 
   badges:
     name: Publish README badges
     # Only for runs on main: the README badges show main's latest results.
     if: github.event_name == 'push' && always() && needs.smoke.result != 'skipped'
-    needs: smoke
+    needs: [smoke, build-and-test]
     runs-on: ubuntu-latest
     # Writes only to the orphan "badges" branch, never to main.
     permissions:
@@ -98,11 +125,19 @@ jobs:
       - name: Download JUnit results
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: junit-results
+          pattern: junit-*
           path: junit-results
 
+      - name: Download coverage summary
+        # Missing when the Build and test job failed early; the coverage badge is then left out.
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-summary
+          path: coverage
+
       - name: Write badges
-        run: python3 .github/scripts/write-badges.py junit-results badges-out
+        run: python3 .github/scripts/write-badges.py junit-results badges-out coverage/coverage-summary.json
 
       - name: Push badges to the badges branch
         env:
@@ -112,6 +147,6 @@ jobs:
           git init -q -b badges
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tests.json traceability.json
+          git add *.json
           git commit -q -m "Update README badges from CI run ${GITHUB_RUN_ID}"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges

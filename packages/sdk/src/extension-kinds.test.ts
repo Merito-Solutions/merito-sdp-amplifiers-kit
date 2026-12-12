@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { EXTENSION_KIND_LABELS, EXTENSION_KINDS, isExtensionKind } from './extension-kinds.ts';
 
 describe('extension kinds', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#21009', 'work_item');
+  });
+
   it('covers all five SDP external action types', () => {
     expect(EXTENSION_KINDS).toEqual([
       'sidebar',

@@ -20,11 +20,13 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "7.0.2",
     "vite": "8.4.2",
     "vitest": "5.1.2"
