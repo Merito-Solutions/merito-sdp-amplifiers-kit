@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { validateGridTab } from './action-config.ts';
+import {
+  AVIATOR_PROMPT_MAX_LENGTH,
+  bundleFile,
+  validateAviatorChip,
+  validateGridTab,
+} from './action-config.ts';
 
 /** A list-view grid tab like the help's backlog example. */
 const listTab = () => ({
@@ -128,5 +133,94 @@ describe('grid tab validator', () => {
         'mode.tab_index must be a whole number from 1',
       ]);
     }
+  });
+});
+
+/** An Aviator chip like the help's example, with its prompt in a bundled .txt file. */
+const chip = () => ({
+  name: 'specification-completions',
+  title: 'Complete the specification',
+  entity_type: ['story'],
+  views: ['details'],
+  tooltip: 'Suggest missing acceptance criteria',
+  single_entity: true,
+  url: '{bundle_url}/prompts/specification-completions.txt',
+  mode: { name: 'aviator_chat' },
+});
+
+describe('Aviator chip validator', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#20011', 'work_item');
+  });
+
+  it('accepts a chip with a prompt file or an inline prompt', () => {
+    expect(validateAviatorChip(chip())).toEqual([]);
+    const { url: _, ...inline } = chip();
+    expect(
+      validateAviatorChip({ ...inline, mode: { name: 'aviator_chat', prompt: 'Summarize.' } }),
+    ).toEqual([]);
+  });
+
+  it('rejects values that are not objects and checks the shared rules', () => {
+    expect(validateAviatorChip('x')).toEqual(['the configuration must be a JSON object']);
+    expect(
+      validateAviatorChip({ ...chip(), title: '', workspaces: [1], exclude_workspaces: [2] }),
+    ).toEqual(['title is required', 'use workspaces or exclude_workspaces, not both']);
+  });
+
+  it('checks entity_type, single_entity and tooltip', () => {
+    expect(
+      validateAviatorChip({ ...chip(), entity_type: undefined, single_entity: 'yes', tooltip: 3 }),
+    ).toEqual([
+      'entity_type must name the entity type(s)',
+      'single_entity must be true or false',
+      'tooltip must be text',
+    ]);
+  });
+
+  it('requires mode.name aviator_chat', () => {
+    expect(validateAviatorChip({ ...chip(), mode: { name: 'widget' } })).toEqual([
+      'mode.name must be "aviator_chat"',
+    ]);
+  });
+
+  it('requires exactly one of mode.prompt and url', () => {
+    expect(
+      validateAviatorChip({ ...chip(), mode: { name: 'aviator_chat', prompt: 'Summarize.' } }),
+    ).toEqual(['use mode.prompt or url for the prompt, not both']);
+    const { url: _, ...neither } = chip();
+    expect(validateAviatorChip(neither)).toEqual([
+      'give the prompt in mode.prompt or in a .txt file named by url',
+    ]);
+  });
+
+  it('limits inline prompts to the documented length', () => {
+    const { url: _, ...inline } = chip();
+    const atLimit = 'x'.repeat(AVIATOR_PROMPT_MAX_LENGTH);
+    expect(
+      validateAviatorChip({ ...inline, mode: { name: 'aviator_chat', prompt: atLimit } }),
+    ).toEqual([]);
+    expect(
+      validateAviatorChip({ ...inline, mode: { name: 'aviator_chat', prompt: `${atLimit}x` } }),
+    ).toEqual(['mode.prompt is 1501 characters; the limit is 1500']);
+    expect(validateAviatorChip({ ...inline, mode: { name: 'aviator_chat', prompt: ' ' } })).toEqual(
+      ['mode.prompt must be text'],
+    );
+  });
+
+  it('requires the url to name a .txt file', () => {
+    expect(validateAviatorChip({ ...chip(), url: '{bundle_url}/prompt.TXT?v=2' })).toEqual([]);
+    for (const url of ['{bundle_url}/prompt.html', 7]) {
+      expect(validateAviatorChip({ ...chip(), url })).toEqual([
+        'url must point to a .txt file with the prompt',
+      ]);
+    }
+  });
+
+  it('finds the bundle file a url points to', () => {
+    expect(bundleFile('{bundle_url}/prompts/a.txt')).toBe('prompts/a.txt');
+    expect(bundleFile('{bundle_url}/')).toBeUndefined();
+    expect(bundleFile('https://example.com/a.txt')).toBeUndefined();
+    expect(bundleFile(undefined)).toBeUndefined();
   });
 });

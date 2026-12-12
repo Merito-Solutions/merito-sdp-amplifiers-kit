@@ -6,10 +6,12 @@ Ready-made prompt chips for OpenText™ Software Delivery Aviator.
 
 ## Amplifiers
 
-Planned. Amplifiers of this type will be listed here as they're designed.
+- **[Hello World](hello-world)**: a chip on story details that asks Aviator to review the story's
+  acceptance criteria. It's the generated starting point.
 
 ## Adding an Amplifier
 
 Each Amplifier is a workspace package in its own folder, `extensions/aviator-chip/<name>/`, built on the
-[Amplifier SDK](../../packages/sdk). Name its test classes `aviator-chip.<name>.<layer>`, as described in the
+[Amplifier SDK](../../packages/sdk). Generate one with
+`pnpm create-plugin <name> --kind aviator-chip --work-item us#<id>`. Name its test classes `aviator-chip.<name>.<layer>`, as described in the
 [testing conventions](../../docs/conventions/testing.md).

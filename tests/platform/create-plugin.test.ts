@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { EXTENSION_KINDS } from '@merito-sdp-amplifiers/sdk';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 
 const root = join(import.meta.dirname, '..', '..');
@@ -37,6 +38,7 @@ describe('create-plugin', () => {
     ['toolbar-button', 'us#19012'],
     ['scripted-widget', 'us#20010'],
     ['grid-tab', 'us#19013'],
+    ['aviator-chip', 'us#20011'],
   ])('regenerates the committed %s hello-world exactly', (kind, workItem) => {
     const out = join(scratch, kind, 'hello-world');
     const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);
@@ -110,12 +112,19 @@ describe('create-plugin', () => {
     expect(missing).toEqual([]);
   });
 
+  it('has a template for every SDP extension kind', async ({ annotate }) => {
+    await annotate('us#20011', 'work_item');
+    expect(readdirSync(join(root, 'templates')).sort()).toEqual([...EXTENSION_KINDS].sort());
+    const script = readFileSync(join(root, 'scripts', 'create-plugin.mjs'), 'utf8');
+    expect(script).toContain(`const KINDS = [${EXTENSION_KINDS.map((k) => `'${k}'`).join(', ')}];`);
+  });
+
   it('rejects invalid input without writing anything', () => {
     const cases: [string[], string][] = [
       [['Bad_Name', '--work-item', 'us#1'], 'lowercase with hyphens'],
       [['ok-name'], '--work-item us#123'],
       [['ok-name', '--work-item', 'story 1'], '--work-item us#123'],
-      [['ok-name', '--work-item', 'us#1', '--kind', 'aviator-chip'], 'no template yet'],
+      [['ok-name', '--work-item', 'us#1', '--kind', 'toolbar'], 'unknown kind "toolbar"'],
       [['ok-name', '--work-item', 'us#1', '--title', '<script>'], 'title cannot contain'],
       [['hello-world', '--work-item', 'us#1'], 'already exists'],
     ];

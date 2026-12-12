@@ -26,6 +26,7 @@ pnpm create-plugin story-readiness --work-item us#123   # creates extensions/sid
 pnpm create-plugin bulk-close --kind toolbar-button --work-item us#124   # extensions/toolbar-button/bulk-close
 pnpm create-plugin open-defects --kind scripted-widget --work-item us#125   # extensions/scripted-widget/open-defects
 pnpm create-plugin feature-risks --kind grid-tab --work-item us#126   # extensions/grid-tab/feature-risks
+pnpm create-plugin story-review --kind aviator-chip --work-item us#127   # extensions/aviator-chip/story-review
 ```
 
 ## Branches
