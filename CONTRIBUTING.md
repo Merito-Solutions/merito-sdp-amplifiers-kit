@@ -1,0 +1,33 @@
+# Contributing
+
+Work in this repository is planned in OpenText Core Software Delivery Platform (SDP). Every change
+traces back to an SDP work item, and the conventions below let SDP link branches, commits and pull
+requests to those items automatically.
+
+## Branches
+
+- One branch per feature: `feat#<featureId>/<short-kebab-name>`, e.g. `feat#19002/infrastructure-config-github`.
+- Small standalone changes: `us#<id>/<name>`, `qs#<id>/<name>` or `defect#<id>/<name>`.
+- Quote branch names in the shell, because `#` starts a comment: `git switch -c "feat#19002/my-change"`.
+
+## Commits
+
+Start every commit message with the work item it delivers:
+
+- `us#<id>: <summary>` for a user story
+- `qs#<id>: <summary>` for a test-only or documentation-only change
+- `defect#<id>: <summary>` for a fix
+
+## Pull requests
+
+- Open pull requests against `main` from a branch in this repository. Pull requests from forks are not
+  accepted and their workflows are skipped.
+- Start the title with the branch's work item, e.g. `feat#19002: Infrastructure config: GitHub <-> SDP integration`.
+- In the body, give a detailed summary and a **Work items** list of every `us#`, `qs#` and `defect#` delivered.
+- Defect patterns do not apply to pull requests, so a defect fix's PR title must also carry a `feat#` or `us#`.
+- CI must pass. Pull requests are reviewed and merged by a maintainer.
+
+## Never commit
+
+Tenant URLs, shared space or workspace IDs, user names, emails or credentials. Keep local notes in
+`.local/` and environment values in `.env`; both are gitignored.
