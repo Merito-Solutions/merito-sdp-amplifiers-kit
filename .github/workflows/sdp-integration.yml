@@ -55,3 +55,32 @@ jobs:
           pipelineNamePattern: '${repository_name} · ${workflow_name}'
           # Matches the JUnit XML inside the junit-results artifact uploaded by CI.
           unitTestResultsGlobPattern: '**/*.xml'
+
+      # us#21007: link each test to the work item it declares in its JUnit
+      # <property name="work_item" value="us#123"/>. Runs after the results are
+      # sent, because tests must exist in SDP before they can be linked.
+      - name: Check out the linking script
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Download JUnit results
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: junit-results
+          path: junit-results
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Link tests to stories in SDP
+        if: github.event_name == 'workflow_run' && github.event.action == 'completed'
+        env:
+          SDP_URL: ${{ secrets.SDP_URL }}
+          SDP_SHARED_SPACE: ${{ secrets.SDP_SHARED_SPACE }}
+          SDP_WORKSPACE: ${{ secrets.SDP_WORKSPACE }}
+          SDP_CLIENT_ID: ${{ secrets.SDP_CLIENT_ID }}
+          SDP_CLIENT_SECRET: ${{ secrets.SDP_CLIENT_SECRET }}
+        run: python3 .github/scripts/link-tests-to-stories.py junit-results

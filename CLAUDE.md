@@ -115,6 +115,8 @@ Name tests and keep application modules and assignment rules in step with
 [docs/conventions/testing.md](docs/conventions/testing.md): test class `<type>.<extension>.<layer>`, test name in
 plain-English behavior. When a new extension starts, create its application module in SDP (Octane MCP),
 assign it to the feature, and add its assignment rule to the doc for a workspace admin to apply.
+Tag every test with the work item it covers (`<property name="work_item" value="us#<id>"/>`); the SDP Integration
+workflow links it to that story (see "Linking tests to stories" in the conventions doc).
 
 ## Issue reports
 
