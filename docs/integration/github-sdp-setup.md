@@ -88,8 +88,9 @@ In GitHub, open the repository's **Settings > Secrets and variables > Actions** 
 
 While you're in **Settings > Actions > General**, also set:
 
-- **Fork pull request workflows:** require approval for all outside contributors, so a fork can't run
-  workflows that reach SDP.
+- **Fork pull request workflows:** for a public repository, require approval for all outside
+  contributors, so a fork can't run workflows that reach SDP. Private repositories don't run fork workflows
+  unless you turn that on; leave it off.
 - **Workflow permissions:** for a private repository, choose **Read and write permissions**. OpenText
   requires it for private repositories. Each workflow still limits itself to what it needs.
 
@@ -128,8 +129,9 @@ to `.github/scripts/` to use them, or delete them. See [Step 7](#step-7-link-tes
 
 Open a pull request with both workflows and merge it.
 
-> **The integration starts working after the merge.** GitHub runs `workflow_run` workflows only from
-> the default branch, so the pull request that adds the integration isn't reported. That's expected.
+> **CI runs are reported from the merge on.** GitHub runs `workflow_run` workflows only from the default
+> branch, so the CI runs on the pull request that adds the integration aren't reported. The pull request
+> itself is sent to SDP. That's expected.
 
 After the merge:
 
@@ -196,7 +198,10 @@ Make a small change on a branch named for a story, such as `us#1234/try-integrat
 `us#1234: ...`, open a pull request titled `us#1234: ...`, and merge it with Rebase and merge. Then open
 the story in SDP:
 
-- **Commits** tab: your commit, after the second CI run on the branch or on `main`.
+- **Commits** tab: your commit, after the second CI run on the branch or on `main`. Occasionally the
+  integration skips the commit that triggered a run; see
+  [IR-03](../issue-reports/IR-03-sdp-gha-integration-commits-missed-by-date.md). If yours is missing, make
+  another small change and check that one arrives.
 - **Pull Requests** tab: the pull request.
 - **Tests** tab: tests tagged with the story, if you set up test linking.
 
@@ -212,11 +217,15 @@ the story in SDP:
 | Deployment or lock permission errors | Add `deployments: write` to the integration workflow's permissions |
 | No pipeline in SDP | Check `SDP_URL` (no path), `SDP_SHARED_SPACE` and `SDP_WORKSPACE`. Look at the integration job's log |
 | No commits on the first run | Expected. Commits are sent from the second run of each pipeline |
-| Some commits never reach SDP | Merge commits or squash merges. Use Rebase and merge only |
+| Some commits never reach SDP | Merge commits or squash merges: use Rebase and merge only. A commit can also occasionally be skipped by the integration itself; see [IR-03](../issue-reports/IR-03-sdp-gha-integration-commits-missed-by-date.md) |
 | Commits not linked to a story | The message doesn't start with a pattern your workspace recognizes |
 | No tests in SDP | The CI job didn't upload JUnit XML as `junit-results`, or the glob doesn't match. Check the artifact in the CI run |
 | Test linking fails with HTTP 403 | The API key can't update tests in this workspace. Check its role |
 | Pull requests from forks don't appear | By design. The workflows skip forks so they can't reach SDP |
+
+**Normal log lines you can ignore:** `The received error had status code 401. Trying to authenticate...`
+followed by `Signed in.` is the integration signing in. `digest-mismatch: error` in the download step is a
+setting, not an error.
 
 For more detail, set the action's `logLevel` input to `2` (debug) and rerun. Known platform issues and
 workarounds are listed in our [issue reports](../issue-reports/).
