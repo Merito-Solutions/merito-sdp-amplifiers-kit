@@ -28,8 +28,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['packages/*/src/**', 'extensions/*/*/src/**'],
-      // main.ts only wires an extension to the real page; its logic lives in tested modules.
-      exclude: ['**/*.test.ts', '**/src/testing/index.ts', 'extensions/*/*/src/main.ts'],
+      // main*.ts only wires an extension's pages to the real DOM; its logic lives in tested modules.
+      exclude: ['**/*.test.ts', '**/src/testing/index.ts', 'extensions/*/*/src/main*.ts'],
       reporter: ['text', 'json-summary'],
       reportsDirectory: 'coverage',
     },

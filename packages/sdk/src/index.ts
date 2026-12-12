@@ -33,3 +33,12 @@ export {
   restClientFromContext,
   SdpRestError,
 } from './rest.ts';
+export {
+  createWidgetBridge,
+  type EntityColor,
+  type EntityListOptions,
+  type EntityRef,
+  type FilterDialogOptions,
+  type WidgetBridge,
+  type WidgetConfiguration,
+} from './widget.ts';

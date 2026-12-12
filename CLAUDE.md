@@ -82,8 +82,8 @@ A pnpm workspace (Node 26, TypeScript 7, Vite, Vitest, Biome). `pnpm verify` run
 and test, as CI does.
 
 ```text
-packages/sdk/                  Shared TypeScript SDK: URL context, postMessage bridge, REST client; ./testing has a mocked SDP
-templates/<kind>/              Templates for pnpm create-plugin (scripts/create-plugin.mjs); sidebar and toolbar-button so far
+packages/sdk/                  Shared TypeScript SDK: URL context, postMessage bridge, widget bridge, REST client; ./testing has a mocked SDP
+templates/<kind>/              Templates for pnpm create-plugin (scripts/create-plugin.mjs); sidebar, toolbar-button and scripted-widget so far
 extensions/<kind>/<name>/      One workspace package per SDP extension; each kind folder has a README
   kinds: sidebar, toolbar-button, grid-tab, aviator-chip, scripted-widget
 tests/                         Repository-level tests (workspace layout); later cross-extension and Playwright UI tests
@@ -119,7 +119,7 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
   update the template in the same pull request. Dependabot does not scan the templates; smoke tests fail
   if the linking script or the SDP integration pin drift.
 - Each `extensions/<kind>/hello-world` is exactly what `pnpm create-plugin hello-world --kind <kind>` generates
-  (with `--work-item us#21011` for sidebar, `us#19012` for toolbar-button); a test enforces it. After changing
+  (with `--work-item us#21011` for sidebar, `us#19012` for toolbar-button, `us#20010` for scripted-widget); a test enforces it. After changing
   `templates/<kind>/`, delete and regenerate it.
 
 ## Testing approach

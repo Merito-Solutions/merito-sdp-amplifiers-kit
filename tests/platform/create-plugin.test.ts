@@ -35,6 +35,7 @@ describe('create-plugin', () => {
   it.each([
     ['sidebar', 'us#21011'],
     ['toolbar-button', 'us#19012'],
+    ['scripted-widget', 'us#20010'],
   ])('regenerates the committed %s hello-world exactly', (kind, workItem) => {
     const out = join(scratch, kind, 'hello-world');
     const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);

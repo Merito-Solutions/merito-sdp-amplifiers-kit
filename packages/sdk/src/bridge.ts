@@ -9,6 +9,7 @@
  * window.opener.
  */
 import type { AmplifierContext } from './context.ts';
+import { awaitReply } from './reply.ts';
 
 /** The window SDP listens on, or a stand-in in tests. */
 export interface MessageTarget {
@@ -123,25 +124,13 @@ export function createBridge(context: AmplifierContext, options: BridgeOptions =
     // The payload isn't documented; { message } is our assumption, to confirm in the F2 spike.
     reportError: (message) => send('octane_report_error', { message }),
     readSettings: (settingsContext = 'module') =>
-      new Promise((resolve, reject) => {
-        const listener = (event: { data: unknown }) => {
-          const reply = event.data as Partial<SdpMessage<unknown>> | null;
-          if (reply?.event_name === 'octane_settings') {
-            cleanup();
-            resolve(reply.data);
-          }
-        };
-        const timer = setTimeout(() => {
-          cleanup();
-          reject(new Error(`SDP did not answer octane_read_settings within ${timeoutMs} ms`));
-        }, timeoutMs);
-        const cleanup = () => {
-          clearTimeout(timer);
-          source.removeEventListener('message', listener);
-        };
-        source.addEventListener('message', listener);
-        send('octane_read_settings', { context: settingsContext, panel_id: panelId });
-      }),
+      awaitReply(
+        source,
+        'octane_settings',
+        timeoutMs,
+        () => send('octane_read_settings', { context: settingsContext, panel_id: panelId }),
+        'octane_read_settings',
+      ),
     updateSettings: (text, settingsContext = 'module') =>
       send('octane_update_settings', {
         context: settingsContext,

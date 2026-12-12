@@ -62,6 +62,27 @@ sdp.refreshEntity('work_item', ['1001']); // show the change in SDP
 
 Add `xsrf_token={xsrf_token}` to the action URL's query string to enable writes.
 
+## Scripted widgets
+
+A dashboard widget talks to SDP through `createWidgetBridge(context)`, which adds the widget's `panel_id`
+(SDP passes it in the URL) to every message, as OpenText's help for custom widgets requires:
+
+```ts
+import { createWidgetBridge, parseContext } from '@merito-sdp-amplifiers/sdk';
+
+const widget = createWidgetBridge(parseContext());
+const config = await widget.readConfiguration(); // {} on first use
+widget.updateConfiguration({ data: { entity_type: 'work_item', subtypes: ['defect'] } });
+const filter = await widget.showFilterDialog({ filterId: 'main', entityType: 'work_item' });
+const query = await widget.convertFilterToQuery('main', filter, 'work_item');
+widget.displayEntityList({ entityType: 'work_item', subtypes: ['defect'], query });
+const [color] = await widget.getEntityColors([{ entityType: 'phase', entityId: '1001' }]);
+widget.onConfiguration((next) => render(next)); // configurations SDP sends later
+```
+
+The help doesn't say whether replies echo `panel_id` or `filter_id`, so each request resolves on the first
+reply of its type. Don't send two requests of the same type at once.
+
 ## Extension kinds
 
 `EXTENSION_KINDS` lists the five SDP extension types, with display names in `EXTENSION_KIND_LABELS`.
@@ -81,4 +102,5 @@ sdp.select(['1002', '1003']); // simulates a selection change
 
 sdp.respond('GET', 'work_items/1001', { id: '1001', name: 'A story' });
 const api = restClientFromContext(sdp.context, { fetch: sdp.fetch }); // requests in sdp.requests
+sdp.reply('octane_widget_configuration', { config: {} }); // any message from SDP
 ```

@@ -60,7 +60,7 @@ and without changing the platform.
 | 🔘 | **Toolbar Buttons** | One-click actions on the selected entities in a list or in details | In development |
 | 🗂️ | **Grid Tabs** | Extra tabs with a grid of related entities, filtered by context | Planned |
 | ✨ | **Aviator Chips** | Ready-made prompt chips for OpenText™ Software Delivery Aviator | Planned |
-| 📊 | **Scripted Widgets** | Dashboard widgets that combine SDP data with data from other tools | Planned |
+| 📊 | **Scripted Widgets** | Dashboard widgets that combine SDP data with data from other tools | In development |
 
 ## Featured Amplifiers
 
