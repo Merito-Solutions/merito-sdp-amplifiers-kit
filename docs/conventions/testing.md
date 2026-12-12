@@ -84,26 +84,34 @@ other extension; their attribution lives in the extension's README and in `NOTIC
 
 SDP assignment rules set field values on automated tests whose details match a condition. They are
 configured by a workspace admin in the SDP workspace settings; they cannot be set through the API we use.
-Conditions below are written as regular expressions on the **class name**; adapt them to the rule
-editor's syntax if it uses wildcards instead.
+Each rule filters on **Class name**. The filter is plain text with `*` as a wildcard, not a regular
+expression: `platform.repo-safety.*` works, `^platform\.repo-safety\.` matches nothing. The rule editor
+shows "Currently affected tests" as you type, and saving a rule applies it to existing tests straight away.
+
+When creating a rule:
+
+- Assign only the most specific module (e.g. Repository Safety, not Platform as well). Filtering by a
+  parent module already includes its children.
+- Check "Assign … even if the field has a value" so rules also correct tests assigned earlier.
 
 ### Application module rules
 
 | Rule | Class name matches | Application module |
 | --- | --- | --- |
-| Platform: CI/CD | `^platform\.ci-cd\.` | Platform / CI/CD & SDP Integration |
-| Platform: Repository Safety | `^platform\.repo-safety\.` | Platform / Repository Safety |
-| Platform: SDK | `^platform\.sdk\.` | Platform / SDK |
-| Sidebar: Story Readiness | `^sidebar\.story-readiness\.` | Sidebar Plugins / Story Readiness |
-| Sidebar: Traceability | `^sidebar\.traceability\.` | Sidebar Plugins / Traceability |
-| Sidebar: Bulk Triage | `^sidebar\.bulk-triage\.` | Sidebar Plugins / Bulk Triage |
-| Toolbar Buttons | `^toolbar-button\.` | Toolbar Buttons |
-| Grid Tabs | `^grid-tab\.` | Grid Tabs |
-| Aviator Chips | `^aviator-chip\.` | Aviator Chips |
-| Scripted Widgets | `^scripted-widget\.` | Scripted Widgets |
+| Platform: CI/CD | `platform.ci-cd.*` | Platform / CI/CD & SDP Integration |
+| Platform: Repository Safety | `platform.repo-safety.*` | Platform / Repository Safety |
+| Platform: SDK | `platform.sdk.*` | Platform / SDK |
+| Sidebar: Story Readiness | `sidebar.story-readiness.*` | Sidebar Plugins / Story Readiness |
+| Sidebar: Traceability | `sidebar.traceability.*` | Sidebar Plugins / Traceability |
+| Sidebar: Bulk Triage | `sidebar.bulk-triage.*` | Sidebar Plugins / Bulk Triage |
+| Toolbar Buttons | `toolbar-button.*` | Toolbar Buttons |
+| Grid Tabs | `grid-tab.*` | Grid Tabs |
+| Aviator Chips | `aviator-chip.*` | Aviator Chips |
+| Scripted Widgets | `scripted-widget.*` | Scripted Widgets |
 
 The type-level rules (Toolbar Buttons and below) catch new extensions until their own module and rule
-are added.
+are added. When an extension gets its own rule, check which module wins on a test that matches both,
+and update this section with the result.
 
 ### Test type rules
 
@@ -111,10 +119,10 @@ These use the workspace's existing Test Type values.
 
 | Rule | Class name matches | Test type |
 | --- | --- | --- |
-| Layer: smoke | `\.smoke$` | Sanity |
-| Layer: component | `\.component$` | Regression |
-| Layer: API | `\.api$` | API |
-| Layer: UI | `\.ui$` | UI, End to End |
+| Layer: smoke | `*.smoke` | Sanity |
+| Layer: component | `*.component` | Regression |
+| Layer: API | `*.api` | API |
+| Layer: UI | `*.ui` | UI, End to End |
 
 Framework (JUnit) is set by the integration. The workspace's Testing Tool list has no Vitest or
 Playwright values, so testing tool is not assigned. Add those values to the list if we want it.
