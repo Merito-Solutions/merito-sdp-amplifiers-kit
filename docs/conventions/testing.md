@@ -1,0 +1,124 @@
+# Testing conventions
+
+How tests in the Merito SDP Amplifiers Kit are named, how they are organized in OpenText Core Software
+Delivery Platform (SDP), and how SDP classifies them automatically.
+
+## How SDP identifies a test
+
+CI writes JUnit XML, and the SDP GitHub Actions integration sends it to SDP. For JUnit results SDP
+receives only two parts of each test's identity:
+
+| JUnit attribute | SDP field |
+| --- | --- |
+| `testcase@classname` | Class name |
+| `testcase@name` | Test name |
+
+The **package** field is always empty for JUnit results, and renaming a class or test creates a new
+test in SDP. That is why the class name carries the classification and why names should stay stable.
+
+## Naming a test
+
+### Class name: `<type>.<extension>.<layer>`
+
+Lower-case segments, words joined with hyphens.
+
+| Segment | Values |
+| --- | --- |
+| `type` | `platform`, `sidebar`, `toolbar-button`, `grid-tab`, `aviator-chip`, `scripted-widget` (matches the `extensions/<kind>/` folders; `platform` is the kit itself) |
+| `extension` | The extension's folder name, e.g. `story-readiness`. For `platform`: `ci-cd`, `repo-safety` or `sdk` |
+| `layer` | `smoke`, `component`, `api` or `ui` |
+
+Examples:
+
+- `platform.repo-safety.smoke`
+- `sidebar.story-readiness.component`
+- `toolbar-button.bulk-close.api`
+- `sidebar.traceability.ui`
+
+### Test name: plain-English behavior
+
+Describe what the extension does, not how the test works. Start with a verb, use sentence case, no
+trailing period:
+
+- `shows a warning when acceptance criteria are missing`
+- `refreshes the list after closing the selected defects`
+
+Keep names unique within a class and stable over time.
+
+### Setting the names in each framework
+
+- **Vitest:** the JUnit reporter's `classnameTemplate` option sets the class, so it can follow
+  `<type>.<extension>.<layer>`. Put the behavior in the `it`/`test` title.
+- **Playwright:** put the behavior in the `test` title. The JUnit reporter derives the class itself, so we
+  may need a small post-processing step or a custom reporter to apply the convention.
+
+The exact reporter settings are decided and added with the toolchain (us#22004).
+
+## Application modules
+
+Application modules organize our tests and features in SDP. Features are assigned the module they build;
+tests are assigned by the rules below.
+
+```text
+Application Modules
+└─ Merito SDP Amplifiers Kit
+   ├─ Platform
+   │  ├─ CI/CD & SDP Integration
+   │  ├─ Repository Safety
+   │  └─ SDK
+   ├─ Sidebar Plugins
+   │  ├─ Story Readiness
+   │  ├─ Traceability
+   │  └─ Bulk Triage
+   ├─ Toolbar Buttons
+   ├─ Grid Tabs
+   ├─ Aviator Chips
+   └─ Scripted Widgets
+```
+
+When a new extension starts, add a module for it under its type, assign it to the extension's feature,
+and add an assignment rule for it. Extensions ported from OpenText examples sit under their type like any
+other extension; their attribution lives in the extension's README and in `NOTICE`.
+
+## Assignment rules
+
+SDP assignment rules set field values on automated tests whose details match a condition. They are
+configured by a workspace admin in the SDP workspace settings; they cannot be set through the API we use.
+Conditions below are written as regular expressions on the **class name**; adapt them to the rule
+editor's syntax if it uses wildcards instead.
+
+### Application module rules
+
+| Rule | Class name matches | Application module |
+| --- | --- | --- |
+| Platform: CI/CD | `^platform\.ci-cd\.` | Platform / CI/CD & SDP Integration |
+| Platform: Repository Safety | `^platform\.repo-safety\.` | Platform / Repository Safety |
+| Platform: SDK | `^platform\.sdk\.` | Platform / SDK |
+| Sidebar: Story Readiness | `^sidebar\.story-readiness\.` | Sidebar Plugins / Story Readiness |
+| Sidebar: Traceability | `^sidebar\.traceability\.` | Sidebar Plugins / Traceability |
+| Sidebar: Bulk Triage | `^sidebar\.bulk-triage\.` | Sidebar Plugins / Bulk Triage |
+| Toolbar Buttons | `^toolbar-button\.` | Toolbar Buttons |
+| Grid Tabs | `^grid-tab\.` | Grid Tabs |
+| Aviator Chips | `^aviator-chip\.` | Aviator Chips |
+| Scripted Widgets | `^scripted-widget\.` | Scripted Widgets |
+
+The type-level rules (Toolbar Buttons and below) catch new extensions until their own module and rule
+are added.
+
+### Test type rules
+
+These use the workspace's existing Test Type values.
+
+| Rule | Class name matches | Test type |
+| --- | --- | --- |
+| Layer: smoke | `\.smoke$` | Sanity |
+| Layer: component | `\.component$` | Regression |
+| Layer: API | `\.api$` | API |
+| Layer: UI | `\.ui$` | UI, End to End |
+
+Framework (JUnit) is set by the integration. The workspace's Testing Tool list has no Vitest or
+Playwright values, so testing tool is not assigned. Add those values to the list if we want it.
+
+## Linking tests to stories
+
+How a test links to the story it covers is decided in us#21007 and will be documented here.

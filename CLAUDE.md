@@ -84,6 +84,7 @@ extensions/<kind>/<name>/      One folder per SDP extension
   kinds: sidebar, toolbar-button, grid-tab, aviator-chip, scripted-widget
 tests/                         Cross-extension and Playwright UI tests
 docs/                          Public documentation (no tenant-specific values)
+docs/conventions/              Testing and other conventions
 docs/issue-reports/            IR-##-<name>.md reports of vendor or platform issues
 .github/workflows/             CI, SDP integration and (later) Deploy
 .local/                        Local-only specs, decisions, notes (gitignored)
@@ -106,6 +107,11 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 2. Playwright UI tests against SDP later.
 
 All test runners write JUnit XML to `test-results/` so CI can send results to SDP.
+
+Name tests and keep application modules and assignment rules in step with
+[docs/conventions/testing.md](docs/conventions/testing.md): test class `<type>.<extension>.<layer>`, test name in
+plain-English behavior. When a new extension starts, create its application module in SDP (Octane MCP),
+assign it to the feature, and add its assignment rule to the doc for a workspace admin to apply.
 
 ## Issue reports
 
