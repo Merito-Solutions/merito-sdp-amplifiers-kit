@@ -1,0 +1,20 @@
+# Sidebar Plugins
+
+Context-aware side panels that open next to a module or an entity's details.
+
+**Where it appears:** The SDP sidebar, in a module's list view or in an entity's details. The plugin receives the current context (for example, the selected entity) through URL tokens.
+
+## Amplifiers
+
+Planned:
+
+- **Story Readiness**: checks a story's readiness (description, acceptance criteria, estimate and test coverage) and suggests fixes
+- **Traceability**: shows a story's chain from tests to runs to defects, with coverage gaps flagged
+- **Bulk Triage**: applies triage actions to many selected items at once from the list view
+- Attributed ports of OpenText's sidebar examples
+
+## Adding an Amplifier
+
+Each Amplifier is a workspace package in its own folder, `extensions/sidebar/<name>/`, built on the
+[Amplifier SDK](../../packages/sdk). Name its test classes `sidebar.<name>.<layer>`, as described in the
+[testing conventions](../../docs/conventions/testing.md).

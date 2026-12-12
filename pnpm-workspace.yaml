@@ -1,0 +1,6 @@
+# Workspace packages: the SDK, one package per extension (extensions/<kind>/<name>),
+# and the repository-level tests.
+packages:
+  - packages/*
+  - extensions/*/*
+  - tests
