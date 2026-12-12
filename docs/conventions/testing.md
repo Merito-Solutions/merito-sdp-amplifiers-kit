@@ -129,4 +129,30 @@ Playwright values, so testing tool is not assigned. Add those values to the list
 
 ## Linking tests to stories
 
-How a test links to the story it covers is decided in us#21007 and will be documented here.
+Each test declares the SDP work item it covers as a JUnit property:
+
+```xml
+<testcase classname="platform.repo-safety.smoke" name="LICENSE is Apache-2.0">
+  <properties><property name="work_item" value="us#21009"/></properties>
+</testcase>
+```
+
+- Values are work item prefixes from our conventions: `us#<id>`, `qs#<id>`, `defect#<id>` or `feat#<id>`.
+  Repeat the property to link one test to several work items.
+- The tag lives next to the test code, and the test name stays clean. Changing a tag never creates a new
+  test in SDP.
+
+**How the link is made:** the SDP GitHub Actions integration doesn't link tests to stories, so the
+`SDP Integration` workflow runs `.github/scripts/link-tests-to-stories.py` after it sends the results,
+on CI `completed` events. The script reads the JUnit artifact, finds each tagged test in SDP by class and
+name, and adds the work item to the test's **covered content**. The test then shows on the story's Tests
+tab, and its runs count toward the story's coverage.
+
+- **Add-only:** links are never removed, so links made by hand in SDP are kept. To remove a link,
+  remove the tag and unlink the test in SDP.
+- The script runs from the workflow on `main`, so tags start linking once the change is merged. After that,
+  pull request runs link too.
+- It needs the CI API key to be allowed to edit tests in the workspace.
+
+**Setting the property in each framework:** the smoke script writes it directly. Playwright can write test
+annotations as JUnit properties, and Vitest will do the same through the toolchain in us#22004.
