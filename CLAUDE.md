@@ -100,6 +100,9 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 - Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates;
   its commits and PR titles are prefixed with the standing dependency-update story `qs#19010`.
 - Every workflow declares least-privilege `permissions:`.
+- Pull requests are merged with **Rebase and merge** only (merge commits and squash are disabled), because
+  the SDP integration picks commits by date and would miss older ones (defect#20007, IR-03). Keep each
+  commit meaningful and correctly prefixed: every commit lands on `main` as-is.
 
 ## Testing approach
 
