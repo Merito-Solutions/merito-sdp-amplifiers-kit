@@ -1,28 +1,183 @@
+<div align="center">
+
+<!-- MERITO-LOGO -->
+
 # Merito SDP Amplifiers Kit
 
-Extensions that amplify OpenText Core Software Delivery Platform (SDP), built by [Merito](https://www.merito.com).
+**Extensions that amplify OpenText™ Core Software Delivery Platform.**<br>
+Sidebar plugins, toolbar buttons, grid tabs, Aviator chips and scripted widgets, built by [Merito](https://www.merito.com).
 
-The kit covers every SDP external action type:
+[![CI](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMerito-Solutions%2Fmerito-sdp-amplifiers-kit%2Fbadges%2Ftests.json)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/ci.yml?query=branch%3Amain)
+[![Tests linked to stories](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMerito-Solutions%2Fmerito-sdp-amplifiers-kit%2Fbadges%2Ftraceability.json)](docs/conventions/testing.md#linking-tests-to-stories)
+[![SDP Integration](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/sdp-integration.yml/badge.svg)](https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/actions/workflows/sdp-integration.yml)
+<br>
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![OpenText Core SDP 27.1](https://img.shields.io/badge/OpenText%20Core%20SDP-27.1-0b3d91)](#supported-versions)
+[![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-d97757)](https://claude.com/claude-code)
+[![Actions pinned by SHA](https://img.shields.io/badge/actions-pinned%20by%20SHA-success)](.github/workflows)
 
-| Type | What it adds to SDP |
+[Extension types](#extension-types) ·
+[Featured Amplifiers](#featured-amplifiers) ·
+[How it's built](#how-its-built) ·
+[Supported versions](#supported-versions) ·
+[About Merito](#about-merito)
+
+</div>
+
+---
+
+## Why Amplifiers?
+
+OpenText Core Software Delivery Platform (SDP) is where enterprise teams plan, build, test and release
+software. Every team works a little differently, and the fastest way to close that gap is to bring the
+right information and actions to the screens people already use.
+
+**Amplifiers** do exactly that. They are focused extensions, built on SDP's own external action framework,
+that add the panels, buttons, tabs, AI prompts and dashboard widgets your teams need, without leaving SDP
+and without changing the platform.
+
+- **Native to SDP.** Every Amplifier uses a supported SDP extension point, so it looks and behaves like
+  part of the product.
+- **Every extension type covered.** One kit, one SDK and one set of conventions for all five SDP external
+  action types.
+- **Enterprise-ready by default.** Least-privilege CI, actions pinned by commit SHA, no secrets in code and
+  full traceability from requirement to test.
+- **Built by SDP specialists.** Merito implements, migrates and runs OpenText delivery platforms for
+  enterprise and public sector teams.
+
+## Extension types
+
+| | Type | What it adds to SDP | Status |
+| :---: | --- | --- | --- |
+| 🧭 | **Sidebar Plugins** | Context-aware side panels next to a module or an entity's details | Up next |
+| 🔘 | **Toolbar Buttons** | One-click actions on the selected entities in a list or in details | Planned |
+| 🗂️ | **Grid Tabs** | Extra tabs with a grid of related entities, filtered by context | Planned |
+| ✨ | **Aviator Chips** | Ready-made prompt chips for OpenText™ Software Delivery Aviator | Planned |
+| 📊 | **Scripted Widgets** | Dashboard widgets that combine SDP data with data from other tools | Planned |
+
+## Featured Amplifiers
+
+| Amplifier | Type | What it does |
+| --- | --- | --- |
+| **Story Readiness** | Sidebar Plugin | Checks a story's readiness (description, acceptance criteria, estimate and test coverage) and suggests fixes before planning |
+| **Traceability** | Sidebar Plugin | Shows a story's chain from tests to runs to defects in one panel, with coverage gaps flagged |
+| **Bulk Triage** | Sidebar Plugin | Applies triage actions to many selected items at once from the list view, then refreshes the list |
+
+The kit also includes an **Amplifier SDK** with templates for every extension type, and attributed ports
+of OpenText's own extension examples. Screenshots will be added here as each Amplifier ships.
+
+## How it's built
+
+The kit is a working example of an **agentic software delivery lifecycle** on SDP. Work is planned in SDP,
+built with [Claude Code](https://claude.com/claude-code), and every commit, pull request, pipeline run and
+test result flows back to the SDP work item it belongs to.
+
+```mermaid
+flowchart LR
+    A["📋 Plan<br/>Feature and story in SDP"] --> B["🤖 Build<br/>Claude Code picks up the story"]
+    B --> C["🔀 Review<br/>Pull request with work item IDs"]
+    C --> D["⚙️ Verify<br/>GitHub Actions CI"]
+    D --> E["📈 Report<br/>Runs, tests and commits in SDP"]
+    E --> A
+```
+
+**End-to-end traceability, automated.** Branches, commits and pull requests carry SDP work item IDs, so SDP
+links them to the right story. CI results reach SDP through the official
+[OpenText GitHub Actions integration](https://github.com/opentext/sdp-github-actions-integration), and every
+automated test declares the story it covers, so SDP shows test coverage on each story.
+
+```mermaid
+flowchart LR
+    subgraph GitHub
+        PR["Pull request<br/>tagged with the story ID"] --> CI["CI workflow<br/>JUnit results"]
+        CI --> INT["SDP Integration workflow"]
+    end
+    subgraph SDP["OpenText Core SDP"]
+        P["Pipeline runs"]
+        T["Automated tests"]
+        S["Stories and features"]
+    end
+    INT -- "pipeline status" --> P
+    INT -- "test results" --> T
+    INT -- "test-to-story links" --> S
+    PR -- "commits and pull requests" --> S
+```
+
+**Quality gates on every change:**
+
+- CI runs on every pull request and on every merge to `main`, and reports to SDP.
+- Every automated test is tagged with its story and linked in SDP automatically. The badge above shows
+  how many tests are linked.
+- Test classes follow one naming convention and are filed under the matching SDP application module. See
+  [docs/conventions/testing.md](docs/conventions/testing.md).
+- Repository safety checks run on every build. Tenant URLs, IDs and credentials live only in GitHub
+  secrets.
+
+## Supported versions
+
+| Component | Version |
 | --- | --- |
-| **Sidebar Plugins** | Custom side panels for modules or entity details |
-| **Toolbar Buttons** | Buttons on entity lists or details that act on the selected entities |
-| **Grid Tabs** | Tabs with a grid of related entities, filtered by context |
-| **Aviator Chips** | Custom prompt chips in OpenText Aviator |
-| **Scripted Widgets** | Custom dashboard widgets with SDP or external data |
+| OpenText Core Software Delivery Platform | 27.1 (SaaS) |
+| OpenText SDP GitHub Actions integration | 26.4.0 |
 
-Work on the kit is planned in SDP and built with Claude Code. Every change traces back to an SDP work
-item, and CI reports pipeline runs and test results back to SDP.
+New SDP releases are verified as they roll out. Known platform issues and their workarounds are tracked in
+[docs/issue-reports](docs/issue-reports).
 
-The kit is under active development. See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are made.
+## Repository layout
+
+```text
+packages/sdk/              Amplifier SDK shared by every extension
+extensions/
+  sidebar/                 Sidebar Plugins
+  toolbar-button/          Toolbar Buttons
+  grid-tab/                Grid Tabs
+  aviator-chip/            Aviator Chips
+  scripted-widget/         Scripted Widgets
+tests/                     Component, API and end-to-end tests
+docs/conventions/          Engineering conventions
+docs/issue-reports/        Known platform issues and workarounds
+.github/workflows/         CI and SDP integration
+```
+
+## Project status
+
+The kit is in active development. The delivery pipeline, SDP integration and test traceability are live;
+the SDK and the first Amplifiers are next. Watch or star the repository to follow along.
+
+Contributions follow the conventions in [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests from forks are
+not accepted.
 
 ## About Merito
 
-The Merito SDP Amplifiers Kit is built and maintained by [Merito](https://www.merito.com) (Merito Solutions, Inc.).
-Visit [merito.com](https://www.merito.com) to learn more about Merito and how we can help your team.
+[**Merito**](https://www.merito.com) delivers application quality and security across the software
+delivery lifecycle. As an **authorized OpenText reseller and services partner**, Merito helps enterprise and
+public sector teams get more out of OpenText delivery platforms:
+
+- **Implementation** of OpenText Core Software Delivery Platform
+- **Upgrade and migration**, including ALM to Software Delivery Management transitions
+- **DevOps consulting** and CI/CD integration
+- **Managed services, premium support, and training and enablement**
+- **Custom extensions** like the Amplifiers in this kit
+
+**Public sector:** Merito is available through **GSA MAS** (47QSWA18D008F) and **NASA SEWP V**.
+
+Merito is headquartered in Boulder, Colorado, with offices in Bellevue, Washington and London, and
+delivers across North America, EMEA and LATAM.
+
+<div align="center">
+
+[![Book a consultation](https://img.shields.io/badge/Book%20a%20consultation-0b3d91?style=for-the-badge)](https://www.merito.com/book-consultation?interest=opentext)
+[![Visit merito.com](https://img.shields.io/badge/Visit%20merito.com-555555?style=for-the-badge)](https://www.merito.com)
+[![Contact us](https://img.shields.io/badge/Contact%20us-555555?style=for-the-badge)](https://www.merito.com/contact-us)
+
+</div>
 
 ## License
 
-Copyright 2026 Merito Solutions, Inc., doing business as Merito. Licensed under the [Apache License, Version 2.0](LICENSE).
-See [NOTICE](NOTICE) for attributions, which must be kept in redistributions and derivative works.
+Copyright 2026 Merito Solutions, Inc., doing business as Merito. Licensed under the
+[Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attributions, which must be kept in
+redistributions and derivative works.
+
+OpenText, Core Software Delivery Platform and Aviator are trademarks or registered trademarks of Open Text
+Corporation or its affiliates. They are used here only to identify the products this kit works with.
