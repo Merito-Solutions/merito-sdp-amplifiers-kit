@@ -27,6 +27,12 @@ Start every commit message with the work item it delivers:
 - Defect patterns do not apply to pull requests, so a defect fix's PR title must also carry a `feat#` or `us#`.
 - CI must pass. Pull requests are reviewed and merged by a maintainer.
 
+## Dependency updates
+
+Dependabot opens pull requests for dependency updates. They are linked to the standing SDP quality
+story `qs#19010`, so their commits and titles start with `qs#19010:`. Use the same prefix for any manual
+dependency-only update.
+
 ## Never commit
 
 Tenant URLs, shared space or workspace IDs, user names, emails or credentials. Keep local notes in

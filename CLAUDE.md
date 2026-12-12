@@ -90,7 +90,8 @@ docs/                          Public documentation (no tenant-specific values)
 - `SDP Integration` reports CI (and later Deploy) runs, test results and pull requests to SDP. Its
   `workflow_run` trigger only fires once the workflow file is on `main`.
 - Fork pull requests are skipped by design; they never receive secrets.
-- Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates.
+- Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates;
+  its commits and PR titles are prefixed with the standing dependency-update story `qs#19010`.
 - Every workflow declares least-privilege `permissions:`.
 
 ## Testing approach
