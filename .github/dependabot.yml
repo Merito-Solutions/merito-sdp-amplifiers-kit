@@ -1,0 +1,7 @@
+# Proposes updates to pinned GitHub Actions as reviewable pull requests.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
