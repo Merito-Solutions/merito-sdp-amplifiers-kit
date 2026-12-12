@@ -30,6 +30,15 @@ FIND_ATTEMPTS = 12  # SDP creates tests shortly after results are sent
 FIND_DELAY_SECONDS = 10
 
 
+def query_value(text):
+    """Escape a value for an SDP query string.
+
+    SDP treats ' and " as string delimiters even inside ^...^, so a test name
+    such as "matches the repo's" must be escaped (defect#20008).
+    """
+    return re.sub(r"""([\\'"^])""", r"\\\1", text)
+
+
 def read_tagged_tests(results_dir):
     """Return {(class_name, test_name): {work_item_id, ...}} from JUnit files."""
     tagged = {}
@@ -76,7 +85,7 @@ class Sdp:
         )
 
     def find_test(self, class_name, name):
-        query = f'"class_name EQ ^{class_name}^;name EQ ^{name}^"'
+        query = f'"class_name EQ ^{query_value(class_name)}^;name EQ ^{query_value(name)}^"'
         url = (
             f"{self.api}/tests?fields=id,name,covered_content"
             f"&query={urllib.parse.quote(query)}"
@@ -102,12 +111,17 @@ def main():
 
     for (class_name, name), wanted in sorted(tagged.items()):
         test = None
-        for attempt in range(FIND_ATTEMPTS):
-            test = sdp.find_test(class_name, name)
-            if test:
-                break
-            if attempt < FIND_ATTEMPTS - 1:
-                time.sleep(FIND_DELAY_SECONDS)
+        try:
+            for attempt in range(FIND_ATTEMPTS):
+                test = sdp.find_test(class_name, name)
+                if test:
+                    break
+                if attempt < FIND_ATTEMPTS - 1:
+                    time.sleep(FIND_DELAY_SECONDS)
+        except urllib.error.HTTPError as err:
+            print(f"FAIL  {name}: SDP returned HTTP {err.code} when looking up the test")
+            failed += 1
+            continue
         if not test:
             print(f"FAIL  {class_name} / {name}: test not found in SDP")
             failed += 1
