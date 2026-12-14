@@ -66,7 +66,7 @@ and without changing the platform.
 
 | Amplifier | Type | What it does |
 | --- | --- | --- |
-| **Story Readiness** | Sidebar Plugin | Checks a story's readiness (description, acceptance criteria, estimate and test coverage) and suggests fixes before planning |
+| **[Story Readiness](extensions/sidebar/story-readiness)** | Sidebar Plugin | Checks a story's readiness (description, acceptance criteria, estimate and test coverage) and suggests fixes before planning |
 | **Traceability** | Sidebar Plugin | Shows a story's chain from tests to runs to defects in one panel, with coverage gaps flagged |
 | **Bulk Triage** | Sidebar Plugin | Applies triage actions to many selected items at once from the list view, then refreshes the list |
 

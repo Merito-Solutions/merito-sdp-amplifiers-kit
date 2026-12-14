@@ -30,8 +30,8 @@ function setup(entityIds: string[]) {
   const sdp = createMockSdp({ entityIds, entityType: 'story' });
   const root = { innerHTML: '' };
   const { load, pending } = manualLoad();
-  const stop = startApp({ root, window: sdp.window, bridge: createBridge(sdp.context, sdp), load });
-  return { sdp, root, pending, stop };
+  const app = startApp({ root, window: sdp.window, bridge: createBridge(sdp.context, sdp), load });
+  return { sdp, root, pending, app, stop: app.stop };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -52,8 +52,8 @@ describe('Story Readiness', () => {
     pending.get('1001')?.resolve(story('1001', 'Login works'));
     await settle();
     expect(root.innerHTML).toContain('<h2>Login works</h2>');
-    expect(root.innerHTML).toContain('<dt>Story points</dt><dd>3</dd>');
-    expect(root.innerHTML).toContain('<dt>Tests</dt><dd>2</dd>');
+    expect(root.innerHTML).toContain('<span class="detail">3 points</span>');
+    expect(root.innerHTML).toContain('<span class="detail">2 tests</span>');
     stop();
   });
 
@@ -105,8 +105,8 @@ describe('Story Readiness', () => {
       story: { ...story('1', '<b>x</b>'), phase: undefined, storyPoints: undefined },
     });
     expect(html).toContain('<h2>&#60;b&#62;x&#60;/b&#62;</h2>');
-    expect(html).toContain('<dt>Phase</dt><dd>Unknown</dd>');
-    expect(html).toContain('<dt>Story points</dt><dd>None</dd>');
+    expect(html).toContain('Phase: Unknown');
+    expect(html).toContain('<span class="detail">Not estimated</span>');
     expect(render({ kind: 'error', id: '1', message: '<i>' })).toContain('&#60;i&#62;');
   });
 
@@ -122,5 +122,71 @@ describe('Story Readiness', () => {
       }),
     ).toThrow();
     expect(sdp.messagesNamed('octane_report_error')).toHaveLength(1);
+  });
+});
+
+const readyStory: ReadinessStory = {
+  ...story('1001', 'Ready story'),
+  description:
+    '<p>As a planner I want every story checked before planning so that the team never commits to work it does not yet understand well enough</p><p><strong>Acceptance criteria</strong></p><ul><li>It works</li></ul>',
+};
+
+describe('Story Readiness checklist', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#20014', 'work_item');
+  });
+
+  it('shows Ready with every rule passed and no fixes', () => {
+    const html = render({ kind: 'loaded', story: readyStory });
+    expect(html).toContain(
+      '<p class="verdict ready"><strong>Ready</strong>: 4 of 4 rules passed</p>',
+    );
+    expect(html.match(/<li class="pass"><span class="status">Pass<\/span>/g)).toHaveLength(4);
+    expect(html).not.toContain('class="fix"');
+    expect(html).toContain('<ul class="rules">');
+    expect(html).toContain('Phase: New');
+  });
+
+  it('shows Not ready, each failed rule in text and its suggested fix', () => {
+    const html = render({
+      kind: 'loaded',
+      story: { ...readyStory, storyPoints: undefined, testCount: 0 },
+    });
+    expect(html).toContain('<strong>Not ready</strong>: 2 of 4 rules passed');
+    expect(html).toContain(
+      '<li class="fail"><span class="status">Fail</span> <strong>Estimate</strong> <span class="detail">Not estimated</span><p class="fix">Estimate the story in story points with the team.</p></li>',
+    );
+    expect(html).toContain('<strong>Test coverage</strong> <span class="detail">0 tests</span>');
+  });
+
+  it('escapes the suggested fixes', () => {
+    const html = render({ kind: 'loaded', story: { ...readyStory, description: '' } });
+    expect(html).toContain('As a &#60;role&#62;, I want &#60;goal&#62;');
+  });
+
+  it('reloads and re-checks the story on Refresh', async () => {
+    const { root, pending, app } = setup(['1001']);
+    pending.get('1001')?.resolve({ ...readyStory, testCount: 0 });
+    await settle();
+    expect(root.innerHTML).toContain('Not ready');
+    expect(root.innerHTML).toContain('data-action="refresh"');
+
+    app.refresh();
+    expect(root.innerHTML).toContain('Loading story 1001');
+    pending.get('1001')?.resolve(readyStory);
+    await settle();
+    expect(root.innerHTML).toContain('<strong>Ready</strong>');
+    app.stop();
+  });
+
+  it('offers Refresh after an error, and not when nothing is selected', () => {
+    expect(render({ kind: 'error', id: '1', message: 'x' })).toContain('data-action="refresh"');
+    expect(render({ kind: 'select' })).not.toContain('data-action="refresh"');
+  });
+
+  it('refreshes to the select prompt when nothing is selected', () => {
+    const { root, app } = setup([]);
+    app.refresh();
+    expect(root.innerHTML).toContain('Select one story');
   });
 });

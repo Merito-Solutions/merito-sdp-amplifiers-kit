@@ -7,5 +7,13 @@ const root = document.getElementById('app');
 if (root) {
   const context = parseContext();
   const api = restClientFromContext(context, { clientType: 'merito-story-readiness' });
-  startApp({ root, window, bridge: createBridge(context), load: (id) => loadStory(api, id) });
+  const app = startApp({
+    root,
+    window,
+    bridge: createBridge(context),
+    load: (id) => loadStory(api, id),
+  });
+  root.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('[data-action="refresh"]')) app.refresh();
+  });
 }

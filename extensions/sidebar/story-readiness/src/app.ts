@@ -1,5 +1,6 @@
 import type { AmplifierContext, Bridge, ContextSource } from '@merito-sdp-amplifiers/sdk';
 import { onContextChange, parseContext, SdpRestError } from '@merito-sdp-amplifiers/sdk';
+import { checkReadiness } from './rules.ts';
 import type { ReadinessStory } from './story.ts';
 
 export type ViewState =
@@ -23,6 +24,25 @@ export function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+const REFRESH = '<button type="button" data-action="refresh">Refresh</button>';
+
+function renderChecklist(story: ReadinessStory): string {
+  const readiness = checkReadiness(story);
+  const rules = readiness.results
+    .map((rule) => {
+      const status = rule.passed ? 'Pass' : 'Fail';
+      const fix = rule.fix ? `<p class="fix">${escapeHtml(rule.fix)}</p>` : '';
+      return `<li class="${status.toLowerCase()}"><span class="status">${status}</span> <strong>${rule.label}</strong> <span class="detail">${escapeHtml(rule.detail)}</span>${fix}</li>`;
+    })
+    .join('');
+  const verdict = readiness.ready ? 'Ready' : 'Not ready';
+  return `<h2>${escapeHtml(story.name)}</h2>
+<p class="verdict ${readiness.ready ? 'ready' : 'not-ready'}"><strong>${verdict}</strong>: ${readiness.passed} of ${readiness.total} rules passed</p>
+<ul class="rules">${rules}</ul>
+<p class="meta">Phase: ${escapeHtml(story.phase ?? 'Unknown')}</p>
+${REFRESH}`;
+}
+
 function renderBody(state: ViewState): string {
   switch (state.kind) {
     case 'select':
@@ -30,17 +50,9 @@ function renderBody(state: ViewState): string {
     case 'loading':
       return `<p aria-busy="true">Loading story ${escapeHtml(state.id)}…</p>`;
     case 'error':
-      return `<p role="alert">Couldn't load story ${escapeHtml(state.id)}: ${escapeHtml(state.message)}</p>`;
-    case 'loaded': {
-      const { story } = state;
-      const rows: [string, string][] = [
-        ['Phase', story.phase ?? 'Unknown'],
-        ['Story points', story.storyPoints === undefined ? 'None' : String(story.storyPoints)],
-        ['Tests', String(story.testCount)],
-      ];
-      const list = rows.map(([label, value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`);
-      return `<h2>${escapeHtml(story.name)}</h2><dl>${list.join('')}</dl>`;
-    }
+      return `<p role="alert">Couldn't load story ${escapeHtml(state.id)}: ${escapeHtml(state.message)}</p>${REFRESH}`;
+    case 'loaded':
+      return renderChecklist(state.story);
   }
 }
 
@@ -59,18 +71,28 @@ export interface AppOptions {
   readonly load: (id: string) => Promise<ReadinessStory>;
 }
 
+export interface App {
+  /** Reloads the selected story and re-runs the rules. */
+  refresh(): void;
+  /** Stops following the selection and ignores loads still in flight. */
+  stop(): void;
+}
+
 /**
- * Loads the selected story and shows it, again whenever the selection changes. A load that finishes
- * after the user has selected another story is ignored. Returns a stop function.
+ * Loads the selected story and shows its readiness checklist, again whenever the selection changes or
+ * the user clicks Refresh. A load that finishes after a newer one has started is ignored.
  */
-export function startApp({ root, window, bridge, load }: AppOptions): () => void {
+export function startApp({ root, window, bridge, load }: AppOptions): App {
   let current = 0;
+  // Set by the first check, which runs before startApp returns.
+  let context!: AmplifierContext;
   const show = (state: ViewState) => {
     root.innerHTML = render(state);
   };
-  const check = (context: AmplifierContext) => {
+  const check = (next: AmplifierContext) => {
+    context = next;
     const request = ++current;
-    const id = selectedId(context);
+    const id = selectedId(next);
     if (!id) {
       show({ kind: 'select' });
       return;
@@ -89,8 +111,11 @@ export function startApp({ root, window, bridge, load }: AppOptions): () => void
     throw error;
   }
   const stop = onContextChange(check, window);
-  return () => {
-    current++;
-    stop();
+  return {
+    refresh: () => check(context),
+    stop: () => {
+      current++;
+      stop();
+    },
   };
 }
