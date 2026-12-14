@@ -13,9 +13,11 @@ Context-aware side panels that open next to a module or an entity's details.
 - **[Story Readiness](story-readiness)**: checks a story's readiness (description, acceptance criteria,
   estimate and test coverage), suggests fixes and applies the simple ones in one click.
 
+- **[Traceability](traceability)** (in development): shows a story's chain from tests to runs to
+  defects, with coverage gaps flagged.
+
 Planned:
 
-- **Traceability**: shows a story's chain from tests to runs to defects, with coverage gaps flagged
 - **Bulk Triage**: applies triage actions to many selected items at once from the list view
 - Attributed ports of OpenText's sidebar examples
 
