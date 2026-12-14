@@ -7,6 +7,21 @@ next to a story's details in the Backlog module.
 > **In development.** The panel currently loads the story and shows its phase, story points and test
 > count. The readiness checklist and one-click fixes are next.
 
+## Readiness rules
+
+A story is **Ready** only when every rule passes. Each failed rule comes with a suggested fix.
+
+| Rule | Passes when |
+|---|---|
+| **Description** | The description has at least 20 words outside the acceptance criteria |
+| **Acceptance criteria** | The description has an "Acceptance criteria" heading followed by at least one non-empty list item, or at least one Given/When/Then scenario |
+| **Estimate** | Story points are set and greater than zero |
+| **Test coverage** | At least one test covers the story |
+
+SDP has no acceptance criteria field, so the rules read the description. The heading can be any element
+(a paragraph, bold text or a heading), in any case, with or without a colon. The rules are in
+[`src/rules.ts`](src/rules.ts).
+
 ## What it reads
 
 When you select one story, the panel makes two REST reads with your SDP session. It never writes.
