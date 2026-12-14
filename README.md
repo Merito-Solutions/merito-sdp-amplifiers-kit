@@ -117,6 +117,8 @@ flowchart LR
   how many tests are linked.
 - Test classes follow one naming convention and are filed under the matching SDP application module. See
   [docs/conventions/testing.md](docs/conventions/testing.md).
+- Every work item is estimated in story points that count the people as well as the agent. See
+  [Estimating agentic work](docs/conventions/estimation.md).
 - Repository safety checks run on every build. Tenant URLs, IDs and credentials live only in GitHub
   secrets.
 - Secret scanning blocks credentials and SDP tenant values at commit time and again in CI, with GitHub
