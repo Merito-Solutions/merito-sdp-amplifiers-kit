@@ -7,6 +7,20 @@ story's details in the Backlog module.
 > **In development.** The panel currently loads the chain and shows a summary. Coverage gaps and the
 > full chain view are next.
 
+## Coverage gaps
+
+The panel flags these gaps, each naming the entity it's about and what to do next:
+
+| Gap | When |
+|---|---|
+| **No tests** | No test covers the story |
+| **Never run** | A covering test has no run |
+| **Failed without a defect** | A test's latest run failed, and no defect is linked to that run and no open defect to the test |
+| **Open defect** | A defect in the chain is in any phase except Closed, Proposed Closed, Deferred, Duplicate or Rejected |
+
+Phase and status names are SDP's defaults. The rules are in [`src/gaps.ts`](src/gaps.ts), and a
+workspace that renames them can pass its own names.
+
 ## What it reads
 
 When you select one story, the panel makes at most four REST reads with your SDP session. It never
