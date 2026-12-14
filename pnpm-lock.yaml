@@ -237,6 +237,12 @@ importers:
         specifier: workspace:*
         version: link:../../../packages/sdk
 
+  extensions/sidebar/story-readiness:
+    dependencies:
+      '@merito-sdp-amplifiers/sdk':
+        specifier: workspace:*
+        version: link:../../../packages/sdk
+
   extensions/toolbar-button/hello-world:
     dependencies:
       '@merito-sdp-amplifiers/sdk':

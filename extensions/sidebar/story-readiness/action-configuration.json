@@ -1,0 +1,12 @@
+{
+  "name": "merito-story-readiness",
+  "title": "Story Readiness",
+  "entity_type": ["story"],
+  "views": ["details"],
+  "icon": "details",
+  "url": "{bundle_url}/story-readiness/index.html?shared_space={shared_space}&workspace={workspace}&octane_url={octane_url}&xsrf_token={xsrf_token}&user_login={user_login}#entity_ids={entity_ids}&entity_type={entity_type}&query={query}&all_selected={all_selected}",
+  "mode": {
+    "name": "side_panel",
+    "modules": ["backlog"]
+  }
+}

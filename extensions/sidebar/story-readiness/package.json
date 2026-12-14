@@ -1,0 +1,17 @@
+{
+  "name": "@merito-sdp-amplifiers/sidebar-story-readiness",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Story Readiness: a Merito SDP Amplifier sidebar plugin",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "bundle": "vite build && cp action-configuration.json dist/"
+  },
+  "dependencies": {
+    "@merito-sdp-amplifiers/sdk": "workspace:*"
+  }
+}
