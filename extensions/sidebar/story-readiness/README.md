@@ -4,8 +4,13 @@ A sidebar plugin for OpenText Core Software Delivery Platform (SDP) that checks 
 to plan: it has a description, acceptance criteria, an estimate and at least one covering test. Open it
 next to a story's details in the Backlog module.
 
-> **In development.** The panel currently loads the story and shows its phase, story points and test
-> count. The readiness checklist and one-click fixes are next.
+## The panel
+
+The panel shows **Ready** or **Not ready**, how many rules passed, and a checklist with each rule's
+status (**Pass** or **Fail**), what it found and, for a failed rule, a suggested fix. Selecting another
+story re-checks it without reloading the panel. **Refresh** reloads the story after you edit it.
+
+> **In development.** One-click fixes for missing acceptance criteria and estimates are next.
 
 ## Readiness rules
 

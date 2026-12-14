@@ -38,3 +38,49 @@ h2 {
 [role='alert'] {
   color: #a4262c;
 }
+
+.verdict {
+  margin: 0 0 8px;
+}
+
+.verdict.ready strong {
+  color: #107c10;
+}
+
+.verdict.not-ready strong {
+  color: #a4262c;
+}
+
+.rules {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.rules li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.rules .status {
+  display: inline-block;
+  min-width: 3em;
+  font-weight: 600;
+}
+
+.rules .pass .status {
+  color: #107c10;
+}
+
+.rules .fail .status {
+  color: #a4262c;
+}
+
+.rules .detail,
+.meta {
+  color: #666;
+}
+
+.fix {
+  margin: 4px 0 0 3em;
+}
