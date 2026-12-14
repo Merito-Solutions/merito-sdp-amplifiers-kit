@@ -29,3 +29,60 @@ dd {
   margin: 0;
   word-break: break-all;
 }
+
+h2 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.chain {
+  padding-left: 0;
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.chain li {
+  margin: 3px 0;
+}
+
+.gaps {
+  border-left: 3px solid #a4262c;
+  padding: 4px 8px;
+  margin-bottom: 12px;
+}
+
+.gaps h2,
+.gap-flag {
+  color: #a4262c;
+}
+
+.gap-flag {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.no-gaps strong,
+.status-passed {
+  color: #107c10;
+}
+
+.status-failed {
+  color: #a4262c;
+}
+
+.status,
+.date,
+.action,
+.status-none {
+  color: #666;
+}
+
+.status-passed,
+.status-failed {
+  font-weight: 600;
+}

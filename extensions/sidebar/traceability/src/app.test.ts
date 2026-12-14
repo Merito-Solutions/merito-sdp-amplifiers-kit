@@ -49,14 +49,15 @@ describe('Traceability', () => {
     expect(setup(['1', '2']).root.innerHTML).toContain('Select one story');
   });
 
-  it('shows loading, then a summary of the chain', async () => {
+  it('shows loading, then the chain with links into SDP', async () => {
     const { root, pending, app } = setup(['1001']);
     expect(root.innerHTML).toContain('aria-busy="true">Loading story 1001');
     pending.get('1001')?.resolve(chain('1001'));
     await settle();
-    expect(root.innerHTML).toContain('<dt>Tests</dt><dd>2</dd>');
-    expect(root.innerHTML).toContain('<dt>Tests with a run</dt><dd>1</dd>');
-    expect(root.innerHTML).toContain('<dt>Defects</dt><dd>0</dd>');
+    expect(root.innerHTML).toContain('href="https://sdp.example.com/ui/entity-navigation?p=');
+    expect(root.innerHTML).toContain('&#38;entityType=test&#38;id=11"');
+    expect(root.innerHTML).toContain('1 gap');
+    expect(root.innerHTML).toContain('data-action="refresh"');
     expect(root.innerHTML).not.toContain('role="status"');
     app.stop();
   });
@@ -97,7 +98,7 @@ describe('Traceability', () => {
     pending.get('1')?.resolve(chain('1'));
     pending.get('1')?.reject(new Error('late'));
     await settle();
-    expect(root.innerHTML).toContain('<h2>Story 2</h2>');
+    expect(root.innerHTML).toContain('Story 2</a>');
     sdp.select([]);
     expect(root.innerHTML).toContain('Select one story');
 

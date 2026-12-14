@@ -1,14 +1,13 @@
 import type { AmplifierContext, Bridge, ContextSource } from '@merito-sdp-amplifiers/sdk';
 import { onContextChange, parseContext, SdpRestError } from '@merito-sdp-amplifiers/sdk';
 import type { Chain } from './chain.ts';
+import { type EntityLink, entityLinks, escapeHtml, renderChain } from './view.ts';
 
 export type ViewState =
   | { readonly kind: 'select' }
   | { readonly kind: 'loading'; readonly id: string }
   | { readonly kind: 'loaded'; readonly chain: Chain }
   | { readonly kind: 'error'; readonly id: string; readonly message: string };
-
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** The single selected story's ID, or undefined when none or several are selected. */
 export function selectedId(context: AmplifierContext): string | undefined {
@@ -25,21 +24,7 @@ export function describeError(error: unknown): string {
 
 const REFRESH = '<button type="button" data-action="refresh">Refresh</button>';
 
-function renderSummary(chain: Chain): string {
-  const ran = chain.tests.filter((t) => t.latestRun).length;
-  const rows: [string, string][] = [
-    ['Tests', String(chain.tests.length)],
-    ['Tests with a run', String(ran)],
-    ['Defects', String(chain.defects.length)],
-  ];
-  const list = rows.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join('');
-  const truncated = chain.runsTruncated
-    ? '<p role="status">Some latest runs may be missing: the story has more runs than the panel reads.</p>'
-    : '';
-  return `<h2>Story ${escapeHtml(chain.storyId)}</h2><dl>${list}</dl>${truncated}${REFRESH}`;
-}
-
-function renderBody(state: ViewState): string {
+function renderBody(state: ViewState, link: EntityLink): string {
   switch (state.kind) {
     case 'select':
       return '<p>Select one story to see its tests, runs and defects.</p>';
@@ -48,12 +33,13 @@ function renderBody(state: ViewState): string {
     case 'error':
       return `<p role="alert">Couldn't load story ${escapeHtml(state.id)}: ${escapeHtml(state.message)}</p>${REFRESH}`;
     case 'loaded':
-      return renderSummary(state.chain);
+      return renderChain(state.chain, link) + REFRESH;
   }
 }
 
-export function render(state: ViewState): string {
-  return `<h1>Traceability</h1>${renderBody(state)}`;
+/** Renders the panel. Without a link builder, items are shown as text. */
+export function render(state: ViewState, link: EntityLink = () => undefined): string {
+  return `<h1>Traceability</h1>${renderBody(state, link)}`;
 }
 
 export interface AppOptions {
@@ -83,7 +69,7 @@ export function startApp({ root, window, bridge, load }: AppOptions): App {
   // Set by the first check, which runs before startApp returns.
   let context!: AmplifierContext;
   const show = (state: ViewState) => {
-    root.innerHTML = render(state);
+    root.innerHTML = render(state, entityLinks(context));
   };
   const check = (next: AmplifierContext) => {
     context = next;

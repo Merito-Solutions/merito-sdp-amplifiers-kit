@@ -4,8 +4,18 @@ A sidebar plugin for OpenText Core Software Delivery Platform (SDP) that shows a
 tests that cover it, to each test's latest run, to the defects found along the way. Open it next to a
 story's details in the Backlog module.
 
-> **In development.** The panel currently loads the chain and shows a summary. Coverage gaps and the
-> full chain view are next.
+## The panel
+
+The panel lists the gaps at the top with a count, each with what to do next. Below them is the chain as
+nested lists:
+
+- The story.
+- Each test that covers it, with its latest run's status and date.
+- The defects found along the way, each under the run, the test or the story it belongs to.
+
+Statuses and phases are shown in text as well as color, and each gap is also flagged with **Gap** next
+to its item. Every item links to its page in SDP, which opens in a new tab. **Refresh** reloads the
+chain.
 
 ## Coverage gaps
 
