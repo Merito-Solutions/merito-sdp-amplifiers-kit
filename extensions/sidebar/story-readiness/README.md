@@ -10,7 +10,18 @@ The panel shows **Ready** or **Not ready**, how many rules passed, and a checkli
 status (**Pass** or **Fail**), what it found and, for a failed rule, a suggested fix. Selecting another
 story re-checks it without reloading the panel. **Refresh** reloads the story after you edit it.
 
-> **In development.** One-click fixes for missing acceptance criteria and estimates are next.
+## One-click fixes
+
+Two failed rules can be fixed from the panel. Nothing is saved until you click.
+
+| Rule | Fix | What it saves |
+|---|---|---|
+| **Acceptance criteria** | **Add acceptance criteria** | Appends an "Acceptance criteria" heading and one empty list item to the description, keeping the existing text. The rule keeps failing until you write the criterion in SDP. |
+| **Estimate** | Enter points, then **Save estimate** | Sets story points to a whole number from 1 to 999 |
+
+After a save, the panel asks SDP to refresh the story (`octane_refresh_entity`) and re-checks it. If the
+save fails, the panel shows why and the story is unchanged. The description and test coverage rules
+have no automatic fix; their suggestions say what to do.
 
 ## Readiness rules
 
@@ -27,9 +38,10 @@ SDP has no acceptance criteria field, so the rules read the description. The hea
 (a paragraph, bold text or a heading), in any case, with or without a colon. The rules are in
 [`src/rules.ts`](src/rules.ts).
 
-## What it reads
+## What it reads and writes
 
-When you select one story, the panel makes two REST reads with your SDP session. It never writes.
+When you select one story, the panel makes two REST reads with your SDP session. It writes only when
+you click a fix: `PUT stories/<id>` with SDP's `XSRF-HEADER`.
 
 | Request | Why |
 |---|---|
