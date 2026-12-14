@@ -10,8 +10,8 @@ Context-aware side panels that open next to a module or an entity's details.
   changes. It's the generated starting point.
 - **[Setup Check](setup-check)**: checks that a tenant is ready for Amplifiers: URL tokens, REST reads
   and writes with SDP's XSRF header, and SDP events.
-- **[Story Readiness](story-readiness)** (in development): checks a story's readiness (description,
-  acceptance criteria, estimate and test coverage) and suggests fixes.
+- **[Story Readiness](story-readiness)**: checks a story's readiness (description, acceptance criteria,
+  estimate and test coverage), suggests fixes and applies the simple ones in one click.
 
 Planned:
 

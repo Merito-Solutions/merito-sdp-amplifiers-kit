@@ -2,6 +2,7 @@ import { createBridge, SdpRestError } from '@merito-sdp-amplifiers/sdk';
 import { createMockSdp } from '@merito-sdp-amplifiers/sdk/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { describeError, render, startApp } from './app.ts';
+import { CRITERIA_TEMPLATE, type StoryChange } from './fixes.ts';
 import type { ReadinessStory } from './story.ts';
 
 const story = (id: string, name = `Story ${id}`): ReadinessStory => ({
@@ -26,12 +27,35 @@ function manualLoad() {
   return { load, pending };
 }
 
+/** A save whose promises the test settles by hand. */
+function manualSave() {
+  const calls: { resolve: () => void; reject: (e: unknown) => void }[] = [];
+  return {
+    calls,
+    next: () =>
+      new Promise<void>((resolve, reject) => {
+        calls.push({ resolve, reject });
+      }),
+  };
+}
+
 function setup(entityIds: string[]) {
   const sdp = createMockSdp({ entityIds, entityType: 'story' });
   const root = { innerHTML: '' };
   const { load, pending } = manualLoad();
-  const app = startApp({ root, window: sdp.window, bridge: createBridge(sdp.context, sdp), load });
-  return { sdp, root, pending, app, stop: app.stop };
+  const saves: { id: string; change: StoryChange }[] = [];
+  const saving = manualSave();
+  const app = startApp({
+    root,
+    window: sdp.window,
+    bridge: createBridge(sdp.context, sdp),
+    load,
+    save: (id, change) => {
+      saves.push({ id, change });
+      return saving.next();
+    },
+  });
+  return { sdp, root, pending, app, stop: app.stop, saves, saving };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -119,6 +143,7 @@ describe('Story Readiness', () => {
         window,
         bridge: createBridge(sdp.context, sdp),
         load: manualLoad().load,
+        save: manualSave().next,
       }),
     ).toThrow();
     expect(sdp.messagesNamed('octane_report_error')).toHaveLength(1);
@@ -154,7 +179,7 @@ describe('Story Readiness checklist', () => {
     });
     expect(html).toContain('<strong>Not ready</strong>: 2 of 4 rules passed');
     expect(html).toContain(
-      '<li class="fail"><span class="status">Fail</span> <strong>Estimate</strong> <span class="detail">Not estimated</span><p class="fix">Estimate the story in story points with the team.</p></li>',
+      '<li class="fail"><span class="status">Fail</span> <strong>Estimate</strong> <span class="detail">Not estimated</span><div class="fix"><p>Estimate the story in story points with the team.</p>',
     );
     expect(html).toContain('<strong>Test coverage</strong> <span class="detail">0 tests</span>');
   });
@@ -188,5 +213,134 @@ describe('Story Readiness checklist', () => {
     const { root, app } = setup([]);
     app.refresh();
     expect(root.innerHTML).toContain('Select one story');
+  });
+});
+
+describe('Story Readiness fixes in the panel', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#23002', 'work_item');
+  });
+
+  const notReady: ReadinessStory = {
+    ...readyStory,
+    description: '<p>Too short.</p>',
+    storyPoints: undefined,
+    testCount: 0,
+  };
+
+  async function loaded(value: ReadinessStory = notReady) {
+    const env = setup(['1001']);
+    env.pending.get('1001')?.resolve(value);
+    await settle();
+    return env;
+  }
+
+  it('offers fixes only for failed acceptance criteria and estimate rules', () => {
+    const html = render({ kind: 'loaded', story: notReady });
+    expect(html).toContain('data-action="add-criteria">Add acceptance criteria</button>');
+    expect(html).toContain('<input id="story-points" type="number" min="1"');
+    expect(html).toContain('data-action="save-estimate">Save estimate</button>');
+    expect(html.match(/<div class="fix">/g)).toHaveLength(4);
+    expect(html.match(/<button/g)).toHaveLength(3);
+    expect(render({ kind: 'loaded', story: readyStory })).not.toContain('data-action="add-');
+  });
+
+  it('appends the criteria template, asks SDP to refresh the story and re-checks it', async () => {
+    const { sdp, root, app, saves, saving, pending } = await loaded();
+    const done = app.applyFix({ kind: 'criteria' });
+    expect(root.innerHTML).toContain('aria-busy="true">Saving…');
+    expect(root.innerHTML).toContain('data-action="add-criteria" disabled>');
+    expect(saves).toEqual([
+      { id: '1001', change: { description: `<p>Too short.</p>${CRITERIA_TEMPLATE}` } },
+    ]);
+
+    saving.calls[0]?.resolve();
+    await done;
+    expect(sdp.messagesNamed('octane_refresh_entity')[0]?.data).toEqual({
+      entity_type: 'story',
+      entity_ids: ['1001'],
+    });
+    expect(root.innerHTML).toContain('Loading story 1001');
+    pending.get('1001')?.resolve(readyStory);
+    await settle();
+    expect(root.innerHTML).toContain('<strong>Ready</strong>');
+    app.stop();
+  });
+
+  it('saves a valid estimate', async () => {
+    const { app, saves, saving } = await loaded();
+    const done = app.applyFix({ kind: 'estimate', points: ' 5 ' });
+    saving.calls[0]?.resolve();
+    await done;
+    expect(saves).toEqual([{ id: '1001', change: { story_points: 5 } }]);
+  });
+
+  it('refuses an invalid estimate without calling SDP', async () => {
+    const { root, app, saves } = await loaded();
+    await app.applyFix({ kind: 'estimate', points: '2.5' });
+    expect(saves).toHaveLength(0);
+    expect(root.innerHTML).toContain(
+      'role="alert">Couldn\'t save the fix: Enter a whole number of story points from 1 to 999',
+    );
+  });
+
+  it('shows a failed save and leaves the story unchanged', async () => {
+    const { sdp, root, app, saving } = await loaded();
+    const done = app.applyFix({ kind: 'criteria' });
+    saving.calls[0]?.reject(new SdpRestError('PUT', 'stories/1001', 403, undefined, 'x'));
+    await done;
+    expect(root.innerHTML).toContain("Couldn't save the fix: SDP answered HTTP 403");
+    expect(root.innerHTML).toContain('<strong>Not ready</strong>');
+    expect(root.innerHTML).not.toContain('disabled');
+    expect(sdp.messagesNamed('octane_refresh_entity')).toHaveLength(0);
+  });
+
+  it('ignores clicks while saving and when no story is loaded', async () => {
+    const { app, saves } = await loaded();
+    void app.applyFix({ kind: 'criteria' });
+    await app.applyFix({ kind: 'criteria' });
+    expect(saves).toHaveLength(1);
+
+    const empty = setup([]);
+    await empty.app.applyFix({ kind: 'criteria' });
+    expect(empty.saves).toHaveLength(0);
+  });
+
+  it('ignores a save that finishes after the selection changed', async () => {
+    const { sdp, root, app, saving } = await loaded();
+    const done = app.applyFix({ kind: 'criteria' });
+    sdp.select(['2002']);
+    saving.calls[0]?.reject(new Error('late'));
+    await done;
+    expect(root.innerHTML).toContain('Loading story 2002');
+
+    const second = await loaded();
+    const finished = second.app.applyFix({ kind: 'criteria' });
+    second.sdp.select([]);
+    second.saving.calls[0]?.resolve();
+    await finished;
+    expect(second.root.innerHTML).toContain('Select one story');
+    expect(second.sdp.messagesNamed('octane_refresh_entity')).toHaveLength(1);
+  });
+
+  it('refreshes the story when SDP passes no entity type', async () => {
+    const sdp = createMockSdp({ entityIds: ['1001'], entityType: '' });
+    const { load, pending } = manualLoad();
+    const saving = manualSave();
+    const app = startApp({
+      root: { innerHTML: '' },
+      window: sdp.window,
+      bridge: createBridge(sdp.context, sdp),
+      load,
+      save: saving.next,
+    });
+    pending.get('1001')?.resolve(notReady);
+    await settle();
+    const done = app.applyFix({ kind: 'criteria' });
+    saving.calls[0]?.resolve();
+    await done;
+    expect(sdp.messagesNamed('octane_refresh_entity')[0]?.data).toMatchObject({
+      entity_type: 'story',
+    });
   });
 });
