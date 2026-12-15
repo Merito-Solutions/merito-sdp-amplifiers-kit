@@ -3,7 +3,7 @@
  * defects linked to the story, its tests or those runs. Reads only, in at most four requests whatever
  * the number of tests.
  */
-import type { EntityList, RestClient } from '@merito-sdp-amplifiers/sdk';
+import { type EntityList, expectSubtype, type RestClient } from '@merito-sdp-amplifiers/sdk';
 
 /** The most tests the panel reads. */
 export const TEST_LIMIT = 500;
@@ -90,15 +90,18 @@ export async function loadChain(api: RestClient, storyId: string): Promise<Chain
     throw new Error(`"${storyId}" is not a story ID`);
   }
 
-  const [testList, story] = await Promise.all([
-    api.get<EntityList<TestResponse>>('tests', {
-      fields: ['id', 'name', 'subtype'],
-      query: `"covered_content EQ {id EQ ${storyId}}"`,
-      orderBy: 'id',
-      limit: TEST_LIMIT,
-    }),
-    api.get<StoryDefectsResponse>(`stories/${storyId}`, { fields: ['id', 'defects'] }),
-  ]);
+  // SDP can show the panel on defects and quality stories too (defect#19026): say so instead of failing.
+  const [testList, story] = await expectSubtype(api, storyId, 'story', () =>
+    Promise.all([
+      api.get<EntityList<TestResponse>>('tests', {
+        fields: ['id', 'name', 'subtype'],
+        query: `"covered_content EQ {id EQ ${storyId}}"`,
+        orderBy: 'id',
+        limit: TEST_LIMIT,
+      }),
+      api.get<StoryDefectsResponse>(`stories/${storyId}`, { fields: ['id', 'defects'] }),
+    ]),
+  );
   const testIds = testList.data.map((t) => String(t.id));
   const storyDefectIds = (story.defects?.data ?? []).map((d) => String(d.id));
 

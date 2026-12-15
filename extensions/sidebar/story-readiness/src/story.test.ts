@@ -1,4 +1,4 @@
-import { restClientFromContext } from '@merito-sdp-amplifiers/sdk';
+import { restClientFromContext, WrongSubtypeError } from '@merito-sdp-amplifiers/sdk';
 import { createMockSdp } from '@merito-sdp-amplifiers/sdk/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { isStoryId, loadStory } from './story.ts';
@@ -73,5 +73,21 @@ describe('Story Readiness loading', () => {
     expect(isStoryId('1} || id GT {0')).toBe(false);
     await expect(loadStory(api, '1} || id GT {0')).rejects.toThrow('is not a story ID');
     expect(sdp.requests).toHaveLength(0);
+  });
+});
+
+describe('Story Readiness loading on other work items', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('defect#19026', 'work_item');
+  });
+
+  it('reports a defect as not a story, reading only', async () => {
+    const { sdp, api } = setup();
+    sdp.respond('GET', 'tests', { data: [] });
+    sdp.respond('GET', 'stories/2002', { error_code: 'platform.entity_not_found' }, 404);
+    sdp.respond('GET', 'work_items/2002', { id: '2002', subtype: 'defect' });
+    await expect(loadStory(api, '2002')).rejects.toBeInstanceOf(WrongSubtypeError);
+    expect(sdp.requests.some((r) => r.path === 'work_items/2002?fields=subtype')).toBe(true);
+    expect(sdp.requests.every((r) => r.method === 'GET')).toBe(true);
   });
 });

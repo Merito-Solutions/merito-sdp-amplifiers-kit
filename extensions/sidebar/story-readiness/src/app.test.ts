@@ -1,4 +1,4 @@
-import { createBridge, SdpRestError } from '@merito-sdp-amplifiers/sdk';
+import { createBridge, SdpRestError, WrongSubtypeError } from '@merito-sdp-amplifiers/sdk';
 import { createMockSdp } from '@merito-sdp-amplifiers/sdk/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { describeError, render, startApp } from './app.ts';
@@ -342,5 +342,25 @@ describe('Story Readiness fixes in the panel', () => {
     expect(sdp.messagesNamed('octane_refresh_entity')[0]?.data).toMatchObject({
       entity_type: 'story',
     });
+  });
+});
+
+describe('Story Readiness on other work items', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('defect#19026', 'work_item');
+  });
+
+  it('says the panel is for user stories when the item is a defect, with no error', async () => {
+    const { root, pending } = setup(['2002']);
+    pending.get('2002')?.reject(new WrongSubtypeError('2002', 'defect', 'story'));
+    await settle();
+    expect(root.innerHTML).toContain('Story Readiness checks user stories. Item 2002 is a defect.');
+    expect(root.innerHTML).not.toContain('role="alert"');
+    expect(root.innerHTML).not.toContain('data-action="refresh"');
+  });
+
+  it('names quality stories and escapes the ID', () => {
+    const html = render({ kind: 'not-story', id: '<3>', subtype: 'quality_story' });
+    expect(html).toContain('Item &#60;3&#62; is a quality story.');
   });
 });

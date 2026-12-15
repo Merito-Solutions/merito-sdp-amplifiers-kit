@@ -62,6 +62,21 @@ sdp.refreshEntity('work_item', ['1001']); // show the change in SDP
 
 Add `xsrf_token={xsrf_token}` to the action URL's query string to enable writes.
 
+SDP can show a plugin that's set to one work item subtype, such as `story`, on other work items too.
+`expectSubtype` runs a read and, if it answers HTTP 404, checks the item's subtype. When the subtype is
+different, it throws `WrongSubtypeError`, so the plugin can say what it works with instead of showing an
+error:
+
+```ts
+import { expectSubtype, subtypeLabel, WrongSubtypeError } from '@merito-sdp-amplifiers/sdk';
+
+try {
+  const story = await expectSubtype(api, id, 'story', () => api.get(`stories/${id}`));
+} catch (error) {
+  if (error instanceof WrongSubtypeError) show(`Item ${id} is ${subtypeLabel(error.subtype)}.`);
+}
+```
+
 ## Scripted widgets
 
 A dashboard widget talks to SDP through `createWidgetBridge(context)`, which adds the widget's `panel_id`

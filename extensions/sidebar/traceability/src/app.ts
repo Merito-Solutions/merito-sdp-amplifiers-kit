@@ -1,5 +1,11 @@
 import type { AmplifierContext, Bridge, ContextSource } from '@merito-sdp-amplifiers/sdk';
-import { onContextChange, parseContext, SdpRestError } from '@merito-sdp-amplifiers/sdk';
+import {
+  onContextChange,
+  parseContext,
+  SdpRestError,
+  subtypeLabel,
+  WrongSubtypeError,
+} from '@merito-sdp-amplifiers/sdk';
 import type { Chain } from './chain.ts';
 import { type EntityLink, entityLinks, escapeHtml, renderChain } from './view.ts';
 
@@ -7,7 +13,9 @@ export type ViewState =
   | { readonly kind: 'select' }
   | { readonly kind: 'loading'; readonly id: string }
   | { readonly kind: 'loaded'; readonly chain: Chain }
-  | { readonly kind: 'error'; readonly id: string; readonly message: string };
+  | { readonly kind: 'error'; readonly id: string; readonly message: string }
+  /** The selected work item isn't a user story, such as a defect (defect#19026). */
+  | { readonly kind: 'not-story'; readonly id: string; readonly subtype: string };
 
 /** The single selected story's ID, or undefined when none or several are selected. */
 export function selectedId(context: AmplifierContext): string | undefined {
@@ -30,6 +38,8 @@ function renderBody(state: ViewState, link: EntityLink): string {
       return '<p>Select one story to see its tests, runs and defects.</p>';
     case 'loading':
       return `<p aria-busy="true">Loading story ${escapeHtml(state.id)}…</p>`;
+    case 'not-story':
+      return `<p class="not-story">Traceability traces user stories. Item ${escapeHtml(state.id)} is ${subtypeLabel(state.subtype)}.</p>`;
     case 'error':
       return `<p role="alert">Couldn't load story ${escapeHtml(state.id)}: ${escapeHtml(state.message)}</p>${REFRESH}`;
     case 'loaded':
@@ -83,7 +93,12 @@ export function startApp({ root, window, bridge, load }: AppOptions): App {
     load(id).then(
       (chain) => request === current && show({ kind: 'loaded', chain }),
       (error: unknown) =>
-        request === current && show({ kind: 'error', id, message: describeError(error) }),
+        request === current &&
+        show(
+          error instanceof WrongSubtypeError
+            ? { kind: 'not-story', id, subtype: error.subtype }
+            : { kind: 'error', id, message: describeError(error) },
+        ),
     );
   };
   try {

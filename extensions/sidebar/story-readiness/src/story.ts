@@ -2,7 +2,7 @@
  * Loads what the readiness rules need for one story (us#20013): its text, its estimate and how many
  * tests cover it. Reads only.
  */
-import type { EntityList, RestClient } from '@merito-sdp-amplifiers/sdk';
+import { type EntityList, expectSubtype, type RestClient } from '@merito-sdp-amplifiers/sdk';
 
 export interface ReadinessStory {
   readonly id: string;
@@ -34,16 +34,19 @@ export async function loadStory(api: RestClient, id: string): Promise<ReadinessS
   if (!isStoryId(id)) {
     throw new Error(`"${id}" is not a story ID`);
   }
-  const [story, tests] = await Promise.all([
-    api.get<StoryResponse>(`stories/${id}`, {
-      fields: ['id', 'name', 'description', 'story_points', 'phase'],
-    }),
-    api.get<EntityList<unknown>>('tests', {
-      fields: ['id'],
-      query: `"covered_content EQ {id EQ ${id}}"`,
-      limit: 1,
-    }),
-  ]);
+  // SDP can show the panel on defects and quality stories too (defect#19026): say so instead of failing.
+  const [story, tests] = await expectSubtype(api, id, 'story', () =>
+    Promise.all([
+      api.get<StoryResponse>(`stories/${id}`, {
+        fields: ['id', 'name', 'description', 'story_points', 'phase'],
+      }),
+      api.get<EntityList<unknown>>('tests', {
+        fields: ['id'],
+        query: `"covered_content EQ {id EQ ${id}}"`,
+        limit: 1,
+      }),
+    ]),
+  );
   return {
     id: String(story.id),
     name: story.name,
