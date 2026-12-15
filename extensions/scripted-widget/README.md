@@ -4,6 +4,9 @@ Dashboard widgets that combine SDP data with data from other tools.
 
 **Where it appears:** SDP dashboards, next to the built-in widgets.
 
+> **Parked:** scripted widgets aren't bundled and must not be uploaded while we work out a safe build and
+> validation approach. In testing, a widget stopped SDP dashboards from loading.
+
 ## Amplifiers
 
 - **[Hello World](hello-world)**: shows stories, defects or features that match a filter chosen on its

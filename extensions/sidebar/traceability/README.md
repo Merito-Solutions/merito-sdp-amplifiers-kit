@@ -48,11 +48,9 @@ more than 500 runs, the panel says some latest runs may be missing.
 
 ## Deploy to SDP
 
-1. Run `.github/scripts/bundle-extensions.sh` from the repo root to get
-   `bundles/sidebar-traceability.zip`. CI also publishes it in the `extension-bundles` artifact.
-2. In SDP, a shared space admin opens **Settings > Management > External action editor** and uploads the
-   zip with **Upload Bundle**. External actions are a technical preview in SDP.
-3. Open a story's details in the Backlog module and open **Traceability** from the sidebar.
+`.github/scripts/bundle-extensions.sh` packages this plugin as `bundles/sidebar-traceability.zip`, and CI publishes
+it in the `extension-bundles` artifact. A shared space admin deploys it as an SDP external action, which is
+a technical preview. OpenText's [external actions documentation](https://admhelp.microfocus.com/valueedge/en/latest/Online/Content/AdminGuide/external-actions-overview.htm) has the current steps.
 
 ## Develop
 
