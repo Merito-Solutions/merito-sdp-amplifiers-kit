@@ -1,6 +1,7 @@
 {
   "name": "merito-scripted-widget-__NAME__",
   "title": "__TITLE__",
+  "icon": "details",
   "url": "{bundle_url}/__NAME__/index.html",
   "mode": {
     "name": "widget",

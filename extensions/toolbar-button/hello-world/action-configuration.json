@@ -3,6 +3,7 @@
   "title": "Hello World",
   "entity_type": ["story"],
   "views": ["list", "details"],
+  "icon": "details",
   "single_entity": false,
   "events": true,
   "dialog": "medium",

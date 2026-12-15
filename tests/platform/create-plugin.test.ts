@@ -84,7 +84,17 @@ describe('create-plugin', () => {
     expect(Object.values(files).join('\n')).not.toMatch(/__[A-Z_]+__/);
     const action = JSON.parse(files['action-configuration.json'] ?? '{}');
     expect(Object.keys(action).sort()).toEqual(
-      ['dialog', 'entity_type', 'events', 'name', 'single_entity', 'title', 'url', 'views'].sort(),
+      [
+        'dialog',
+        'entity_type',
+        'events',
+        'icon',
+        'name',
+        'single_entity',
+        'title',
+        'url',
+        'views',
+      ].sort(),
     );
     expect(action).toMatchObject({
       name: 'merito-toolbar-button-bulk-close',
