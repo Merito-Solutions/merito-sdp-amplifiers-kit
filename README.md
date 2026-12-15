@@ -124,9 +124,11 @@ flowchart LR
 - Secret scanning blocks credentials and SDP tenant values at commit time and again in CI, with GitHub
   push protection as a final guard.
 
-**Want the same pipeline for your own repositories?** Follow the
-[GitHub to SDP setup guide](docs/integration/github-sdp-setup.md). It comes with ready-to-copy workflow
-templates.
+**Want the same traceability for your own teams?** Whatever Git and CI/CD tools you use, Merito can
+connect them to SDP so commits, pipelines and test results land on the right work items.
+[Talk to Merito](https://www.merito.com/book-consultation?interest=opentext&utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=readme-pipeline).
+For background on how this repository is connected, see the
+[GitHub to SDP setup notes](docs/integration/github-sdp-setup.md).
 
 ## Supported versions
 
