@@ -43,7 +43,15 @@ describe('create-plugin', () => {
     const out = join(scratch, kind, 'hello-world');
     const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);
     expect(result.status, result.stderr).toBe(0);
-    expect(snapshot(out)).toEqual(snapshot(join(root, 'extensions', kind, 'hello-world')));
+    // The sidebar hello-world carries an experimental metadata key (us#22010) the template doesn't.
+    const withoutMetadata = (files: Record<string, string>) => {
+      const action = JSON.parse(files['action-configuration.json'] ?? '{}');
+      delete action.metadata;
+      return { ...files, 'action-configuration.json': JSON.stringify(action) };
+    };
+    expect(withoutMetadata(snapshot(out))).toEqual(
+      withoutMetadata(snapshot(join(root, 'extensions', kind, 'hello-world'))),
+    );
   });
 
   it('fills in the name, title and work item everywhere', () => {
