@@ -31,7 +31,12 @@ function setup(
     root,
     window: sdp.window,
     bridge: createBridge(sdp.context, sdp),
-    load: options.load ?? (async (id) => (loads.push(id), feature({ id }))),
+    load:
+      options.load ??
+      (async (id) => {
+        loads.push(id);
+        return feature({ id });
+      }),
     save: options.save ?? (async (id, n) => void saves.push([id, n])),
   });
   return { sdp, root, app, loads, saves };
