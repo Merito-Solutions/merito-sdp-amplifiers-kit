@@ -1,42 +1,5 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  color: #333;
-}
-
-main {
-  padding: 12px 16px;
-}
-
-h1 {
-  font-size: 15px;
-  margin: 0 0 12px;
-}
-
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 12px;
-  margin: 0;
-}
-
-dt {
-  color: #666;
-}
-
-dd {
-  margin: 0;
-  word-break: break-all;
-}
-
-button,
-select {
-  margin-top: 12px;
-  padding: 4px 12px;
-  font: inherit;
-}
+@import '@merito-sdp-amplifiers/sdk/theme.css';
 
 .error {
-  color: #b00020;
+  color: var(--merito-fail);
 }

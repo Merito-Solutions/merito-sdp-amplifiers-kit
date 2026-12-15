@@ -1,94 +1,94 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  color: #333;
-}
+@import '@merito-sdp-amplifiers/sdk/theme.css';
 
-main {
-  padding: 12px 16px;
-}
-
-h1 {
-  font-size: 15px;
-  margin: 0 0 12px;
-}
-
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 12px;
-  margin: 0;
-}
-
-dt {
-  color: #666;
-}
-
-dd {
-  margin: 0;
-  word-break: break-all;
-}
-
-h2 {
-  font-size: 14px;
-  margin: 0 0 8px;
-}
-
-[role='alert'] {
-  color: #a4262c;
-}
-
+/* The verdict: a card that turns green or red. */
 .verdict {
-  margin: 0 0 8px;
+  margin: 0 0 var(--merito-space-3);
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border-radius: var(--merito-radius);
+  border-left: 4px solid var(--merito-slate);
+  background: var(--merito-off-white);
+  box-shadow: var(--merito-shadow);
+}
+
+.verdict strong {
+  margin-right: var(--merito-space-1);
+  font-size: 15px;
+}
+
+.verdict.ready {
+  border-left-color: var(--merito-pass);
+  background: linear-gradient(90deg, var(--merito-pass-fill) 0%, var(--merito-white) 100%);
 }
 
 .verdict.ready strong {
-  color: #107c10;
+  color: var(--merito-pass);
+}
+
+.verdict.not-ready {
+  border-left-color: var(--merito-fail);
+  background: linear-gradient(90deg, var(--merito-fail-fill) 0%, var(--merito-white) 100%);
 }
 
 .verdict.not-ready strong {
-  color: #a4262c;
+  color: var(--merito-fail);
 }
 
+/* Each rule is a row with a pass or fail pill. */
 .rules {
   list-style: none;
-  margin: 0 0 12px;
+  margin: 0 0 var(--merito-space-3);
   padding: 0;
 }
 
 .rules li {
-  padding: 6px 0;
-  border-bottom: 1px solid #eee;
+  padding: var(--merito-space-2) 0;
+  border-bottom: 1px solid var(--merito-pale-teal);
+}
+
+.rules li:last-child {
+  border-bottom: 0;
 }
 
 .rules .status {
   display: inline-block;
-  min-width: 3em;
-  font-weight: 600;
+  min-width: 3.4em;
+  margin-right: var(--merito-space-1);
+  padding: 0 var(--merito-space-2);
+  border-radius: var(--merito-radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .rules .pass .status {
-  color: #107c10;
+  color: var(--merito-pass);
+  background: var(--merito-pass-fill);
 }
 
 .rules .fail .status {
-  color: #a4262c;
+  color: var(--merito-fail);
+  background: var(--merito-fail-fill);
 }
 
 .rules .detail,
 .meta {
-  color: #666;
+  color: var(--merito-slate);
 }
 
+/* One-click fixes sit in a soft card under the failing rule. */
 .fix {
-  margin: 4px 0 0 3em;
+  margin: var(--merito-space-2) 0 0 3.8em;
+  padding: var(--merito-space-2);
+  border: var(--merito-border);
+  border-radius: var(--merito-radius);
+  background: var(--merito-gradient-card);
 }
 
 .fix p {
-  margin: 0 0 4px;
+  margin: 0 0 var(--merito-space-1);
 }
 
 .fix input {
   width: 5em;
+  margin-right: var(--merito-space-1);
 }
