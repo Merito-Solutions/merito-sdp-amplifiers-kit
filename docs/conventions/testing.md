@@ -67,119 +67,29 @@ prints its source into the name, which makes the name unreadable in SDP.
 
 Results go to `test-results/` and CI uploads them as `junit-*` artifacts for SDP.
 
-## Application modules
+## How SDP organizes and classifies our tests
 
-Application modules organize our tests and features in SDP. Features are assigned the module they build;
-tests are assigned by the rules below.
+Names are only half the story. In SDP, every test lands in the right place without anyone sorting it by
+hand:
 
-```text
-Application Modules
-└─ Merito SDP Amplifiers Kit
-   ├─ Platform
-   │  ├─ CI/CD & SDP Integration
-   │  ├─ Repository Safety
-   │  └─ SDK
-   ├─ Sidebar Plugins
-   │  ├─ Story Readiness
-   │  ├─ Traceability
-   │  └─ Bulk Triage
-   ├─ Toolbar Buttons
-   ├─ Grid Tabs
-   ├─ Aviator Chips
-   └─ Scripted Widgets
-```
+- **Application modules** mirror the kit: Platform (CI/CD, repository safety, SDK), then one module per
+  plugin type and per plugin. Features carry the module they build, so quality can be read by area.
+- **Classification is automatic.** Because the class name carries the type, plugin and layer, SDP can file
+  each test under its module and give it a test type (sanity, regression, API or UI) as results arrive.
+- **Coverage follows the work.** Each test declares the work item it covers, next to the test code. After
+  CI reports results, the test shows on its story's Tests tab and its runs count toward that story's
+  coverage. In Vitest the tag is one line in the test:
 
-When a new extension starts, add a module for it under its type, assign it to the extension's feature,
-and add an assignment rule for it. Extensions ported from OpenText examples sit under their type like any
-other extension; their attribution lives in the extension's README and in `NOTICE`.
-
-## Assignment rules
-
-SDP assignment rules set field values on automated tests whose details match a condition. They are
-configured by a workspace admin in the SDP workspace settings; they cannot be set through the API we use.
-Each rule filters on **Class name**. The filter is plain text with `*` as a wildcard, not a regular
-expression: `platform.repo-safety.*` works, `^platform\.repo-safety\.` matches nothing. The rule editor
-shows "Currently affected tests" as you type, and saving a rule applies it to existing tests straight away.
-
-When creating a rule:
-
-- Assign only the most specific module (e.g. Repository Safety, not Platform as well). Filtering by a
-  parent module already includes its children.
-- Check "Assign … even if the field has a value" so rules also correct tests assigned earlier.
-
-### Application module rules
-
-| Rule | Class name matches | Application module |
-| --- | --- | --- |
-| Platform: CI/CD | `platform.ci-cd.*` | Platform / CI/CD & SDP Integration |
-| Platform: Repository Safety | `platform.repo-safety.*` | Platform / Repository Safety |
-| Platform: SDK | `platform.sdk.*` | Platform / SDK |
-| Sidebar: Story Readiness | `sidebar.story-readiness.*` | Sidebar Plugins / Story Readiness |
-| Sidebar: Traceability | `sidebar.traceability.*` | Sidebar Plugins / Traceability |
-| Sidebar: Bulk Triage | `sidebar.bulk-triage.*` | Sidebar Plugins / Bulk Triage |
-| Toolbar Buttons | `toolbar-button.*` | Toolbar Buttons |
-| Grid Tabs | `grid-tab.*` | Grid Tabs |
-| Aviator Chips | `aviator-chip.*` | Aviator Chips |
-| Scripted Widgets | `scripted-widget.*` | Scripted Widgets |
-
-The type-level rules (Toolbar Buttons and below) catch new extensions until their own module and rule
-are added. When an extension gets its own rule, check which module wins on a test that matches both,
-and update this section with the result.
-
-### Test type rules
-
-These use the workspace's existing Test Type values.
-
-| Rule | Class name matches | Test type |
-| --- | --- | --- |
-| Layer: smoke | `*.smoke` | Sanity |
-| Layer: component | `*.component` | Regression |
-| Layer: API | `*.api` | API |
-| Layer: UI | `*.ui` | UI, End to End |
-
-Framework (JUnit) is set by the integration. The workspace's Testing Tool list has no Vitest or
-Playwright values, so testing tool is not assigned. Add those values to the list if we want it.
-
-## Linking tests to stories
-
-Each test declares the SDP work item it covers as a JUnit property:
-
-```xml
-<testcase classname="platform.repo-safety.smoke" name="LICENSE is Apache-2.0">
-  <properties><property name="work_item" value="us#21009"/></properties>
-</testcase>
-```
-
-- Values are work item prefixes from our conventions: `us#<id>`, `qs#<id>`, `defect#<id>` or `feat#<id>`.
-  Repeat the property to link one test to several work items.
-- The tag lives next to the test code, and the test name stays clean. Changing a tag never creates a new
-  test in SDP.
-
-In Vitest, add the tag with the test context's `annotate`. A `beforeEach` tags every test in a `describe`
-block:
-
-```ts
-describe('extension kinds', () => {
+  ```ts
   beforeEach(async ({ annotate }) => {
     await annotate('us#21009', 'work_item');
   });
-  // ...
-});
-```
+  ```
 
-Vitest's JUnit reporter writes each annotation as a property named after its type.
+The result is traceability from story to test to run, kept up to date by the pipeline rather than by
+people.
 
-**How the link is made:** the SDP GitHub Actions integration doesn't link tests to stories, so the
-`SDP Integration` workflow runs `.github/scripts/link-tests-to-stories.py` after it sends the results,
-on CI `completed` events. The script reads the JUnit artifact, finds each tagged test in SDP by class and
-name, and adds the work item to the test's **covered content**. The test then shows on the story's Tests
-tab, and its runs count toward the story's coverage.
-
-- **Add-only:** links are never removed, so links made by hand in SDP are kept. To remove a link,
-  remove the tag and unlink the test in SDP.
-- The script runs from the workflow on `main`, so tags start linking once the change is merged. After that,
-  pull request runs link too.
-- It needs the CI API key to be allowed to edit tests in the workspace.
-
-**Setting the property in each framework:** the smoke script writes it directly. Playwright can write test
-annotations as JUnit properties, and Vitest will do the same through the toolchain in us#22004.
+> [!TIP]
+> Getting SDP to classify and link tests reliably takes some care: workspace configuration, naming
+> discipline and the right integration for your CI/CD platform. If you'd like the same for your own teams,
+> [talk to Merito](https://www.merito.com/book-consultation?interest=opentext&utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=testing-conventions).

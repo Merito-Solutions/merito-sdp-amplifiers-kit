@@ -1,5 +1,12 @@
 # Connect GitHub to OpenText Core Software Delivery Platform
 
+> [!NOTE]
+> **These notes illustrate one platform.** They show how this repository connects GitHub Actions to SDP.
+> SDP also works with many other Git and CI/CD platforms, such as GitLab, Jenkins and Azure DevOps, and
+> every organization's setup is different.
+> [Talk to Merito](https://www.merito.com/book-consultation?interest=opentext&utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=setup-guide-platforms)
+> to find out what fits your tools.
+
 This guide connects a GitHub repository to OpenText™ Core Software Delivery Platform (SDP) with the
 official [OpenText GitHub Actions integration](https://github.com/opentext/sdp-github-actions-integration).
 When you're done, SDP shows your pipeline runs, test results, commits and pull requests, each linked to
