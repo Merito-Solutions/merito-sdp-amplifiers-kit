@@ -16,7 +16,7 @@ describe('Hello World grid tab', () => {
   });
 
   it('is named for the kit and opens a grid', () => {
-    expect(config.name).toBe('merito-hello-world');
+    expect(config.name).toBe('merito-grid-tab-hello-world');
     expect(config.mode).toMatchObject({ name: 'entity_list', display: 'grid' });
   });
 });

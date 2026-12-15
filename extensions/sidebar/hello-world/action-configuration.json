@@ -1,5 +1,5 @@
 {
-  "name": "merito-hello-world",
+  "name": "merito-sidebar-hello-world",
   "title": "Hello World",
   "entity_type": ["story"],
   "views": ["details"],

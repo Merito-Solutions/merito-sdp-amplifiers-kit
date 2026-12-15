@@ -1,5 +1,5 @@
 {
-  "name": "merito-__NAME__",
+  "name": "merito-grid-tab-__NAME__",
   "title": "__TITLE__",
   "views": ["details"],
   "entity_type": ["feature"],

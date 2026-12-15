@@ -1,5 +1,5 @@
 {
-  "name": "merito-__NAME__",
+  "name": "merito-sidebar-__NAME__",
   "title": "__TITLE__",
   "entity_type": ["story"],
   "views": ["details"],
