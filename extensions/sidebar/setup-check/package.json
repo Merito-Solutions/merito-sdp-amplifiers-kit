@@ -25,10 +25,15 @@
     "status": "active",
     "feature": "F2",
     "workItems": [
-      "us#21004"
+      "us#21004",
+      "us#19015"
     ],
     "testing": {
-      "level": "automated"
+      "level": "tenant-verified",
+      "lastVerified": {
+        "date": "2026-12-14",
+        "sdpVersion": "27.1"
+      }
     }
   }
 }
