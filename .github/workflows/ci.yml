@@ -74,10 +74,12 @@ jobs:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Check out
+      - name: Check out with full history
+        # Full history lets each bundle's merito-plugin.json record when its plugin last changed.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Set up pnpm
         # Reads the pnpm version from packageManager in package.json.
