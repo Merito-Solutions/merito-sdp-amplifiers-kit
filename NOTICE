@@ -15,6 +15,11 @@ used here only to identify the products this kit works with.
 
 Third-party attributions
 ------------------------
+Titillium Web font (packages/sdk/theme/fonts), bundled into plugins that use the
+Merito theme. Copyright (c) 2009-2011 Accademia di Belle Arti di Urbino and
+students of MA course of Visual design. Licensed under the SIL Open Font License,
+Version 1.1 (see packages/sdk/theme/fonts/OFL.txt).
+
 Extensions ported from OpenText examples are listed here, with their original
 copyright and license, as they are added.
 

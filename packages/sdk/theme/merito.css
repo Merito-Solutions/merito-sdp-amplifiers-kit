@@ -1,0 +1,332 @@
+/*
+ * Merito theme for SDP plugins (us#20021).
+ *
+ * Import it first in a plugin's stylesheet:  @import '@merito-sdp-amplifiers/sdk/theme.css';
+ *
+ * Light backgrounds so plugins sit well inside SDP; the Merito palette carries headers, accents and
+ * buttons. Pass and fail use the standard green and red. Titillium Web ships inside each bundle, so a
+ * plugin never requests fonts or anything else from a third party.
+ */
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/titillium-web-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/titillium-web-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titillium Web';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/titillium-web-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Merito brand palette */
+  --merito-teal: #028080;
+  --merito-orange: #ef5325;
+  --merito-deep-teal: #013535;
+  --merito-ink: #02191d;
+  --merito-near-black: #041215;
+  --merito-slate: #455560;
+  --merito-off-white: #f4fbfb;
+  --merito-pale-teal: #eef8f8;
+  --merito-pale-cyan: #eeffff;
+  --merito-white: #ffffff;
+
+  /* Status: the standard green and red, with soft fills */
+  --merito-pass: #107c10;
+  --merito-pass-fill: #dff6dd;
+  --merito-fail: #a4262c;
+  --merito-fail-fill: #fde7e9;
+  --merito-warn-fill: #fff4ce;
+
+  /* Gradients */
+  --merito-gradient-primary: linear-gradient(135deg, var(--merito-teal) 0%, #026a6a 50%, var(--merito-deep-teal) 100%);
+  --merito-gradient-primary-hover: linear-gradient(135deg, #026a6a 0%, var(--merito-deep-teal) 100%);
+  --merito-gradient-accent: linear-gradient(90deg, var(--merito-teal) 0%, var(--merito-teal) 55%, var(--merito-orange) 100%);
+  --merito-gradient-card: linear-gradient(180deg, var(--merito-white) 0%, var(--merito-pale-teal) 100%);
+
+  /* Type, spacing and shape */
+  --merito-font: 'Titillium Web', 'Segoe UI', system-ui, sans-serif;
+  --merito-font-size: 13px;
+  --merito-space-1: 4px;
+  --merito-space-2: 8px;
+  --merito-space-3: 12px;
+  --merito-space-4: 16px;
+  --merito-radius: 6px;
+  --merito-radius-pill: 999px;
+  --merito-border: 1px solid #d5e7e7;
+  --merito-shadow: 0 1px 2px rgb(2 25 29 / 8%), 0 2px 8px rgb(2 25 29 / 6%);
+  --merito-focus: 0 0 0 3px rgb(2 128 128 / 30%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--merito-font);
+  font-size: var(--merito-font-size);
+  line-height: 1.45;
+  color: var(--merito-ink);
+  background: var(--merito-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A thin brand stripe across the top of every plugin. */
+body::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--merito-gradient-accent);
+  flex: none;
+}
+
+main {
+  flex: 1;
+  padding: var(--merito-space-3) var(--merito-space-4) var(--merito-space-4);
+}
+
+h1 {
+  margin: 0 0 var(--merito-space-3);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--merito-deep-teal);
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: var(--merito-space-1);
+  border-radius: var(--merito-radius-pill);
+  background: var(--merito-orange);
+}
+
+h2 {
+  margin: var(--merito-space-3) 0 var(--merito-space-2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--merito-teal);
+}
+
+p {
+  margin: 0 0 var(--merito-space-2);
+}
+
+a {
+  color: var(--merito-teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--merito-deep-teal);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: var(--merito-focus);
+}
+
+/* Key and value lists, shown as a soft card. */
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--merito-space-1) var(--merito-space-3);
+  margin: 0 0 var(--merito-space-3);
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border: var(--merito-border);
+  border-radius: var(--merito-radius);
+  background: var(--merito-gradient-card);
+}
+
+dt {
+  color: var(--merito-slate);
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  word-break: break-all;
+}
+
+/* Buttons: teal gradient, lifting slightly on hover. */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--merito-space-1);
+  margin: var(--merito-space-1) var(--merito-space-1) var(--merito-space-1) 0;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: var(--merito-radius-pill);
+  font: inherit;
+  font-weight: 600;
+  color: var(--merito-white);
+  background: var(--merito-gradient-primary);
+  box-shadow: var(--merito-shadow);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--merito-gradient-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(2 128 128 / 28%);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* A quieter button for secondary actions. */
+button.secondary,
+button[data-action='refresh'] {
+  color: var(--merito-teal);
+  background: var(--merito-white);
+  box-shadow: inset 0 0 0 1px var(--merito-teal);
+}
+
+button.secondary:hover:not(:disabled),
+button[data-action='refresh']:hover:not(:disabled) {
+  color: var(--merito-white);
+  background: var(--merito-gradient-primary-hover);
+}
+
+label {
+  color: var(--merito-slate);
+  font-weight: 600;
+}
+
+input,
+select {
+  padding: 4px 8px;
+  border: var(--merito-border);
+  border-radius: var(--merito-radius);
+  font: inherit;
+  color: var(--merito-ink);
+  background: var(--merito-white);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--merito-teal);
+}
+
+ul,
+ol {
+  margin: 0 0 var(--merito-space-3);
+  padding-left: var(--merito-space-4);
+}
+
+[role='alert'] {
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border-left: 3px solid var(--merito-fail);
+  border-radius: var(--merito-radius);
+  color: var(--merito-fail);
+  background: var(--merito-fail-fill);
+}
+
+/* Reusable pieces for plugin stylesheets. */
+.merito-card {
+  margin: 0 0 var(--merito-space-3);
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border: var(--merito-border);
+  border-radius: var(--merito-radius);
+  background: var(--merito-gradient-card);
+  box-shadow: var(--merito-shadow);
+}
+
+.merito-badge {
+  display: inline-block;
+  padding: 0 var(--merito-space-2);
+  border-radius: var(--merito-radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.merito-badge.pass {
+  color: var(--merito-pass);
+  background: var(--merito-pass-fill);
+}
+
+.merito-badge.fail {
+  color: var(--merito-fail);
+  background: var(--merito-fail-fill);
+}
+
+.merito-muted {
+  color: var(--merito-slate);
+}
+
+/* The "by Merito" footer. */
+.merito-footer {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--merito-space-1);
+  padding: var(--merito-space-2) var(--merito-space-4);
+  border-top: 1px solid var(--merito-pale-teal);
+  font-size: 11px;
+  color: var(--merito-slate);
+  background: var(--merito-off-white);
+}
+
+.merito-footer a {
+  font-weight: 700;
+  color: var(--merito-deep-teal);
+}
+
+.merito-footer a::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--merito-orange);
+  vertical-align: middle;
+}

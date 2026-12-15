@@ -1,88 +1,94 @@
-body {
+@import '@merito-sdp-amplifiers/sdk/theme.css';
+
+/* The chain from story to tests, runs and defects, drawn as a connected timeline. */
+.chain,
+.chain ul {
+  list-style: none;
   margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 13px;
-  color: #333;
-}
-
-main {
-  padding: 12px 16px;
-}
-
-h1 {
-  font-size: 15px;
-  margin: 0 0 12px;
-}
-
-dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 12px;
-  margin: 0;
-}
-
-dt {
-  color: #666;
-}
-
-dd {
-  margin: 0;
-  word-break: break-all;
-}
-
-h2 {
-  font-size: 14px;
-  margin: 0 0 6px;
-}
-
-ul {
-  margin: 0;
-  padding-left: 16px;
+  padding: 0 0 0 var(--merito-space-3);
+  border-left: 2px solid var(--merito-pale-teal);
 }
 
 .chain {
-  padding-left: 0;
-  list-style: none;
-  margin-bottom: 12px;
+  margin-bottom: var(--merito-space-3);
 }
 
 .chain li {
-  margin: 3px 0;
+  position: relative;
+  margin: var(--merito-space-1) 0;
 }
 
+.chain li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--merito-space-3) - 5px);
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--merito-teal);
+  box-shadow: 0 0 0 2px var(--merito-white);
+}
+
+.chain ul li::before {
+  width: 6px;
+  height: 6px;
+  left: calc(-1 * var(--merito-space-3) - 4px);
+  background: var(--merito-slate);
+}
+
+/* Gaps: a red-edged card that draws the eye. */
 .gaps {
-  border-left: 3px solid #a4262c;
-  padding: 4px 8px;
-  margin-bottom: 12px;
+  margin: 0 0 var(--merito-space-3);
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border-left: 4px solid var(--merito-fail);
+  border-radius: var(--merito-radius);
+  background: linear-gradient(90deg, var(--merito-fail-fill) 0%, var(--merito-white) 100%);
+  box-shadow: var(--merito-shadow);
+}
+
+.gaps h2 {
+  margin-top: 0;
 }
 
 .gaps h2,
 .gap-flag {
-  color: #a4262c;
+  color: var(--merito-fail);
 }
 
 .gap-flag {
-  font-weight: 600;
+  display: inline-block;
+  padding: 0 var(--merito-space-2);
+  border-radius: var(--merito-radius-pill);
   font-size: 11px;
+  font-weight: 700;
+  background: var(--merito-fail-fill);
+}
+
+.no-gaps {
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border-left: 4px solid var(--merito-pass);
+  border-radius: var(--merito-radius);
+  background: linear-gradient(90deg, var(--merito-pass-fill) 0%, var(--merito-white) 100%);
 }
 
 .no-gaps strong,
 .status-passed {
-  color: #107c10;
+  color: var(--merito-pass);
 }
 
 .status-failed {
-  color: #a4262c;
+  color: var(--merito-fail);
 }
 
 .status,
 .date,
 .action,
 .status-none {
-  color: #666;
+  color: var(--merito-slate);
 }
 
 .status-passed,
 .status-failed {
-  font-weight: 600;
+  font-weight: 700;
 }
