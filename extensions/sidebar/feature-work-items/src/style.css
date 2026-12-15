@@ -1,0 +1,95 @@
+@import '@merito-sdp-amplifiers/sdk/theme.css';
+
+.summary {
+  margin-bottom: var(--merito-space-3);
+  color: var(--merito-slate);
+}
+
+.summary strong {
+  font-size: 22px;
+  color: var(--merito-orange);
+  margin-right: var(--merito-space-1);
+  vertical-align: -2px;
+}
+
+.feature {
+  margin: 0 0 var(--merito-space-3);
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border: var(--merito-border);
+  border-radius: var(--merito-radius);
+  background: var(--merito-gradient-card);
+  box-shadow: var(--merito-shadow);
+}
+
+.feature h2 {
+  margin-top: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  color: var(--merito-deep-teal);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--merito-space-2);
+  padding: var(--merito-space-1) 0;
+  border-top: 1px solid var(--merito-pale-teal);
+}
+
+.item .name {
+  flex: 1;
+  min-width: 0;
+}
+
+.type {
+  flex: none;
+  min-width: 2.2em;
+  padding: 0 var(--merito-space-1);
+  border-radius: var(--merito-radius-pill);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--merito-white);
+  background: var(--merito-teal);
+}
+
+.defect .type {
+  background: var(--merito-fail);
+}
+
+.quality_story .type {
+  background: var(--merito-slate);
+}
+
+.phase,
+.points {
+  flex: none;
+  font-size: 11px;
+  color: var(--merito-slate);
+}
+
+/* IDs open the item in SDP: links, not gradient buttons. */
+button.link {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 700;
+  color: var(--merito-teal);
+  background: none;
+  box-shadow: none;
+}
+
+button.link:hover:not(:disabled) {
+  color: var(--merito-deep-teal);
+  background: none;
+  box-shadow: none;
+  transform: none;
+  text-decoration: underline;
+}
