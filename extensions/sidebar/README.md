@@ -15,11 +15,17 @@ Context-aware side panels that open next to a module or an entity's details.
 
 - **[Traceability](traceability)**: shows a story's chain from tests to runs to
   defects, with coverage gaps flagged.
+- **[Feature Work Items](feature-work-items)**: lists the stories, defects and quality stories under the
+  selected features, and opens them in one click.
+- **[WSJF](wsjf)**: shows a feature's WSJF score and cost of delay, and updates its job size.
+- **[Events Reference](events-reference)**: shows every URL token SDP passes to a sidebar and sends each
+  sidebar event, for plugin developers.
+
+Feature Work Items, WSJF and Events Reference are inspired by OpenText's own examples and credit them.
 
 Planned:
 
 - **Bulk Triage**: applies triage actions to many selected items at once from the list view
-- Attributed ports of OpenText's sidebar examples
 
 ## Adding an Amplifier
 

@@ -68,10 +68,12 @@ and without changing the platform.
 | --- | --- | --- |
 | **[Story Readiness](extensions/sidebar/story-readiness)** | Sidebar Plugin | Checks a story's readiness (description, acceptance criteria, estimate and test coverage) and suggests fixes before planning |
 | **[Traceability](extensions/sidebar/traceability)** | Sidebar Plugin | Shows a story's chain from tests to runs to defects in one panel, with coverage gaps flagged |
+| **[Feature Work Items](extensions/sidebar/feature-work-items)** | Sidebar Plugin | Lists the stories, defects and quality stories under the selected features |
+| **[WSJF](extensions/sidebar/wsjf)** | Sidebar Plugin | Shows a feature's WSJF score and cost of delay, and updates its job size |
 | **Bulk Triage** | Sidebar Plugin | Applies triage actions to many selected items at once from the list view, then refreshes the list |
 
-The kit also includes an **Amplifier SDK** with templates for every extension type, and attributed ports
-of OpenText's own extension examples. Screenshots will be added here as each Amplifier ships.
+The kit also includes an **Amplifier SDK** with templates for every extension type, and plugins inspired
+by OpenText's own extension examples, with credit. Screenshots will be added here as each Amplifier ships.
 
 ## How it's built
 
