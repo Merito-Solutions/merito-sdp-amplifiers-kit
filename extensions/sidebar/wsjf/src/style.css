@@ -1,0 +1,65 @@
+@import '@merito-sdp-amplifiers/sdk/theme.css';
+
+h2 {
+  margin-top: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  color: var(--merito-deep-teal);
+}
+
+/* The score: a big orange numeral on a deep teal card, Merito's stat callout. */
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--merito-space-2);
+  margin: 0 0 var(--merito-space-3);
+  padding: var(--merito-space-3) var(--merito-space-4);
+  border-radius: var(--merito-radius);
+  background: linear-gradient(135deg, var(--merito-deep-teal) 0%, var(--merito-near-black) 100%);
+  box-shadow: var(--merito-shadow);
+}
+
+.score .value {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--merito-orange);
+}
+
+.score .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--merito-white);
+}
+
+dt.total,
+dd.total {
+  padding-top: var(--merito-space-1);
+  border-top: 1px solid #d5e7e7;
+  font-weight: 700;
+  color: var(--merito-deep-teal);
+}
+
+label {
+  display: block;
+  margin: var(--merito-space-2) 0;
+}
+
+#job-size {
+  width: 5em;
+  margin-left: var(--merito-space-2);
+}
+
+.notice {
+  margin-top: var(--merito-space-2);
+  padding: var(--merito-space-2) var(--merito-space-3);
+  border-radius: var(--merito-radius);
+}
+
+.notice.ok {
+  border-left: 3px solid var(--merito-pass);
+  color: var(--merito-pass);
+  background: var(--merito-pass-fill);
+}
