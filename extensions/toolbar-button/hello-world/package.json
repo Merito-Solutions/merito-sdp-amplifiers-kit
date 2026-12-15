@@ -25,10 +25,15 @@
     "status": "example",
     "feature": "F4",
     "workItems": [
-      "us#19012"
+      "us#19012",
+      "us#19015"
     ],
     "testing": {
-      "level": "automated"
+      "level": "tenant-verified",
+      "lastVerified": {
+        "date": "2026-12-14",
+        "sdpVersion": "27.1"
+      }
     }
   }
 }

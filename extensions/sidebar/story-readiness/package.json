@@ -28,10 +28,15 @@
       "us#20013",
       "us#23001",
       "us#20014",
-      "us#23002"
+      "us#23002",
+      "us#19015"
     ],
     "testing": {
-      "level": "automated"
+      "level": "tenant-verified",
+      "lastVerified": {
+        "date": "2026-12-14",
+        "sdpVersion": "27.1"
+      }
     }
   }
 }
