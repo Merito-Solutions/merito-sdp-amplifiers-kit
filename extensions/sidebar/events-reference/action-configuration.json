@@ -1,0 +1,12 @@
+{
+  "name": "merito-sidebar-events-reference",
+  "title": "Events Reference",
+  "entity_type": ["work_item", "test"],
+  "views": ["list", "details"],
+  "icon": "help",
+  "url": "{bundle_url}/events-reference/index.html?panel_id={panel_id}&shared_space={shared_space}&workspace={workspace}&octane_url={octane_url}&xsrf_token={xsrf_token}&user_login={user_login}&user_email={user_email}&context_release={context_release}&context_sprint={context_sprint}&context_milestone={context_milestone}&context_program={context_program}#entity_ids={entity_ids}&entity_type={entity_type}&query={query}&all_selected={all_selected}",
+  "mode": {
+    "name": "side_panel",
+    "modules": ["backlog", "team_backlog"]
+  }
+}
