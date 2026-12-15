@@ -1,0 +1,11 @@
+{
+  "name": "merito-scripted-widget-filtered-list",
+  "title": "Filtered List",
+  "icon": "charts-gallery",
+  "url": "{bundle_url}/filtered-list/index.html",
+  "mode": {
+    "name": "widget",
+    "description": "Filtered List: work items that match a filter, with a link to open them as a list",
+    "configuration_pages": [{ "title": "Data", "url": "{bundle_url}/filtered-list/configure.html" }]
+  }
+}

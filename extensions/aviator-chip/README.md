@@ -6,7 +6,7 @@ Ready-made prompt chips for OpenText™ Software Delivery Aviator.
 
 ## Amplifiers
 
-- **[Hello World](hello-world)**: a chip on story details that asks Aviator to review the story's
+- **[Review Acceptance Criteria](review-acceptance-criteria)**: a chip on story details that asks Aviator to review the story's
   acceptance criteria. It's the generated starting point.
 
 ## Adding an Amplifier

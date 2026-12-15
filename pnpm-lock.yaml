@@ -207,25 +207,25 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.2(@types/node@26.6.12))
 
-  extensions/aviator-chip/hello-world:
+  extensions/aviator-chip/review-acceptance-criteria:
     dependencies:
       '@merito-sdp-amplifiers/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
 
-  extensions/grid-tab/hello-world:
+  extensions/grid-tab/feature-defects:
     dependencies:
       '@merito-sdp-amplifiers/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
 
-  extensions/scripted-widget/hello-world:
+  extensions/scripted-widget/filtered-list:
     dependencies:
       '@merito-sdp-amplifiers/sdk':
         specifier: workspace:*
         version: link:../../../packages/sdk
 
-  extensions/sidebar/hello-world:
+  extensions/sidebar/context-inspector:
     dependencies:
       '@merito-sdp-amplifiers/sdk':
         specifier: workspace:*
@@ -249,7 +249,7 @@ importers:
         specifier: workspace:*
         version: link:../../../packages/sdk
 
-  extensions/toolbar-button/hello-world:
+  extensions/toolbar-button/selection-inspector:
     dependencies:
       '@merito-sdp-amplifiers/sdk':
         specifier: workspace:*

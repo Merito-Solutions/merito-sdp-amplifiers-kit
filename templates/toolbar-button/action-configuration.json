@@ -3,7 +3,7 @@
   "title": "__TITLE__",
   "entity_type": ["story"],
   "views": ["list", "details"],
-  "icon": "details",
+  "icon": "select-all",
   "single_entity": false,
   "events": true,
   "dialog": "medium",

@@ -6,7 +6,7 @@ One-click actions on the entities selected in a list or open in details.
 
 ## Amplifiers
 
-- **[Hello World](hello-world)**: shows the selection and tokens SDP passes to a toolbar button, then
+- **[Selection Inspector](selection-inspector)**: shows the selection and tokens SDP passes to a toolbar button, then
   refreshes SDP and closes. It's the generated starting point.
 
 ## Adding an Amplifier

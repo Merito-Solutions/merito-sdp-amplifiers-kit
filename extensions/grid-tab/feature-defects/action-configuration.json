@@ -1,0 +1,13 @@
+{
+  "name": "merito-grid-tab-feature-defects",
+  "title": "Feature Defects",
+  "views": ["details"],
+  "entity_type": ["feature"],
+  "mode": {
+    "name": "entity_list",
+    "entity_type": ["defect"],
+    "display": "grid",
+    "filter_by_context": { "parent": { "id": "context_entity" } },
+    "default_values": { "parent": { "id": "context_entity" } }
+  }
+}
