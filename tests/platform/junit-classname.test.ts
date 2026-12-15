@@ -36,4 +36,10 @@ describe('JUnit class names for SDP', () => {
   it('accepts Windows paths', () => {
     expect(junitClassname('packages\\sdk\\src\\index.test.ts')).toBe('platform.sdk.component');
   });
+
+  it('names Playwright browser tests by plugin, in the ui layer', async ({ annotate }) => {
+    await annotate('us#20024', 'work_item');
+    expect(junitClassname('tests/browser/sidebar/wsjf.browser.ts')).toBe('sidebar.wsjf.ui');
+    expect(junitClassname('tests/browser/harness.browser.ts')).toBe('platform.browser-harness.ui');
+  });
 });

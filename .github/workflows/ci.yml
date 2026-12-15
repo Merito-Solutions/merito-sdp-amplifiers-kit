@@ -114,6 +114,24 @@ jobs:
           SDP_CLIENT_ID: ${{ secrets.SDP_CLIENT_ID }}
           SDP_CLIENT_SECRET: ${{ secrets.SDP_CLIENT_SECRET }}
 
+      - name: Install the browser for browser tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        # Each plugin in a real browser inside a simulated SDP host, with no tenant (F19, us#20024).
+        # Results join the JUnit files in test-results/, and each plugin test records a demo video.
+        run: pnpm test:browser
+
+      - name: Upload demo videos and the browser test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-demos
+          path: |
+            demo-videos/
+            playwright-report/
+          if-no-files-found: ignore
+
       - name: Upload JUnit results
         # Picked up by the SDP Integration workflow with the smoke test results.
         if: always()

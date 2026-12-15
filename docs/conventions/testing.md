@@ -58,14 +58,31 @@ prints its source into the name, which makes the name unreadable in SDP.
   The layer comes from the file name: `*.api.test.ts` is `api`, `*.ui.test.ts` is `ui`, and anything else
   is `component`. The test name is the `describe` title and the `it` title, joined with `>`, such as
   `extension kinds > covers all five SDP external action types`.
-- **Playwright:** put the behavior in the `test` title. The JUnit reporter derives the class itself, so a
-  small post-processing step or custom reporter will apply the convention when the first UI tests land.
+- **Playwright:** browser tests live in `tests/browser/<kind>/<name>.browser.ts`, and our JUnit reporter
+  (`tests/browser/support/junit-reporter.ts`) names them `<kind>.<name>.ui`; the harness's own tests are
+  `platform.browser-harness.ui`. The test name is the `describe` title and the `test` title, joined with
+  `›`. Link a test to its work item with `covers('us#123')` as the test's details.
 
   API tests (`*.api.test.ts`) call a real SDP workspace with the repository's secrets, which CI passes in
   as `SDP_*` environment variables. Wrap them in `describe.skipIf(...)`, so they skip where the secrets
   aren't set, and never print tenant values.
 
 Results go to `test-results/` and CI uploads them as `junit-*` artifacts for SDP.
+
+## Browser tests
+
+Browser tests run each plugin's built page in a real browser, inside a simulated SDP host
+(`tests/browser/harness/host.html`) that plays SDP's part: it fills the plugin's URL tokens from its
+`action-configuration.json`, answers REST calls with canned data, and records the events the plugin sends.
+They need no tenant, and every value in them is a placeholder.
+
+```sh
+pnpm build          # the tests use the built plugins
+pnpm test:browser   # runs them in Chromium
+pnpm test:demo      # slower, one at a time, for demo videos
+```
+
+Every passing plugin test leaves a video in `demo-videos/`, named after its class and test.
 
 ## How SDP organizes and classifies our tests
 

@@ -23,13 +23,16 @@
     "test:coverage": "vitest run --coverage",
     "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
     "prepare": "simple-git-hooks",
-    "create-plugin": "node scripts/create-plugin.mjs"
+    "create-plugin": "node scripts/create-plugin.mjs",
+    "test:browser": "playwright test",
+    "test:demo": "DEMO=1 playwright test --workers=1"
   },
   "simple-git-hooks": {
     "pre-commit": "./.github/scripts/pre-commit.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.66.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "simple-git-hooks": "2.14.0",

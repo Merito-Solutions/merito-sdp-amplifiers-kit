@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Simulated SDP host · Merito SDP Amplifiers Kit test harness</title>
+<style>
+  /* A neutral stand-in for SDP: a grid area on the left and the plugin's panel or dialog. It is
+     not SDP's interface and doesn't imitate it; it only plays SDP's part for the plugin. */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font: 13px/1.45 system-ui, sans-serif; color: #1d2b36; background: #eef2f4; }
+  header { display: flex; gap: 12px; align-items: baseline; padding: 10px 16px; color: #fff; background: #3b4a56; }
+  header strong { font-size: 14px; }
+  header span { opacity: 0.8; }
+  .stage { flex: 1; display: flex; min-height: 0; }
+  .grid { flex: 1; padding: 16px; overflow: auto; }
+  .card { margin-bottom: 12px; padding: 12px 14px; border-radius: 6px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+  .card h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5b6b77; }
+  .selection { display: flex; flex-wrap: wrap; gap: 6px; }
+  .selection span { padding: 2px 8px; border-radius: 10px; background: #e3e9ed; }
+  ol.events { margin: 0; padding-left: 20px; font: 12px/1.5 ui-monospace, monospace; }
+  ol.events li { margin: 2px 0; word-break: break-word; }
+  .panel { width: 380px; display: flex; flex-direction: column; border-left: 1px solid #c9d3da; background: #fff; }
+  .panel .title { padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #e3e9ed; }
+  iframe { flex: 1; width: 100%; border: 0; }
+  body.dialog .panel { position: fixed; inset: 60px 0 auto 0; margin: auto; width: 620px; height: 520px; border: 0; border-radius: 8px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.3); }
+  body.dialog .grid { filter: blur(1px); opacity: 0.6; }
+</style>
+</head>
+<body>
+<header><strong>Simulated SDP host</strong><span>Merito SDP Amplifiers Kit · browser test harness</span></header>
+<div class="stage">
+  <section class="grid">
+    <div class="card"><h2>Selected in the grid</h2><div class="selection" id="selection"></div></div>
+    <div class="card"><h2>Events the plugin sent to SDP</h2><ol class="events" id="events"></ol></div>
+    <div class="card"><h2>Calls to SDP's REST API</h2><ol class="events" id="requests"></ol></div>
+  </section>
+  <aside class="panel"><div class="title" id="title"></div><iframe id="plugin" title="Plugin"></iframe></aside>
+</div>
+<script>
+  // window.harness is what the Playwright tests read and drive.
+  const params = new URLSearchParams(location.search);
+  const frame = document.getElementById('plugin');
+  const harness = { events: [], settings: undefined };
+  window.harness = harness;
+  if (params.get('mode') === 'dialog') document.body.classList.add('dialog');
+  document.getElementById('title').textContent = params.get('title') ?? '';
+
+  let current = new URL(params.get('src'), location.href);
+
+  function showSelection() {
+    const hash = new URLSearchParams(current.hash.slice(1));
+    const ids = (hash.get('entity_ids') ?? '').split(',').filter(Boolean);
+    const type = hash.get('entity_type') || 'item';
+    document.getElementById('selection').innerHTML = ids.length
+      ? ids.map((id) => `<span>${type} ${id}</span>`).join('')
+      : '<em>Nothing selected</em>';
+  }
+
+  // The test logs each REST call it answered, so a demo shows what the plugin read and wrote.
+  harness.logRequest = (text) => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    document.getElementById('requests').append(li);
+  };
+
+  // Selecting other entities in SDP changes the plugin URL's hash; the plugin follows hashchange.
+  harness.select = (ids) => {
+    const hash = new URLSearchParams(current.hash.slice(1));
+    hash.set('entity_ids', ids.join(','));
+    current.hash = hash.toString();
+    frame.contentWindow.location.hash = current.hash;
+    showSelection();
+  };
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== frame.contentWindow) return;
+    const message = event.data;
+    harness.events.push(message);
+    const li = document.createElement('li');
+    li.textContent = `${message.event_name} ${JSON.stringify(message.data ?? {})}`;
+    document.getElementById('events').append(li);
+    // SDP answers octane_read_settings with octane_settings.
+    if (message.event_name === 'octane_read_settings' && harness.settings !== undefined) {
+      frame.contentWindow.postMessage({ event_name: 'octane_settings', data: harness.settings }, '*');
+    }
+    if (message.event_name === 'octane_update_settings') harness.settings = message.data?.settings;
+  });
+
+  frame.src = current.toString();
+  showSelection();
+</script>
+</body>
+</html>
