@@ -1,5 +1,7 @@
 # __TITLE__
 
+> **Parked:** don't upload this widget to SDP. See [Parked: do not upload](#parked-do-not-upload).
+
 A scripted widget for OpenText Core Software Delivery Platform (SDP) dashboards, built with the
 [Amplifier SDK](../../../packages/sdk). Its configuration page lets you choose stories, defects or features
 and a filter from SDP's filter dialog. The widget shows what it is set to and opens the matching items as a
@@ -9,7 +11,6 @@ list.
 
 ```sh
 pnpm --dir extensions/scripted-widget/__NAME__ test     # or pnpm test from the repo root
-pnpm --dir extensions/scripted-widget/__NAME__ bundle   # builds dist/ for upload
 ```
 
 Tests use the SDK's mocked SDP (`@merito-sdp-amplifiers/sdk/testing`), so they need no tenant.
@@ -23,14 +24,10 @@ Tests use the SDK's mocked SDP (`@merito-sdp-amplifiers/sdk/testing`), so they n
   `{ data: { entity_type, subtypes, filter } }`.
 - The widget makes no REST calls: SDP converts the filter to a query and opens the list.
 
-## Deploy to SDP
+## Parked: do not upload
 
-1. Run `.github/scripts/bundle-extensions.sh` from the repo root. It writes
-   `bundles/scripted-widget-__NAME__.zip`, which holds `action-configuration.json` and the `__NAME__/` pages.
-   CI also publishes it as the `extension-bundles` artifact.
-2. In SDP, a shared space admin opens **Settings > Management > External action editor** and uploads the
-   zip with **Upload Bundle**.
-3. Add the widget to a dashboard and open its configuration.
+Scripted widgets are parked while we work out a safe build and validation approach. In testing, this widget
+stopped SDP dashboards from loading, so it isn't bundled and must not be uploaded to a tenant. The code
+stays here for reference.
 
-External actions are a technical preview in SDP. For help with your own implementation, contact
-[Merito](https://www.merito.com/?utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=plugin-readme).
+Interested in custom SDP dashboard widgets? [Talk to Merito](https://www.merito.com/book-consultation?interest=opentext&utm_source=github&utm_medium=referral&utm_campaign=merito-sdp-amplifiers-kit&utm_content=plugin-readme).
