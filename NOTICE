@@ -20,7 +20,10 @@ Merito theme. Copyright (c) 2009-2011 Accademia di Belle Arti di Urbino and
 students of MA course of Visual design. Licensed under the SIL Open Font License,
 Version 1.1 (see packages/sdk/theme/fonts/OFL.txt).
 
-Extensions ported from OpenText examples are listed here, with their original
-copyright and license, as they are added.
+Plugins inspired by OpenText's public examples
+(https://github.com/MicroFocus/octane-external-actions-examples). They were
+written from scratch for this kit; no OpenText code was copied:
 
-(None yet.)
+- extensions/sidebar/feature-work-items: inspired by feature_work_items
+- extensions/sidebar/wsjf: inspired by external_panel_wsjf
+- extensions/sidebar/events-reference: inspired by external-details
