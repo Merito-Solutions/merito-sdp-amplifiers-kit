@@ -3,7 +3,8 @@
 #
 # For each extensions/<kind>/<name> package with a "bundle" script, runs it and zips the
 # package's dist/ folder to bundles/<kind>-<name>.zip, ready to upload to SDP. Each zip also gets a
-# merito-plugin.json with the plugin's version, commit and build date (us#19018).
+# merito-plugin.json with the plugin's version, commit and build date (us#19018). With
+# MERITO_PLUGIN_WORKSPACES set (environment or .env), each plugin is limited to those workspaces.
 set -euo pipefail
 
 mkdir -p bundles
@@ -28,6 +29,8 @@ for pkg in extensions/*/*/package.json; do
     exit 1
   fi
   node .github/scripts/plugin-build-info.mjs "$dir" > "$dir/dist/merito-plugin.json"
+  # Limits the plugin to MERITO_PLUGIN_WORKSPACES, from the environment or .env (us#23011).
+  node .github/scripts/scope-workspaces.mjs "$dir/dist"
   (cd "$dir/dist" && zip -q -r -X "$OLDPWD/bundles/$kind-$name.zip" .)
   echo "ZIP   bundles/$kind-$name.zip"
   count=$((count + 1))

@@ -45,6 +45,13 @@ Raise `version` when a plugin's behavior changes. The bundle step writes `merito
 zip with the version, commit and build date, so a deployed plugin can be traced back to its source. A
 test checks every plugin's metadata.
 
+## Limiting plugins to workspaces
+
+SDP can limit a plugin to chosen workspaces with the `workspaces` key. Never commit workspace IDs.
+Set `MERITO_PLUGIN_WORKSPACES` (comma-separated IDs) in your environment or untracked `.env`, and
+`.github/scripts/bundle-extensions.sh` adds the allow-list to each bundle it builds. Without it,
+bundles work in every workspace. Tests fail if a committed configuration carries workspace IDs.
+
 ## Branches
 
 - One branch per feature: `feat#<featureId>/<short-kebab-name>`, e.g. `feat#19002/infrastructure-config-github`.
