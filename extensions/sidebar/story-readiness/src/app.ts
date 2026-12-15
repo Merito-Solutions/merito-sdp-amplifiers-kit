@@ -1,5 +1,11 @@
 import type { AmplifierContext, Bridge, ContextSource } from '@merito-sdp-amplifiers/sdk';
-import { onContextChange, parseContext, SdpRestError } from '@merito-sdp-amplifiers/sdk';
+import {
+  onContextChange,
+  parseContext,
+  SdpRestError,
+  subtypeLabel,
+  WrongSubtypeError,
+} from '@merito-sdp-amplifiers/sdk';
 import { changeFor, type Fix, type StoryChange } from './fixes.ts';
 import { checkReadiness, type RuleResult } from './rules.ts';
 import type { ReadinessStory } from './story.ts';
@@ -15,7 +21,9 @@ export type ViewState =
       /** Why the last fix wasn't saved. */
       readonly notice?: string;
     }
-  | { readonly kind: 'error'; readonly id: string; readonly message: string };
+  | { readonly kind: 'error'; readonly id: string; readonly message: string }
+  /** The selected work item isn't a user story, such as a defect (defect#19026). */
+  | { readonly kind: 'not-story'; readonly id: string; readonly subtype: string };
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -72,6 +80,8 @@ function renderBody(state: ViewState): string {
       return '<p>Select one story to check its readiness.</p>';
     case 'loading':
       return `<p aria-busy="true">Loading story ${escapeHtml(state.id)}…</p>`;
+    case 'not-story':
+      return `<p class="not-story">Story Readiness checks user stories. Item ${escapeHtml(state.id)} is ${subtypeLabel(state.subtype)}.</p>`;
     case 'error':
       return `<p role="alert">Couldn't load story ${escapeHtml(state.id)}: ${escapeHtml(state.message)}</p>${REFRESH}`;
     case 'loaded':
@@ -133,7 +143,12 @@ export function startApp({ root, window, bridge, load, save }: AppOptions): App 
     load(id).then(
       (story) => request === current && show({ kind: 'loaded', story }),
       (error: unknown) =>
-        request === current && show({ kind: 'error', id, message: describeError(error) }),
+        request === current &&
+        show(
+          error instanceof WrongSubtypeError
+            ? { kind: 'not-story', id, subtype: error.subtype }
+            : { kind: 'error', id, message: describeError(error) },
+        ),
     );
   };
   try {

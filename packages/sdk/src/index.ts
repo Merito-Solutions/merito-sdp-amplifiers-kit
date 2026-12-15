@@ -51,3 +51,4 @@ export {
   type WidgetBridge,
   type WidgetConfiguration,
 } from './widget.ts';
+export { expectSubtype, subtypeLabel, WrongSubtypeError } from './work-items.ts';

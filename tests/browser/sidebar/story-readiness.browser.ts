@@ -62,3 +62,30 @@ test.describe('Story Readiness', () => {
     },
   );
 });
+
+test.describe('Story Readiness on a defect', () => {
+  test(
+    'says the panel is for user stories instead of showing an error',
+    covers('defect#19026'),
+    async ({ page }) => {
+      const plugin = await openPlugin(page, 'sidebar', 'story-readiness', {
+        entityType: 'work_item',
+        entityIds: ['2002'],
+        rest: [
+          { path: 'tests', body: { data: [], total_count: 0 } },
+          {
+            path: 'stories/2002',
+            status: 404,
+            body: { error_code: 'platform.entity_not_found' },
+          },
+          { path: 'work_items/2002', body: { id: 2002, subtype: 'defect' } },
+        ],
+      });
+      await expect(
+        plugin.frame.getByText('Story Readiness checks user stories. Item 2002 is a defect.'),
+      ).toBeVisible();
+      await expect(plugin.frame.getByRole('alert')).toHaveCount(0);
+      await beat(page, 1500);
+    },
+  );
+});

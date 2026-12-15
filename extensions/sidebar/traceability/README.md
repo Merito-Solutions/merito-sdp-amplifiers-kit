@@ -46,6 +46,11 @@ writes. The count doesn't grow with the number of tests.
 The runs and defects requests are skipped when there's nothing to ask about. If a story's tests have
 more than 500 runs, the panel says some latest runs may be missing.
 
+SDP may also list the panel on other work items in the Backlog module, such as defects and quality
+stories, even though the plugin is set to stories only. There the story read answers HTTP 404, so the panel
+makes one more read, `GET work_items/<id>?fields=subtype`, and says it works with user stories instead
+of showing an error.
+
 ## Deploy to SDP
 
 `.github/scripts/bundle-extensions.sh` packages this plugin as `bundles/sidebar-traceability.zip`, and CI publishes

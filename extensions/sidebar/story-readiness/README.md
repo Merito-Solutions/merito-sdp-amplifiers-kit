@@ -51,6 +51,11 @@ you click a fix: `PUT stories/<id>` with SDP's `XSRF-HEADER`.
 Selecting another story re-checks without reloading the panel. If a read fails, the panel shows SDP's
 HTTP status and error code.
 
+SDP may also list the panel on other work items in the Backlog module, such as defects and quality
+stories, even though the plugin is set to stories only. There the story read answers HTTP 404, so the panel
+makes one more read, `GET work_items/<id>?fields=subtype`, and says it works with user stories instead
+of showing an error.
+
 ## Deploy to SDP
 
 `.github/scripts/bundle-extensions.sh` packages this plugin as `bundles/sidebar-story-readiness.zip`, and CI publishes
