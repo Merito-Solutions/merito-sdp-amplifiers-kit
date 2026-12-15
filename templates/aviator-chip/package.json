@@ -1,9 +1,15 @@
 {
   "name": "@merito-sdp-amplifiers/aviator-chip-__NAME__",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "__TITLE__: a Merito SDP Amplifier Aviator chip",
   "license": "Apache-2.0",
+  "author": "Merito (https://www.merito.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit.git",
+    "directory": "extensions/aviator-chip/__NAME__"
+  },
   "type": "module",
   "scripts": {
     "test": "vitest run",
@@ -12,5 +18,15 @@
   },
   "dependencies": {
     "@merito-sdp-amplifiers/sdk": "workspace:*"
+  },
+  "merito": {
+    "pluginType": "aviator-chip",
+    "status": "experimental",
+    "workItems": [
+      "__WORK_ITEM__"
+    ],
+    "testing": {
+      "level": "automated"
+    }
   }
 }

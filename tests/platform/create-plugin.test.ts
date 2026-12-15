@@ -43,11 +43,11 @@ describe('create-plugin', () => {
     const out = join(scratch, kind, 'hello-world');
     const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);
     expect(result.status, result.stderr).toBe(0);
-    // The sidebar hello-world carries an experimental metadata key (us#22010) the template doesn't.
+    // Each committed plugin's merito metadata (status, feature, testing) is its own (us#19018).
     const withoutMetadata = (files: Record<string, string>) => {
-      const action = JSON.parse(files['action-configuration.json'] ?? '{}');
-      delete action.metadata;
-      return { ...files, 'action-configuration.json': JSON.stringify(action) };
+      const pkg = JSON.parse(files['package.json'] ?? '{}');
+      delete pkg.merito;
+      return { ...files, 'package.json': JSON.stringify(pkg) };
     };
     expect(withoutMetadata(snapshot(out))).toEqual(
       withoutMetadata(snapshot(join(root, 'extensions', kind, 'hello-world'))),

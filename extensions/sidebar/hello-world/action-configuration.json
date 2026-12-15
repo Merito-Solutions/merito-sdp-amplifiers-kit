@@ -8,15 +8,5 @@
   "mode": {
     "name": "side_panel",
     "modules": ["backlog"]
-  },
-  "metadata": {
-    "author": "Merito",
-    "owner": "Merito",
-    "description": "Shows the context tokens SDP passes to a sidebar plugin, to confirm the setup works",
-    "version": "0.1.0",
-    "last_updated_date": "2026-12-14",
-    "work_items": ["us#21002", "us#21003"],
-    "source": "https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit/tree/main/extensions/sidebar/hello-world",
-    "license": "Apache-2.0"
   }
 }

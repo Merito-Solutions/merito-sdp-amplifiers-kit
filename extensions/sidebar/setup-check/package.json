@@ -1,9 +1,15 @@
 {
   "name": "@merito-sdp-amplifiers/sidebar-setup-check",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Setup Check: checks that a tenant is ready for Merito SDP Amplifiers",
   "license": "Apache-2.0",
+  "author": "Merito (https://www.merito.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit.git",
+    "directory": "extensions/sidebar/setup-check"
+  },
   "type": "module",
   "scripts": {
     "test": "vitest run",
@@ -13,5 +19,16 @@
   },
   "dependencies": {
     "@merito-sdp-amplifiers/sdk": "workspace:*"
+  },
+  "merito": {
+    "pluginType": "sidebar",
+    "status": "active",
+    "feature": "F2",
+    "workItems": [
+      "us#21004"
+    ],
+    "testing": {
+      "level": "automated"
+    }
   }
 }

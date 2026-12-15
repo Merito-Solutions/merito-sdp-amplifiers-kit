@@ -5,15 +5,19 @@ import { beforeEach, describe, expect, it } from 'vitest';
 const root = join(import.meta.dirname, '..', '..');
 const script = readFileSync(join(root, '.github', 'scripts', 'bundle-extensions.sh'), 'utf8');
 
-describe('parked plugin kinds', () => {
+describe('parked plugins', () => {
   beforeEach(async ({ annotate }) => {
     await annotate('us#23005', 'work_item');
   });
 
-  it('never bundles scripted widgets', () => {
-    const parked = script.match(/^PARKED_KINDS="([^"]*)"$/m)?.[1]?.split(' ') ?? [];
-    expect(parked).toContain('scripted-widget');
+  it('skips plugins whose package.json status is parked when bundling', () => {
+    expect(script).toContain(".merito?.status === 'parked'");
     expect(script).toContain('parked, not bundled');
+  });
+
+  it('keeps the scripted widget parked', () => {
+    const pkg = join(root, 'extensions', 'scripted-widget', 'hello-world', 'package.json');
+    expect(JSON.parse(readFileSync(pkg, 'utf8')).merito.status).toBe('parked');
   });
 
   it('tells readers not to upload a parked widget', () => {

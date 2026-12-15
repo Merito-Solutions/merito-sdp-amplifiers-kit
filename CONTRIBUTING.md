@@ -29,6 +29,22 @@ pnpm create-plugin feature-risks --kind grid-tab --work-item us#126   # extensio
 pnpm create-plugin story-review --kind aviator-chip --work-item us#127   # extensions/aviator-chip/story-review
 ```
 
+## Plugin metadata
+
+Each plugin's `package.json` describes it: the standard `version`, `author`, `license` and
+`repository.directory` fields, plus a `merito` block:
+
+| Field | Meaning |
+| --- | --- |
+| `pluginType` | The plugin's kind, matching its `extensions/<kind>/` folder |
+| `status` | `active`, `example`, `experimental` or `parked`. Parked plugins aren't bundled |
+| `feature`, `workItems` | The SDP feature and work items behind the plugin |
+| `testing.level` | `automated` (tests against the mocked SDP) or `tenant-verified`, with `testing.lastVerified` giving the date and SDP version of the last check in a real tenant |
+
+Raise `version` when a plugin's behavior changes. The bundle step writes `merito-plugin.json` into each
+zip with the version, commit and build date, so a deployed plugin can be traced back to its source. A
+test checks every plugin's metadata.
+
 ## Branches
 
 - One branch per feature: `feat#<featureId>/<short-kebab-name>`, e.g. `feat#19002/infrastructure-config-github`.

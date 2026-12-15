@@ -1,9 +1,15 @@
 {
   "name": "@merito-sdp-amplifiers/sidebar-traceability",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Traceability: a Merito SDP Amplifier sidebar plugin",
   "license": "Apache-2.0",
+  "author": "Merito (https://www.merito.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit.git",
+    "directory": "extensions/sidebar/traceability"
+  },
   "type": "module",
   "scripts": {
     "test": "vitest run",
@@ -13,5 +19,18 @@
   },
   "dependencies": {
     "@merito-sdp-amplifiers/sdk": "workspace:*"
+  },
+  "merito": {
+    "pluginType": "sidebar",
+    "status": "active",
+    "feature": "F7",
+    "workItems": [
+      "us#19014",
+      "us#20016",
+      "us#22011"
+    ],
+    "testing": {
+      "level": "automated"
+    }
   }
 }

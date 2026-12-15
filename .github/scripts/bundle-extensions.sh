@@ -2,12 +2,9 @@
 # Builds a deployable zip for every extension (us#22004).
 #
 # For each extensions/<kind>/<name> package with a "bundle" script, runs it and zips the
-# package's dist/ folder to bundles/<kind>-<name>.zip, ready to upload to SDP.
+# package's dist/ folder to bundles/<kind>-<name>.zip, ready to upload to SDP. Each zip also gets a
+# merito-plugin.json with the plugin's version, commit and build date (us#19018).
 set -euo pipefail
-
-# Plugin kinds that are parked and must not be bundled. Scripted widgets stopped SDP dashboards from
-# loading in testing (us#23005), so none ship until there's a safe pattern.
-PARKED_KINDS="scripted-widget"
 
 mkdir -p bundles
 count=0
@@ -16,7 +13,8 @@ for pkg in extensions/*/*/package.json; do
   dir=$(dirname "$pkg")
   kind=$(basename "$(dirname "$dir")")
   name=$(basename "$dir")
-  if [[ " $PARKED_KINDS " == *" $kind "* ]]; then
+  # Parked plugins (merito.status in package.json) are never bundled (us#23005, us#19018).
+  if node -e "process.exit(require('./$pkg').merito?.status === 'parked' ? 0 : 1)"; then
     echo "SKIP  $kind/$name: parked, not bundled"
     continue
   fi
@@ -29,6 +27,7 @@ for pkg in extensions/*/*/package.json; do
     echo "FAIL  $kind/$name: the bundle script did not produce dist/" >&2
     exit 1
   fi
+  node .github/scripts/plugin-build-info.mjs "$dir" > "$dir/dist/merito-plugin.json"
   (cd "$dir/dist" && zip -q -r -X "$OLDPWD/bundles/$kind-$name.zip" .)
   echo "ZIP   bundles/$kind-$name.zip"
   count=$((count + 1))

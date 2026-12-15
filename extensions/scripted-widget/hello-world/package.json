@@ -1,9 +1,15 @@
 {
   "name": "@merito-sdp-amplifiers/scripted-widget-hello-world",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Hello World: a Merito SDP Amplifier scripted widget",
   "license": "Apache-2.0",
+  "author": "Merito (https://www.merito.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit.git",
+    "directory": "extensions/scripted-widget/hello-world"
+  },
   "type": "module",
   "scripts": {
     "test": "vitest run",
@@ -13,5 +19,16 @@
   },
   "dependencies": {
     "@merito-sdp-amplifiers/sdk": "workspace:*"
+  },
+  "merito": {
+    "pluginType": "scripted-widget",
+    "status": "parked",
+    "feature": "F13",
+    "workItems": [
+      "us#20010"
+    ],
+    "testing": {
+      "level": "automated"
+    }
   }
 }
