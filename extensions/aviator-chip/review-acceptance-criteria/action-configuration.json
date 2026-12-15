@@ -1,0 +1,10 @@
+{
+  "name": "merito-aviator-chip-review-acceptance-criteria",
+  "title": "Review Acceptance Criteria",
+  "tooltip": "Ask Aviator to review this story's acceptance criteria",
+  "entity_type": ["story"],
+  "views": ["details"],
+  "single_entity": true,
+  "url": "{bundle_url}/prompts/prompt.txt",
+  "mode": { "name": "aviator_chat" }
+}

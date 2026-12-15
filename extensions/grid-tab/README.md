@@ -6,7 +6,7 @@ Extra tabs with a grid of related entities, filtered by the current context.
 
 ## Amplifiers
 
-- **[Hello World](hello-world)**: adds a tab to each feature's details with a grid of the feature's
+- **[Feature Defects](feature-defects)**: adds a tab to each feature's details with a grid of the feature's
   defects. It's the generated starting point.
 
 ## Adding an Amplifier

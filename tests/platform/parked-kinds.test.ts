@@ -16,13 +16,13 @@ describe('parked plugins', () => {
   });
 
   it('keeps the scripted widget parked', () => {
-    const pkg = join(root, 'extensions', 'scripted-widget', 'hello-world', 'package.json');
+    const pkg = join(root, 'extensions', 'scripted-widget', 'filtered-list', 'package.json');
     expect(JSON.parse(readFileSync(pkg, 'utf8')).merito.status).toBe('parked');
   });
 
   it('tells readers not to upload a parked widget', () => {
     for (const readme of [
-      join(root, 'extensions', 'scripted-widget', 'hello-world', 'README.md'),
+      join(root, 'extensions', 'scripted-widget', 'filtered-list', 'README.md'),
       join(root, 'templates', 'scripted-widget', 'README.md'),
     ]) {
       expect(readFileSync(readme, 'utf8'), readme).toContain('## Parked: do not upload');

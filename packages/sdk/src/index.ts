@@ -30,6 +30,7 @@ export {
   type ExtensionKind,
   isExtensionKind,
 } from './extension-kinds.ts';
+export { isSdpIcon, SDP_ICONS } from './icons.ts';
 export {
   createRestClient,
   type EntityList,

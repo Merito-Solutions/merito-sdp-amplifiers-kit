@@ -9,7 +9,7 @@ Dashboard widgets that combine SDP data with data from other tools.
 
 ## Amplifiers
 
-- **[Hello World](hello-world)**: shows stories, defects or features that match a filter chosen on its
+- **[Filtered List](filtered-list)**: shows stories, defects or features that match a filter chosen on its
   configuration page, and opens them as a list. It's the generated starting point.
 
 ## Adding an Amplifier

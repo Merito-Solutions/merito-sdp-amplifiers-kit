@@ -118,7 +118,7 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
   (`docs/integration/github-sdp-setup.md`). When a workflow, pinned action or the linking script changes,
   update the template in the same pull request. Dependabot does not scan the templates; smoke tests fail
   if the linking script or the SDP integration pin drift.
-- Each `extensions/<kind>/hello-world` is exactly what `pnpm create-plugin hello-world --kind <kind>` generates
+- Each kind's starter example (`sidebar/context-inspector`, `toolbar-button/selection-inspector`, `grid-tab/feature-defects`, `aviator-chip/review-acceptance-criteria`, `scripted-widget/filtered-list`) is exactly what `pnpm create-plugin <name> --kind <kind>` generates
   (with `--work-item us#21011` for sidebar, `us#19012` for toolbar-button, `us#20010` for scripted-widget, `us#19013` for grid-tab, `us#20011` for aviator-chip); a test enforces it. After changing
   `templates/<kind>/`, delete and regenerate it.
 

@@ -13,7 +13,7 @@ import { join } from 'node:path';
 const dir = process.argv[2];
 if (!dir) {
   console.error(
-    'plugin-build-info: give the plugin folder, such as extensions/sidebar/hello-world',
+    'plugin-build-info: give the plugin folder, such as extensions/sidebar/story-readiness',
   );
   process.exit(1);
 }

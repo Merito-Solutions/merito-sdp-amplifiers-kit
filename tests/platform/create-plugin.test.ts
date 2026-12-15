@@ -34,14 +34,14 @@ describe('create-plugin', () => {
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
   it.each([
-    ['sidebar', 'us#21011'],
-    ['toolbar-button', 'us#19012'],
-    ['scripted-widget', 'us#20010'],
-    ['grid-tab', 'us#19013'],
-    ['aviator-chip', 'us#20011'],
-  ])('regenerates the committed %s hello-world exactly', (kind, workItem) => {
-    const out = join(scratch, kind, 'hello-world');
-    const result = run('hello-world', '--kind', kind, '--work-item', workItem, '--out', out);
+    ['sidebar', 'context-inspector', 'us#21011'],
+    ['toolbar-button', 'selection-inspector', 'us#19012'],
+    ['scripted-widget', 'filtered-list', 'us#20010'],
+    ['grid-tab', 'feature-defects', 'us#19013'],
+    ['aviator-chip', 'review-acceptance-criteria', 'us#20011'],
+  ])('regenerates the committed %s example (%s) exactly', (kind, name, workItem) => {
+    const out = join(scratch, kind, name);
+    const result = run(name, '--kind', kind, '--work-item', workItem, '--out', out);
     expect(result.status, result.stderr).toBe(0);
     // Each committed plugin's merito metadata (status, feature, testing) is its own (us#19018).
     const withoutMetadata = (files: Record<string, string>) => {
@@ -50,7 +50,7 @@ describe('create-plugin', () => {
       return { ...files, 'package.json': JSON.stringify(pkg) };
     };
     expect(withoutMetadata(snapshot(out))).toEqual(
-      withoutMetadata(snapshot(join(root, 'extensions', kind, 'hello-world'))),
+      withoutMetadata(snapshot(join(root, 'extensions', kind, name))),
     );
   });
 
@@ -148,12 +148,12 @@ describe('create-plugin', () => {
       [['ok-name', '--work-item', 'story 1'], '--work-item us#123'],
       [['ok-name', '--work-item', 'us#1', '--kind', 'toolbar'], 'unknown kind "toolbar"'],
       [['ok-name', '--work-item', 'us#1', '--title', '<script>'], 'title cannot contain'],
-      [['hello-world', '--work-item', 'us#1'], 'already exists'],
+      [['context-inspector', '--work-item', 'us#1'], 'already exists'],
     ];
     for (const [args, message] of cases) {
       const result = run(
         ...args,
-        ...(args[0] === 'hello-world' ? [] : ['--out', join(scratch, 'no')]),
+        ...(args[0] === 'context-inspector' ? [] : ['--out', join(scratch, 'no')]),
       );
       expect(result.status, args.join(' ')).toBe(1);
       expect(result.stderr).toContain(message);

@@ -1,0 +1,39 @@
+{
+  "name": "@merito-sdp-amplifiers/grid-tab-feature-defects",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Feature Defects: a Merito SDP Amplifier grid tab",
+  "license": "Apache-2.0",
+  "author": "Merito (https://www.merito.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merito-Solutions/merito-sdp-amplifiers-kit.git",
+    "directory": "extensions/grid-tab/feature-defects"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bundle": "rm -rf dist && mkdir dist && cp action-configuration.json dist/"
+  },
+  "dependencies": {
+    "@merito-sdp-amplifiers/sdk": "workspace:*"
+  },
+  "merito": {
+    "pluginType": "grid-tab",
+    "status": "example",
+    "feature": "F4",
+    "workItems": [
+      "us#19013",
+      "us#19015",
+      "us#23007"
+    ],
+    "testing": {
+      "level": "tenant-verified",
+      "lastVerified": {
+        "date": "2026-12-14",
+        "sdpVersion": "27.1"
+      }
+    }
+  }
+}
