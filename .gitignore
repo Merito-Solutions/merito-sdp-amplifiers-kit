@@ -19,6 +19,8 @@ dist/
 coverage/
 test-results/
 playwright-report/
+playwright-output/
+demo-videos/
 
 # OS files
 .DS_Store
