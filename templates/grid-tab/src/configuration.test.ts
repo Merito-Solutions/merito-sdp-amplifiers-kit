@@ -16,7 +16,7 @@ describe('__TITLE__ grid tab', () => {
   });
 
   it('is named for the kit and opens a grid', () => {
-    expect(config.name).toBe('merito-__NAME__');
+    expect(config.name).toBe('merito-grid-tab-__NAME__');
     expect(config.mode).toMatchObject({ name: 'entity_list', display: 'grid' });
   });
 });

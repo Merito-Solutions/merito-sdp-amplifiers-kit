@@ -1,5 +1,5 @@
 {
-  "name": "merito-hello-world",
+  "name": "merito-aviator-chip-hello-world",
   "title": "Hello World",
   "tooltip": "Ask Aviator to review this story's acceptance criteria",
   "entity_type": ["story"],

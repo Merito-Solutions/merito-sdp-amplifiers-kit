@@ -21,6 +21,6 @@ describe('Hello World Aviator chip', () => {
   });
 
   it('is named for the kit', () => {
-    expect(config.name).toBe('merito-hello-world');
+    expect(config.name).toBe('merito-aviator-chip-hello-world');
   });
 });

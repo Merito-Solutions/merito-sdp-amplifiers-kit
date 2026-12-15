@@ -1,5 +1,5 @@
 {
-  "name": "merito-story-readiness",
+  "name": "merito-sidebar-story-readiness",
   "title": "Story Readiness",
   "entity_type": ["story"],
   "views": ["details"],

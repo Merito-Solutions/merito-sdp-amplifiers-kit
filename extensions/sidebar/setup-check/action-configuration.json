@@ -1,5 +1,5 @@
 {
-  "name": "merito-setup-check",
+  "name": "merito-sidebar-setup-check",
   "title": "Setup Check",
   "entity_type": ["work_item"],
   "views": ["details"],

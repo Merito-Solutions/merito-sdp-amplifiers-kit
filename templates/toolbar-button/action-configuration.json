@@ -1,5 +1,5 @@
 {
-  "name": "merito-__NAME__",
+  "name": "merito-toolbar-button-__NAME__",
   "title": "__TITLE__",
   "entity_type": ["story"],
   "views": ["list", "details"],

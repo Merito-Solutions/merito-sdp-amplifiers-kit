@@ -1,5 +1,5 @@
 {
-  "name": "merito-hello-world",
+  "name": "merito-grid-tab-hello-world",
   "title": "Hello World",
   "views": ["details"],
   "entity_type": ["feature"],

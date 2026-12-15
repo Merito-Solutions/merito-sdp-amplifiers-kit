@@ -1,5 +1,5 @@
 {
-  "name": "merito-__NAME__",
+  "name": "merito-scripted-widget-__NAME__",
   "title": "__TITLE__",
   "url": "{bundle_url}/__NAME__/index.html",
   "mode": {

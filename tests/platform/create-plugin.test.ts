@@ -56,7 +56,7 @@ describe('create-plugin', () => {
 
     const action = JSON.parse(files['action-configuration.json'] ?? '{}');
     expect(action).toMatchObject({
-      name: 'merito-story-readiness',
+      name: 'merito-sidebar-story-readiness',
       title: 'Story Readiness',
       mode: { name: 'side_panel' },
     });
@@ -86,7 +86,11 @@ describe('create-plugin', () => {
     expect(Object.keys(action).sort()).toEqual(
       ['dialog', 'entity_type', 'events', 'name', 'single_entity', 'title', 'url', 'views'].sort(),
     );
-    expect(action).toMatchObject({ name: 'merito-bulk-close', title: 'Bulk Close', events: true });
+    expect(action).toMatchObject({
+      name: 'merito-toolbar-button-bulk-close',
+      title: 'Bulk Close',
+      events: true,
+    });
     expect(action.url).toContain('dialog_id={dialog_id}');
     expect(JSON.parse(files['package.json'] ?? '{}').name).toBe(
       '@merito-sdp-amplifiers/toolbar-button-bulk-close',

@@ -1,5 +1,5 @@
 {
-  "name": "merito-hello-world",
+  "name": "merito-scripted-widget-hello-world",
   "title": "Hello World",
   "url": "{bundle_url}/hello-world/index.html",
   "mode": {

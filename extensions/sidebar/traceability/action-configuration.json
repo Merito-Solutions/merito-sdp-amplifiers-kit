@@ -1,5 +1,5 @@
 {
-  "name": "merito-traceability",
+  "name": "merito-sidebar-traceability",
   "title": "Traceability",
   "entity_type": ["story"],
   "views": ["details"],

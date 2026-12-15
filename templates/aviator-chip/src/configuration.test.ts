@@ -21,6 +21,6 @@ describe('__TITLE__ Aviator chip', () => {
   });
 
   it('is named for the kit', () => {
-    expect(config.name).toBe('merito-__NAME__');
+    expect(config.name).toBe('merito-aviator-chip-__NAME__');
   });
 });
