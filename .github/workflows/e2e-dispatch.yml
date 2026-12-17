@@ -1,0 +1,68 @@
+# E2E dispatch (us#20026): after CI passes on main, starts the real-tenant end-to-end tests in Merito's
+# private test repo. It sends only this commit's SHA and the CI run id that built its bundles;
+# the private run fetches and checks those bundles itself. Nothing about the SDP tenant is used here.
+#
+# This job runs on a GitHub-hosted runner. Code from this public repo never runs on Merito's
+# self-hosted runners (tests/platform/hosted-runners.test.ts enforces it).
+#
+# Secrets (repository secrets, set by a Merito admin):
+#   E2E_DISPATCH_APP_ID           GitHub App installed on the private repo only
+#   E2E_DISPATCH_APP_PRIVATE_KEY  that App's private key
+#   E2E_DISPATCH_REPO             the private repo's name (kept out of public logs)
+# The token is minted with Actions: write only: it can start a workflow, never change code.
+# Without these secrets (forks, or before setup) the job skips with a notice.
+name: E2E dispatch
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+# The job uses only the App token, not GITHUB_TOKEN.
+permissions: {}
+
+concurrency:
+  group: e2e-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    name: Start private E2E run
+    # Only a successful CI run for a push to main in this repo. Pull requests, including forks, never dispatch.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_DISPATCH_APP: ${{ secrets.E2E_DISPATCH_APP_ID != '' && secrets.E2E_DISPATCH_APP_PRIVATE_KEY != '' && secrets.E2E_DISPATCH_REPO != '' }}
+    steps:
+      - name: Skip when the dispatch App is not set up
+        if: env.HAS_DISPATCH_APP != 'true'
+        run: echo "::notice::E2E dispatch is not set up in this repository; skipping."
+
+      - name: Mint a token for the private repo (Actions write only)
+        if: env.HAS_DISPATCH_APP == 'true'
+        id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.E2E_DISPATCH_APP_ID }}
+          private-key: ${{ secrets.E2E_DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ secrets.E2E_DISPATCH_REPO }}
+          permission-actions: write
+
+      - name: Start the private e2e workflow
+        if: env.HAS_DISPATCH_APP == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          TARGET_REPO: ${{ github.repository_owner }}/${{ secrets.E2E_DISPATCH_REPO }}
+          KIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          KIT_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          gh workflow run e2e.yml --repo "$TARGET_REPO" --ref main \
+            -f kit_sha="$KIT_SHA" -f kit_run_id="$KIT_RUN_ID"
+          echo "Started the private E2E run for ${KIT_SHA} (bundles from CI run ${KIT_RUN_ID})."

@@ -91,7 +91,7 @@ docs/                          Public documentation (no tenant-specific values)
 docs/conventions/              Testing and other conventions
 docs/integration/              GitHub to SDP setup guide and workflow templates
 docs/issue-reports/            IR-##-<name>.md reports of vendor or platform issues
-.github/workflows/             CI, SDP integration and (later) Deploy
+.github/workflows/             CI, SDP integration, E2E dispatch and (later) Deploy
 .local/                        Local-only specs, decisions, notes (gitignored)
 ```
 
@@ -102,6 +102,12 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
 - `SDP Integration` reports CI (and later Deploy) runs, test results and pull requests to SDP. Its
   `workflow_run` trigger only fires once the workflow file is on `main`.
 - Fork pull requests are skipped by design; they never receive secrets.
+- `E2E dispatch` (us#20026) runs after CI passes for a push to `main`: it starts Merito's private real-tenant
+  end-to-end tests with this commit's SHA and CI run id, using a GitHub App token limited to Actions: write.
+  It sends nothing about the tenant, and skips with a notice until its three `E2E_DISPATCH_*` secrets exist.
+- Every workflow here, and every template in `docs/integration/templates/`, runs on GitHub-hosted runners
+  (`ubuntu-latest` and similar). Never use `self-hosted` or a Merito runner label: public-repo code must never
+  reach Merito's self-hosted runners. `tests/platform/hosted-runners.test.ts` enforces it (us#19029).
 - Pin third-party actions to a full commit SHA with the version in a comment. Dependabot proposes updates;
   its commits and PR titles are prefixed with the standing dependency-update story `qs#19010`.
 - Every workflow declares least-privilege `permissions:`.
