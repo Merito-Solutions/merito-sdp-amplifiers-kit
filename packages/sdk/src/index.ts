@@ -1,10 +1,17 @@
 export {
+  ALLOWED_KEYS,
   AVIATOR_PROMPT_MAX_LENGTH,
   bundleFile,
   GRID_TAB_CONTEXT_TOKENS,
   GRID_TAB_MODULES,
+  ICON_REQUIRED,
+  TOOLBAR_DIALOG_SIZES,
   validateAviatorChip,
   validateGridTab,
+  validatePlugin,
+  validateScriptedWidget,
+  validateSidebar,
+  validateToolbarButton,
 } from './action-config.ts';
 export {
   type Bridge,

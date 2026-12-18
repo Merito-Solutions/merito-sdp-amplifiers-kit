@@ -7,6 +7,9 @@
 # MERITO_PLUGIN_WORKSPACES set (environment or .env), each plugin is limited to those workspaces.
 set -euo pipefail
 
+# Every plugin configuration must pass its type's checks before anything is built (us#23004).
+node .github/scripts/check-plugins.mjs
+
 mkdir -p bundles
 count=0
 for pkg in extensions/*/*/package.json; do
@@ -31,6 +34,8 @@ for pkg in extensions/*/*/package.json; do
   node .github/scripts/plugin-build-info.mjs "$dir" > "$dir/dist/merito-plugin.json"
   # Limits the plugin to MERITO_PLUGIN_WORKSPACES, from the environment or .env (us#23011).
   node .github/scripts/scope-workspaces.mjs "$dir/dist"
+  # Check the configuration that actually ships, after scoping; refuse to zip one that fails (us#23004).
+  node .github/scripts/check-plugins.mjs "$kind" "$name" "$dir/dist/action-configuration.json"
   (cd "$dir/dist" && zip -q -r -X "$OLDPWD/bundles/$kind-$name.zip" .)
   echo "ZIP   bundles/$kind-$name.zip"
   count=$((count + 1))

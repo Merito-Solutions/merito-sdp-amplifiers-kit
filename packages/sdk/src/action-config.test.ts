@@ -4,12 +4,23 @@ import {
   bundleFile,
   validateAviatorChip,
   validateGridTab,
+  validatePlugin,
+  validateScriptedWidget,
+  validateSidebar,
+  validateToolbarButton,
 } from './action-config.ts';
 
-/** A list-view grid tab like the help's backlog example. */
+const ENTITY_TYPE_PROBLEM =
+  'entity_type must be an array of at least one entity type; the editor rejects every plugin otherwise (defect#22014)';
+
+/**
+ * A list-view grid tab like the help's backlog example. The help leaves out the top-level entity_type,
+ * but the editor rejects any plugin without one (defect#22014), so it is added here.
+ */
 const listTab = () => ({
   name: 'backlog-security-defects-tab',
   title: 'Security defects',
+  entity_type: ['defect'],
   views: ['list'],
   mode: {
     name: 'entity_list',
@@ -61,7 +72,7 @@ describe('grid tab validator', () => {
       'views must list at least one of: list, details',
     ]);
     expect(validateGridTab({ ...listTab(), views: 'list' })).toEqual([
-      'views must list at least one of: list, details',
+      'views must be an array; the editor rejects every plugin otherwise (defect#22014)',
     ]);
     expect(validateGridTab({ ...listTab(), views: ['list', 'grid'] })).toEqual([
       'views: unknown view "grid"',
@@ -99,11 +110,10 @@ describe('grid tab validator', () => {
     expect(validateGridTab({ ...tab, mode: noModules })).toEqual(['list views need mode.modules']);
   });
 
-  it('requires entity_type for details views', () => {
+  it('requires a top-level entity_type array, as the editor does', () => {
     const { entity_type: _, ...tab } = detailsTab();
-    expect(validateGridTab(tab)).toEqual([
-      'details views need entity_type for the entity that shows the tab',
-    ]);
+    expect(validateGridTab(tab)).toEqual([ENTITY_TYPE_PROBLEM]);
+    expect(validateGridTab({ ...listTab(), entity_type: 'defect' })).toEqual([ENTITY_TYPE_PROBLEM]);
   });
 
   it('flags unknown context tokens but allows literals and list values', () => {
@@ -171,11 +181,7 @@ describe('Aviator chip validator', () => {
   it('checks entity_type, single_entity and tooltip', () => {
     expect(
       validateAviatorChip({ ...chip(), entity_type: undefined, single_entity: 'yes', tooltip: 3 }),
-    ).toEqual([
-      'entity_type must name the entity type(s)',
-      'single_entity must be true or false',
-      'tooltip must be text',
-    ]);
+    ).toEqual([ENTITY_TYPE_PROBLEM, 'tooltip must be text', 'single_entity must be true or false']);
   });
 
   it('requires mode.name aviator_chat', () => {
@@ -222,5 +228,168 @@ describe('Aviator chip validator', () => {
     expect(bundleFile('{bundle_url}/')).toBeUndefined();
     expect(bundleFile('https://example.com/a.txt')).toBeUndefined();
     expect(bundleFile(undefined)).toBeUndefined();
+  });
+});
+
+const PAGE = '{bundle_url}/thing/index.html?shared_space={shared_space}#entity_ids={entity_ids}';
+
+/** A sidebar plugin like the kit's template. */
+const sidebar = () => ({
+  name: 'merito-sidebar-thing',
+  title: 'Thing',
+  entity_type: ['story'],
+  views: ['details'],
+  icon: 'info',
+  url: PAGE,
+  mode: { name: 'side_panel', modules: ['backlog'] },
+});
+
+/** A toolbar button like the kit's template. */
+const button = () => ({
+  name: 'merito-toolbar-button-thing',
+  title: 'Thing',
+  entity_type: ['story'],
+  views: ['list', 'details'],
+  icon: 'select-all',
+  single_entity: false,
+  events: true,
+  dialog: 'medium',
+  url: PAGE,
+});
+
+/** A scripted widget with the arrays the editor needs (defect#22014). */
+const widget = () => ({
+  name: 'merito-scripted-widget-thing',
+  title: 'Thing',
+  entity_type: ['work_item'],
+  views: [],
+  icon: 'charts-gallery',
+  url: '{bundle_url}/thing/index.html',
+  mode: {
+    name: 'widget',
+    configuration_pages: [{ title: 'Data', url: '{bundle_url}/thing/configure.html' }],
+  },
+});
+
+describe('sidebar validator', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#23004', 'work_item');
+  });
+
+  it('accepts a sidebar shaped like the template', () => {
+    expect(validateSidebar(sidebar())).toEqual([]);
+  });
+
+  it('needs an SDP icon, a page in the bundle and the side_panel mode', () => {
+    expect(
+      validateSidebar({ ...sidebar(), icon: undefined, url: 'https://example.test/x', mode: {} }),
+    ).toEqual([
+      'icon is required: SDP refuses the upload without one (defect#19016)',
+      'url must load a page from the bundle: "{bundle_url}/<folder>/index.html?..."',
+      'mode.name must be "side_panel"',
+    ]);
+    expect(validateSidebar({ ...sidebar(), icon: 'sparkles' })).toEqual([
+      'icon "sparkles" is not in SDP\'s icon set',
+    ]);
+    expect(validateSidebar({ ...sidebar(), mode: { name: 'side_panel', modules: [] } })).toEqual([
+      'mode.modules must list the modules the panel appears in',
+    ]);
+  });
+
+  it('checks workspace lists', () => {
+    expect(validateSidebar({ ...sidebar(), workspaces: [1001] })).toEqual([]);
+    expect(validateSidebar({ ...sidebar(), workspaces: ['1001'] })).toEqual([
+      'workspaces must be a list of workspace IDs',
+    ]);
+  });
+});
+
+describe('toolbar button validator', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#23004', 'work_item');
+  });
+
+  it('accepts a button shaped like the template', () => {
+    expect(validateToolbarButton(button())).toEqual([]);
+  });
+
+  it('checks the icon, page, dialog and flags', () => {
+    expect(
+      validateToolbarButton({
+        ...button(),
+        icon: undefined,
+        url: '{bundle_url}/thing/prompt.txt',
+        mode: { name: 'side_panel' },
+        single_entity: 'no',
+        events: 1,
+        dialog: 'huge',
+      }),
+    ).toEqual([
+      'icon is required: SDP refuses the upload without one (defect#19016)',
+      'url must point to an .html page in the bundle',
+      'toolbar buttons take no mode',
+      'single_entity must be true or false',
+      'events must be true or false',
+      'dialog must be one of: small, medium, large',
+    ]);
+  });
+});
+
+describe('scripted widget validator', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#23004', 'work_item');
+  });
+
+  it('accepts a widget with entity_type and views arrays', () => {
+    expect(validateScriptedWidget(widget())).toEqual([]);
+  });
+
+  it('refuses the widget that broke the editor and dashboards (defect#22014)', () => {
+    const { entity_type: _, views: __, ...parkedShape } = widget();
+    expect(validateScriptedWidget(parkedShape)).toEqual([
+      ENTITY_TYPE_PROBLEM,
+      'views must be an array; the editor rejects every plugin otherwise (defect#22014)',
+    ]);
+  });
+
+  it('checks the mode and configuration pages', () => {
+    expect(
+      validateScriptedWidget({
+        ...widget(),
+        mode: { name: 'widget', configuration_pages: [{ title: 'Data' }] },
+      }),
+    ).toEqual([
+      'mode.configuration_pages must be a list of { title, url } with urls in the bundle',
+    ]);
+    expect(validateScriptedWidget({ ...widget(), mode: undefined })).toEqual([
+      'mode.name must be "widget"',
+    ]);
+  });
+});
+
+describe('plugin validator', () => {
+  beforeEach(async ({ annotate }) => {
+    await annotate('us#23004', 'work_item');
+  });
+
+  it('runs the validator for the plugin type', () => {
+    expect(validatePlugin('sidebar', sidebar())).toEqual([]);
+    expect(validatePlugin('toolbar-button', sidebar())).toContain('toolbar buttons take no mode');
+  });
+
+  it('flags keys SDP would drop on save', () => {
+    expect(validatePlugin('sidebar', { ...sidebar(), events: true, metadata: {} })).toEqual([
+      '"events" is not a sidebar setting; SDP drops unknown keys on save',
+      '"metadata" is not a sidebar setting; SDP drops unknown keys on save',
+    ]);
+  });
+
+  it('checks the merito-<type>-<name> name (defect#22013)', () => {
+    expect(validatePlugin('sidebar', { ...sidebar(), name: 'merito-thing' })).toEqual([
+      'name must start with "merito-sidebar-" (defect#22013)',
+    ]);
+    expect(validatePlugin('sidebar', sidebar(), { expectedName: 'merito-sidebar-other' })).toEqual([
+      'name must be "merito-sidebar-other" (defect#22013)',
+    ]);
   });
 });
