@@ -45,6 +45,26 @@ Raise `version` when a plugin's behavior changes. The bundle step writes `merito
 zip with the version, commit and build date, so a deployed plugin can be traced back to its source. A
 test checks every plugin's metadata.
 
+## Plugin configuration checks
+
+Every plugin's `action-configuration.json` is checked against the rules for its type before anything is
+built: `pnpm check:plugins` (part of `pnpm verify` and CI). The bundle step runs it first, then checks each
+plugin's built configuration again after workspace scoping, and refuses to zip one that fails. A plugin
+that SDP accepts can still break SDP screens, so passing an upload isn't enough.
+
+The rules live in the SDK (`validatePlugin` in `packages/sdk/src/action-config.ts`), from OpenText's
+help and from what SDP's External action editor enforced in our tenant:
+
+- `entity_type` is an array of at least one entity type, and `views` is an array. The editor validates
+  its whole list of plugins on every save, so one plugin without them blocks uploads for everyone.
+- Sidebars, toolbar buttons and scripted widgets have an `icon` from SDP's icon set.
+- The name is `merito-<type>-<folder>`, unique across the shared space.
+- Only keys SDP keeps for that type: it silently drops any other key on save.
+- Each type's own settings, such as `mode.name`, a page `url` in the bundle, and toolbar `dialog` sizes.
+
+Parked plugins aren't bundled. Their problems are listed but don't fail the check, and must be fixed
+before the plugin is un-parked.
+
 ## Limiting plugins to workspaces
 
 SDP can limit a plugin to chosen workspaces with the `workspaces` key. Never commit workspace IDs.

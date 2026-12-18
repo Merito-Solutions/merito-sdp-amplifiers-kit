@@ -97,6 +97,10 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # Every plugin configuration against its type's rules (us#23004)
+      - name: Check plugin configurations
+        run: pnpm check:plugins
+
       - name: Type-check
         run: pnpm typecheck
 

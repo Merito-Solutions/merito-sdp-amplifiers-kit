@@ -78,8 +78,8 @@ Every commit starts with the work item it delivers:
 
 ## Repository layout
 
-A pnpm workspace (Node 26, TypeScript 7, Vite, Vitest, Biome). `pnpm verify` runs lint, type-check, build
-and test, as CI does.
+A pnpm workspace (Node 26, TypeScript 7, Vite, Vitest, Biome). `pnpm verify` runs lint, plugin
+configuration checks, type-check, build and test, as CI does.
 
 ```text
 packages/sdk/                  Shared TypeScript SDK: URL context, postMessage bridge, widget bridge, REST client, action config checks; ./testing has a mocked SDP
@@ -115,6 +115,10 @@ docs/issue-reports/            IR-##-<name>.md reports of vendor or platform iss
   as the `Secret scan` CI job over the full history; GitHub secret scanning and push protection are on. Never
   bypass the hook. If it flags something, remove the value; don't allowlist it unless it is a documented
   placeholder.
+- Plugin configuration checks (us#23004): `pnpm check:plugins` runs the SDK's `validatePlugin` on every
+  plugin and template, in CI and `pnpm verify`; the bundle step re-checks each built configuration and
+  refuses to zip one that fails. When tenant testing teaches a new editor rule, add it to the SDK
+  validators with the defect number, not as a one-off test.
 - Biome lints and formats code and JSON only. It is configured not to touch Markdown or YAML, so docs and
   workflows keep their hand-written formatting.
 - Pull requests are merged with **Rebase and merge** only (merge commits and squash are disabled), because
