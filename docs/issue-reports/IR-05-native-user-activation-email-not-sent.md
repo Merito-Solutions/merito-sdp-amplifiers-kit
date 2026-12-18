@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Status** | Open |
+| **Status** | Workaround in place |
 | **Component** | OpenText Core SDP SaaS sign-in (native users) |
 | **First seen** | 2026-12-17 |
-| **Last updated** | 2026-12-17 |
+| **Last updated** | 2026-12-18 |
 | **SDP defect** | #19031 |
-| **Workaround** | None for signing in. The E2E pipeline skips the signed-in tests until the test user's secrets exist. |
+| **Workaround** | Create the user in the OpenText portal first, then add them to SDP. |
 
 ## Summary
 
@@ -46,9 +46,15 @@ to be on the sending side. We have not yet ruled out the license type assigned t
 
 ## Workaround
 
-None for signing in. The private E2E pipeline was built to run the tenant smoke test and skip the
-sign-in setup and signed-in plugin tests, with a notice, while the test user's secrets are absent.
-Everything that does not need a signed-in session continues.
+Create the user in the OpenText portal first, then add the same user to SDP. The user can then set a
+password through the portal and sign in to SDP with the native login. Our end-to-end test user was set up
+this way, and the pipeline's sign-in now passes.
+
+Users created directly in SDP still receive no activation or reset email, so the report stays open.
+
+A related tip for automated test users: SDP licenses are concurrent, so each session holds a license until
+it signs out or times out. Sign the test user out at the end of every run (`POST /authentication/sign_out`),
+or runs that leave sessions open can use up the available licenses.
 
 ## Suggested fix
 
@@ -59,4 +65,6 @@ password directly.
 
 Dated updates, newest first.
 
+- **2026-12-18**: Workaround found: creating the user in the OpenText portal before adding them to SDP
+  lets them set a password and sign in. Status changed to "Workaround in place".
 - **2026-12-17**: Report created.

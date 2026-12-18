@@ -15,7 +15,7 @@ as a link.
 | [IR-02](IR-02-workspace-lists-tab-waste-category-error.md) | Workspace Lists tab fails to load with "field.bsp.waste_category" | SDP 27.1 workspace settings | Reported | #21016 |
 | [IR-03](IR-03-sdp-gha-integration-commits-missed-by-date.md) | Some commits are never sent to SDP | SDP GitHub Actions integration v26.4.0 | Partial workaround | #20007, #22009 |
 | [IR-04](IR-04-space-admin-fields-not-loading.md) | Space Admin Fields screen loads no fields for any entity | SDP 27.1 space settings | Open | #20017 |
-| [IR-05](IR-05-native-user-activation-email-not-sent.md) | New native users get no activation or password reset email | SDP SaaS sign-in | Open | #19031 |
+| [IR-05](IR-05-native-user-activation-email-not-sent.md) | New native users get no activation or password reset email | SDP SaaS sign-in | Workaround in place | #19031 |
 
 **Statuses:** Open · Reported · Partial workaround · Workaround in place · Fixed upstream · Closed
 
